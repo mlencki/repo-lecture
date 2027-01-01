@@ -1,0 +1,56 @@
+/* A level is its own box and, at the right of it, the names of what stands beside it. */
+.zoom .level {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px 24px;
+}
+.zoom .part {
+    position: relative;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 14px var(--space-sides);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--panel);
+}
+/* The innermost level has nothing inside it, so its name stands in its middle. */
+.zoom .part[data-last="true"] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* The level in focus has a ring and no fill: the levels inside it must stay as easy to read. */
+.zoom .light {
+    position: absolute;
+    inset: -1px;
+    border-radius: 14px;
+    box-shadow: 0 0 0 2px var(--accent);
+}
+.zoom .part[data-last="true"] .light {
+    background: var(--lit);
+}
+.zoom .label {
+    font: var(--font-label);
+    position: relative;
+    white-space: nowrap;
+}
+.zoom .note {
+    font: var(--font-note);
+    position: relative;
+    white-space: nowrap;
+    color: var(--ink-muted);
+}
+.zoom .other {
+    font: var(--font-other);
+    width: var(--space-beside);
+    height: 44px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    white-space: nowrap;
+    color: var(--ink-muted);
+    border: 1px dashed var(--ink-dim);
+    border-radius: 10px;
+}

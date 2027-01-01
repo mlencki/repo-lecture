@@ -1,0 +1,79 @@
+{
+    "id": "01-01-an-order",
+    "module": "Module 1 · Orders",
+    "title": "How an order is made",
+    "segments": [
+        {
+            "say": "This lesson follows one request through the shop: the one that turns a cart into an order.",
+            "scene": { "type": "title", "points": ["One handler, four steps", "What stops an empty cart", "When the money is taken"] },
+            "general": true
+        },
+        {
+            "say": "The handler starts by finding the cart of the user who sent the request.",
+            "scene": {
+                "type": "code",
+                "file": "src/orders/create.js",
+                "lines": [5, 6],
+                "path": {
+                    "title": "Where the request is",
+                    "steps": [
+                        { "label": "Find the cart", "note": "carts.find" },
+                        { "label": "Is it empty?", "note": "answer 422 and stop" },
+                        { "label": "Create the order", "note": "orders.create" },
+                        { "label": "Charge", "note": "payments.charge" }
+                    ],
+                    "at": 1
+                }
+            }
+        },
+        {
+            "say": "Before anything is charged, the handler checks that the cart has items. An empty cart gets an error and the request ends here.",
+            "scene": {
+                "type": "code",
+                "file": "src/orders/create.js",
+                "lines": [7, 9],
+                "path": {
+                    "title": "Where the request is",
+                    "steps": [
+                        { "label": "Find the cart", "note": "carts.find" },
+                        { "label": "Is it empty?", "note": "answer 422 and stop" },
+                        { "label": "Create the order", "note": "orders.create" },
+                        { "label": "Charge", "note": "payments.charge" }
+                    ],
+                    "at": 2
+                }
+            }
+        },
+        {
+            "say": "The number four hundred twenty two tells the caller that the request was understood, but cannot be carried out.",
+            "show": "422 tells the caller that the request was understood, but cannot be carried out."
+        },
+        {
+            "say": "Only then is the order created from the cart, and only after that is the payment charged.",
+            "scene": {
+                "type": "code",
+                "file": "src/orders/create.js",
+                "lines": [10, 11],
+                "path": {
+                    "title": "Where the request is",
+                    "steps": [
+                        { "label": "Find the cart", "note": "carts.find" },
+                        { "label": "Is it empty?", "note": "answer 422 and stop" },
+                        { "label": "Create the order", "note": "orders.create" },
+                        { "label": "Charge", "note": "payments.charge" }
+                    ],
+                    "at": 4
+                }
+            }
+        },
+        {
+            "say": "So the order of the lines is the rule of the shop: check first, create second, charge last.",
+            "scene": {
+                "type": "summary",
+                "points": ["An empty cart never reaches payment", "The order is a copy of the cart", "Money is taken last"],
+                "files": ["src/orders/create.js", "src/orders/store.js"]
+            },
+            "evidence": [{ "file": "src/orders/create.js", "lines": [7, 11], "level": "read" }]
+        }
+    ]
+}

@@ -1,0 +1,128 @@
+.screen-of {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+.screen-of .window {
+    flex: none;
+    overflow: hidden;
+    background: var(--panel);
+    border: 2px solid var(--ink-dim);
+    border-radius: 16px;
+}
+.screen-of .top-of {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 20px;
+    font-size: 24px;
+    border-bottom: 2px solid var(--ink-dim);
+}
+.screen-of .top-of i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink-dim);
+}
+.screen-of .top-of span {
+    margin-left: 14px;
+}
+.screen-of .top-of em {
+    margin-left: auto;
+    font-size: 23px;
+    font-style: normal;
+    color: var(--ink-muted);
+}
+.screen-of .sketch {
+    position: relative;
+}
+.screen-of .item {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-size: 21px;
+    line-height: 26px;
+}
+.screen-of .item[data-kind="heading"] {
+    font-size: 27px;
+    font-weight: 600;
+}
+.screen-of .item[data-kind="text"] {
+    color: var(--ink-muted);
+}
+.screen-of .item[data-kind="button"] {
+    justify-content: center;
+    font-weight: 600;
+    background: var(--lit);
+    border: 2px solid var(--ink-muted);
+    border-radius: 10px;
+}
+.screen-of .item[data-kind="field"] {
+    color: var(--ink-muted);
+    background: var(--ground);
+    border: 2px solid var(--ink-dim);
+    border-radius: 8px;
+}
+.screen-of .item[data-kind="icon"] {
+    justify-content: center;
+    padding: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+.screen-of .item[data-kind="picture"] {
+    justify-content: center;
+    color: var(--ink-muted);
+    border: 2px solid var(--ink-dim);
+    background: linear-gradient(
+        to top right,
+        transparent calc(50% - 1px),
+        var(--rule) 50%,
+        transparent calc(50% + 1px)
+    );
+}
+/* What lies on the page over other things covers them. */
+.screen-of .item[data-kind="area"] {
+    align-items: flex-start;
+    padding-top: 10px;
+    background: var(--panel);
+    border: 2px solid var(--ink-dim);
+    border-radius: 10px;
+}
+.screen-of .item[data-lit="true"] {
+    color: var(--ink);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent);
+    border-radius: 8px;
+}
+.screen-of .sketch .badge {
+    position: absolute;
+    margin: -16px 0 0 -16px;
+}
+.screen-of .pointer {
+    position: absolute;
+}
+.screen-of .pointer svg {
+    position: absolute;
+    fill: var(--ink);
+    stroke: var(--ground);
+    stroke-width: 1.5;
+}
+.screen-of .ring {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    margin: -65px;
+    border: 6px solid var(--accent);
+    border-radius: 50%;
+}
+.screen-of .numbered {
+    flex: 1;
+    min-width: 0;
+    font-size: 25px;
+    line-height: 34px;
+}

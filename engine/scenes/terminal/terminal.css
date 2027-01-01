@@ -1,0 +1,28 @@
+.terminal {
+    display: flex;
+    align-items: center;
+}
+.terminal .box {
+    width: 100%;
+}
+.terminal .eyebrow {
+    margin-bottom: 14px;
+}
+.terminal .line {
+    font: var(--font-line);
+    height: 1lh;
+    font-variant-ligatures: none;
+    white-space: pre;
+}
+.terminal .command b {
+    font-weight: 600;
+    color: var(--accent);
+}
+.terminal .out {
+    color: var(--ink-muted);
+}
+.terminal .exit {
+    font: var(--font-exit);
+    margin-top: 8px;
+    color: var(--ink-muted);
+}

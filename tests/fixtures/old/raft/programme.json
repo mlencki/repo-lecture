@@ -1,0 +1,165 @@
+{
+  "budget": 35,
+  "modules": [
+    {
+      "id": "agreement",
+      "title": "Agreement",
+      "about": "How five servers come to one list.",
+      "depth": "deep",
+      "lessons": [
+        {
+          "id": "01-01-when-an-entry-is-safe",
+          "title": "When is an entry safe?",
+          "teaches": [
+            "terms",
+            "the replicated log",
+            "the commit rule"
+          ],
+          "needs": [],
+          "minutes": 3,
+          "state": "proposed"
+        },
+        {
+          "id": "01-02-the-vote",
+          "title": "The vote, and why not two leaders",
+          "teaches": [
+            "elections"
+          ],
+          "needs": [
+            "terms"
+          ],
+          "minutes": 6,
+          "state": "proposed",
+          "outline": {
+            "points": [
+              "one vote in each term",
+              "a candidate with an older list is refused",
+              "a server that was cut off comes back"
+            ],
+            "shows": [],
+            "scenes": [
+              "sequence",
+              "runs"
+            ]
+          }
+        },
+        {
+          "id": "01-03-the-old-term",
+          "title": "The entry on a majority that was still lost",
+          "teaches": [
+            "the own-term rule"
+          ],
+          "needs": [
+            "the commit rule"
+          ],
+          "minutes": 5,
+          "state": "proposed",
+          "outline": {
+            "points": [
+              "the case from the paper, step by step"
+            ],
+            "shows": [],
+            "scenes": [
+              "cells",
+              "table"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "Keeping up",
+      "about": "How the leader feeds slow and fast followers.",
+      "depth": "normal",
+      "lessons": [
+        {
+          "id": "02-01-probe-and-stream",
+          "title": "Probe, stream, snapshot",
+          "teaches": [
+            "follower progress"
+          ],
+          "needs": [
+            "the replicated log"
+          ],
+          "minutes": 5,
+          "state": "proposed",
+          "outline": {
+            "points": [
+              "match and next",
+              "a ring of messages under way",
+              "a snapshot when the list is gone"
+            ],
+            "shows": [],
+            "scenes": [
+              "state",
+              "cells"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "members",
+      "title": "Changing the members",
+      "about": "Two majorities at once.",
+      "depth": "normal",
+      "lessons": [
+        {
+          "id": "03-01-two-groups",
+          "title": "Two groups at the same time",
+          "teaches": [
+            "joint consensus"
+          ],
+          "needs": [
+            "the commit rule"
+          ],
+          "minutes": 5,
+          "state": "proposed",
+          "outline": {
+            "points": [
+              "why not simply switch",
+              "both must agree",
+              "who counts in both"
+            ],
+            "shows": [],
+            "scenes": [
+              "table",
+              "boundary"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "driving",
+      "title": "Driving it",
+      "about": "What your application has to do.",
+      "depth": "normal",
+      "lessons": [
+        {
+          "id": "04-01-ready",
+          "title": "Ready, store, send, apply",
+          "teaches": [
+            "the driver"
+          ],
+          "needs": [
+            "the replicated log"
+          ],
+          "minutes": 6,
+          "state": "proposed",
+          "outline": {
+            "points": [
+              "the order that must be kept"
+            ],
+            "shows": [],
+            "scenes": [
+              "cycle",
+              "sequence"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

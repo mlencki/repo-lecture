@@ -1,0 +1,81 @@
+.query .run {
+    position: absolute;
+    inset: 0;
+}
+.query .asked {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 92px;
+    line-height: 92px;
+    text-align: center;
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    white-space: pre;
+    background: var(--panel);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px var(--rule);
+}
+.query .grid {
+    position: absolute;
+    left: 0;
+}
+.query .names,
+.query .row-of {
+    position: relative;
+    display: grid;
+    padding: 0 var(--space-sides);
+}
+.query .names {
+    font: var(--font-name);
+    height: 1lh;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+.query .row-of {
+    height: 1lh;
+    font: var(--font-cell);
+    font-variant-ligatures: none;
+    white-space: pre;
+    box-shadow: inset 0 1px 0 var(--rule);
+}
+.query .light {
+    position: absolute;
+    inset: 5px 0;
+    border-radius: 8px;
+    background: var(--lit);
+    box-shadow: inset 4px 0 0 var(--accent);
+}
+.query .cell,
+.query .did {
+    position: relative;
+}
+.query .did {
+    text-align: right;
+    font: var(--font-did);
+    color: var(--accent);
+}
+.query [data-does="deletes"] [data-taken="true"] .cell {
+    text-decoration: line-through;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    color: var(--ink-muted);
+}
+.query .scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--accent);
+    border-radius: 2px;
+}
+.query svg {
+    position: absolute;
+    inset: 0;
+}
+.query path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+}

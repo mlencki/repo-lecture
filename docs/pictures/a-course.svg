@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 424" role="img" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>You say what you want to learn, the agent studies the code, you choose lessons, the agent makes them, you watch and ask.</title>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b5aea0"/></marker><marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffc46b"/></marker><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8fbdf5"/></marker><marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9ad29a"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f0907c"/></marker><radialGradient id="glow"><stop offset="0" stop-color="#ffc46b" stop-opacity=".20"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="424" rx="22" fill="#1a1815"/>
+<ellipse cx="830" cy="150" rx="260" ry="170" fill="url(#glow)"/>
+<rect x="36" y="66" width="208" height="176" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<text x="38" y="46" font-size="15" fill="#9ad29a" font-weight="700" text-anchor="start">YOU</text>
+<text x="38" y="284" font-size="20" fill="#f4f0e6" font-weight="650" text-anchor="start">Say your goal</text>
+<text x="38" y="312" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">What you know, and</text>
+<text x="38" y="336" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">what you want to learn.</text>
+<path d="M251 146 l8 8 l-8 8" stroke="#b5aea0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="266" y="66" width="208" height="176" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<text x="268" y="46" font-size="15" fill="#8fbdf5" font-weight="700" text-anchor="start">AGENT</text>
+<text x="268" y="284" font-size="20" fill="#f4f0e6" font-weight="650" text-anchor="start">It reads the code</text>
+<text x="268" y="312" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">Its structure, and how</text>
+<text x="268" y="336" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">the parts work together.</text>
+<path d="M481 146 l8 8 l-8 8" stroke="#b5aea0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="496" y="66" width="208" height="176" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<text x="498" y="46" font-size="15" fill="#9ad29a" font-weight="700" text-anchor="start">YOU</text>
+<text x="498" y="284" font-size="20" fill="#f4f0e6" font-weight="650" text-anchor="start">Choose lessons</text>
+<text x="498" y="312" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">It suggests a plan.</text>
+<text x="498" y="336" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">You pick from it.</text>
+<path d="M711 146 l8 8 l-8 8" stroke="#b5aea0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="726" y="66" width="208" height="176" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<text x="728" y="46" font-size="15" fill="#8fbdf5" font-weight="700" text-anchor="start">AGENT</text>
+<text x="728" y="284" font-size="20" fill="#f4f0e6" font-weight="650" text-anchor="start">It makes a lesson</text>
+<text x="728" y="312" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">Written, narrated, and</text>
+<text x="728" y="336" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">reviewed against code.</text>
+<path d="M941 146 l8 8 l-8 8" stroke="#b5aea0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="956" y="66" width="208" height="176" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<text x="958" y="46" font-size="15" fill="#9ad29a" font-weight="700" text-anchor="start">YOU</text>
+<text x="958" y="284" font-size="20" fill="#f4f0e6" font-weight="650" text-anchor="start">Watch and ask</text>
+<text x="958" y="312" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">Pause at any point and</text>
+<text x="958" y="336" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">ask your questions.</text>
+<rect x="54" y="90" width="172" height="96" rx="8" fill="#14120f" stroke="#ffc46b" stroke-width="1.5" />
+<text x="66" y="116" font-size="16" fill="#f4f0e6" font-weight="400" text-anchor="start">I know Python.</text>
+<text x="66" y="140" font-size="16" fill="#f4f0e6" font-weight="400" text-anchor="start">Show me how</text>
+<text x="66" y="164" font-size="16" fill="#f4f0e6" font-weight="400" text-anchor="start">orders are paid.</text>
+<rect x="196" y="150" width="2.500" height="18" fill="#ffc46b"/>
+<rect x="54" y="200" width="64" height="26" rx="7" fill="#ffc46b" stroke="none" stroke-width="1.5" />
+<text x="86" y="218" font-size="15" fill="#1a1815" font-weight="700" text-anchor="middle">Save</text>
+<rect x="286" y="88" width="92" height="108" rx="7" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="314" y="102" width="92" height="108" rx="7" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="342" y="116" width="92" height="108" rx="7" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="356" y="134" width="44" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="370" y="150" width="34" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="370" y="166" width="40" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="384" y="182" width="22" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="370" y="198" width="36" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<circle cx="406" cy="176" r="30" fill="#8fbdf522" stroke="#8fbdf5" stroke-width="4"/>
+<path d="M428 198 l20 20" stroke="#8fbdf5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="388" y="164" width="34" height="7" rx="3.5" fill="#ffc46b" opacity="1"/>
+<rect x="388" y="180" width="24" height="7" rx="3.5" fill="#ffc46b" opacity="1"/>
+<rect x="512" y="92" width="176" height="28" rx="7" fill="#14120f" stroke="#9ad29a" stroke-width="1.5" />
+<circle cx="530" cy="106" r="9" fill="#9ad29a" stroke="none" stroke-width="0"/><path d="M525.95 106 l2.97 3.42 l5.3999999999999995 -6.75" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="550" y="103" width="96" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<rect x="512" y="128" width="176" height="28" rx="7" fill="#14120f" stroke="#9ad29a" stroke-width="1.5" />
+<circle cx="530" cy="142" r="9" fill="#9ad29a" stroke="none" stroke-width="0"/><path d="M525.95 142 l2.97 3.42 l5.3999999999999995 -6.75" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="550" y="139" width="74" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<rect x="512" y="164" width="176" height="28" rx="7" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<circle cx="530" cy="178" r="8" fill="none" stroke="#5c564c" stroke-width="2"/>
+<rect x="550" y="175" width="104" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<rect x="512" y="200" width="176" height="28" rx="7" fill="#14120f" stroke="#9ad29a" stroke-width="1.5" />
+<circle cx="530" cy="214" r="9" fill="#9ad29a" stroke="none" stroke-width="0"/><path d="M525.95 214 l2.97 3.42 l5.3999999999999995 -6.75" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="550" y="211" width="84" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<path transform="translate(646 206) scale(1)" d="M0 0V24L6 18.500 10 27.500 14 25.700 10 17H18Z" fill="#f4f0e6" stroke="#1a1815" stroke-width="1.500"/>
+<rect x="742" y="84" width="176" height="104" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="764" y="100" width="70" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="778" y="117" width="92" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="752" y="128" width="144" height="19" rx="4" fill="#4a3a20" stroke="none" stroke-width="0" /><rect x="752" y="128" width="4" height="19" rx="2" fill="#ffc46b"/><rect x="778" y="134" width="84" height="7" rx="3.5" fill="#ffc46b" opacity="1"/><rect x="792" y="151" width="60" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="778" y="168" width="76" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<rect x="746" y="202" width="4" height="22" rx="2" fill="#ffc46b"/><rect x="754" y="201" width="4" height="24" rx="2" fill="#ffc46b"/><rect x="762" y="200" width="4" height="26" rx="2" fill="#ffc46b"/><rect x="770" y="199" width="4" height="28" rx="2" fill="#ffc46b"/><rect x="778" y="201" width="4" height="24" rx="2" fill="#ffc46b"/><rect x="786" y="199" width="4" height="28" rx="2" fill="#ffc46b"/><rect x="794" y="209" width="4" height="8" rx="2" fill="#ffc46b"/><rect x="802" y="204" width="4" height="18" rx="2" fill="#ffc46b"/><rect x="810" y="199" width="4" height="28" rx="2" fill="#ffc46b"/><rect x="818" y="202" width="4" height="22" rx="2" fill="#ffc46b"/><rect x="826" y="199" width="4" height="28" rx="2" fill="#ffc46b"/><rect x="834" y="208" width="4" height="10" rx="2" fill="#ffc46b"/><rect x="842" y="204" width="4" height="18" rx="2" fill="#ffc46b"/><rect x="850" y="206" width="4" height="14" rx="2" fill="#ffc46b"/><rect x="858" y="203" width="4" height="20" rx="2" fill="#ffc46b"/><rect x="866" y="203" width="4" height="20" rx="2" fill="#ffc46b"/>
+<circle cx="904" cy="213" r="13" fill="#8fbdf5" stroke="none" stroke-width="0"/><path d="M898.15 213 l4.29 4.94 l7.8 -9.75" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="972" y="84" width="176" height="112" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="994" y="100" width="60" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="982" y="111" width="136" height="19" rx="4" fill="#4a3a20" stroke="none" stroke-width="0" /><rect x="982" y="111" width="4" height="19" rx="2" fill="#ffc46b"/><rect x="1008" y="117" width="84" height="7" rx="3.5" fill="#ffc46b" opacity="1"/><rect x="1008" y="134" width="70" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<circle cx="1060" cy="160" r="17" fill="#ffc46b" stroke="none" stroke-width="0"/>
+<path d="M1055 151 L1069 160 L1055 169Z" fill="#1a1815"/>
+<rect x="974" y="216" width="60" height="5" rx="2.5" fill="#ffc46b" opacity="1"/>
+<rect x="1038" y="216" width="108" height="5" rx="2.5" fill="#5c564c" opacity="1"/>
+<circle cx="1034" cy="218.5" r="7" fill="#ffc46b" stroke="none" stroke-width="0"/>
+<path d="M1068 98 h66 a9 9 0 0 1 9 9 v18 a9 9 0 0 1 -9 9 h-42 l-10 12 v-12 h-14 a9 9 0 0 1 -9 -9 v-18 a9 9 0 0 1 9 -9z" fill="#9ad29a"/>
+<text x="1101" y="122" font-size="17" fill="#1a1815" font-weight="700" text-anchor="middle">Why?</text>
+<path d="M1060 354 V376 Q1060 390 1046 390 H844 Q830 390 830 376 V358" stroke="#9ad29a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#y)" stroke-dasharray="7 7"/>
+<rect x="838" y="374" width="214" height="32" rx="8" fill="#1a1815" stroke="none" stroke-width="1.5" />
+<text x="945" y="396" font-size="17" fill="#9ad29a" font-weight="400" text-anchor="middle">more lessons, answers</text>
+</svg>

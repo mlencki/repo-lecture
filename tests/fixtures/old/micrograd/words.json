@@ -1,0 +1,58 @@
+[
+ {
+  "scene": "title",
+  "words": "The engine How blame flows back Every number remembers what made it The blame flows back through the same graph Why it is added up, and what happens when you forget to clear it much each input is to blame for it."
+ },
+ {
+  "scene": "annotate",
+  "words": "The engine · How blame flows back micrograd/engine.py 1 2 class Value: 3 \"\"\" stores a single scalar value and its gradient \"\"\" 4 5 def __init__ (self, data, _children=(), _op= '' ): 6 self.data = data 1 7 self.grad = 0 8 # internal variables used for autograd graph construction 2 9 self._backward = lambda : None 3 10 self._prev = set(_children) 11 self._op = _op # the op that produced this node, for graphviz / debugging / etc 12 13 def __add__ (self, other): 14 other = other if isinstance (other, Value) else Value(other) 15 out = Value(self.data + other.data, (self, other), '+' ) 1 the gradient: nothing is known yet 2 how to pass the blame on: replaced by each operation 3 the values this one was made from was made from."
+ },
+ {
+  "scene": "flow",
+  "words": "The engine · How blame flows back a = 2 grad 0 b = −3 grad 0 c = a × b = −6 grad 0 d = c + a = −4 grad 0 appears behind it. Notice that a is used twice."
+ },
+ {
+  "scene": "code",
+  "words": "The engine · How blame flows back micrograd/engine.py 22 return out 23 24 def __mul__ (self, other): 25 other = other if isinstance (other, Value) else Value(other) 26 out = Value(self.data * other.data, (self, other), '*' ) 27 28 def _backward (): 29 self.grad += other.data * out.grad 30 other.grad += self.data * out.grad 31 out._backward = _backward 32 33 return out 34 35 def __pow__ (self, other): 36 assert isinstance (other, (int, float)), \"only supporting int/float powers for now\" blame, times the value of the other one."
+ },
+ {
+  "scene": "holders",
+  "words": "The engine · How blame flows back _backward of c made inside the product d through its set of children a 2 shared by 2 b −3 c −6 shared by 2 and the way back is there when we want it."
+ },
+ {
+  "scene": "cells",
+  "words": "The engine · How blame flows back The order of the way back 0 1 2 3 a b c d each value after everything it was made from is laid out in a row, inputs first."
+ },
+ {
+  "scene": "cells",
+  "words": "The engine · How blame flows back The order of the way back 0 1 2 3 d c b a reversed: the result first to blame for itself."
+ },
+ {
+  "scene": "flow",
+  "words": "The engine · How blame flows back a = 2 grad 1 b = −3 grad 0 c = a × b = −6 grad 1 d = c + a = −4 grad 1 already."
+ },
+ {
+  "scene": "flow",
+  "words": "The engine · How blame flows back a = 2 grad 1 − 3 = −2 b = −3 grad 2 c = a × b = −6 grad 1 d = c + a = −4 grad 1 is the value of a, and that is two. So a had one, and now it has minus two."
+ },
+ {
+  "scene": "plot",
+  "words": "The engine · How blame flows back d = a × b + a, with b = −3, worked out by hand -8 -6 -4 -2 0 0 0.5 1 1.5 2 2.5 3 3.5 4 we are here d a d two: that is what a gradient is."
+ },
+ {
+  "scene": "compare",
+  "words": "The engine · How blame flows back With = 1 arrives from the sum −3 arrives and replaces it a has −3: wrong With += 1 arrives from the sum −3 is added to it a has −2: right Used twice, blamed twice replace the first, and a would have minus three. A value that is used twice must be blamed twice."
+ },
+ {
+  "scene": "table",
+  "words": "The engine · How blame flows back Value after one call after a second call d 1 1: set again c 1 2 b 2 6 a −2 −7 seven."
+ },
+ {
+  "scene": "code",
+  "words": "The engine · How blame flows back micrograd/nn.py 1 import random 2 from micrograd.engine import Value 3 4 class Module: 5 6 def zero_grad (self): 7 for p in self.parameters(): 8 p.grad = 0 9 10 def parameters (self): 11 return [] 12 13 class Neuron(Module): 14 15 def __init__ (self, nin, nonlin=True): values in the middle need no clearing, because each run builds a new graph."
+ },
+ {
+  "scene": "summary",
+  "words": "The engine · How blame flows back To keep 1 A value knows its parents and how to blame them 2 The order: everybody before the values they were made from 3 Shares are added, never replaced 4 Clear before the next round micrograd/engine.py micrograd/nn.py with a longer list of operations."
+ }
+]

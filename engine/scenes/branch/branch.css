@@ -1,0 +1,37 @@
+/* After the answer: the cases, to switch between their ways. The one that is lit is marked. */
+.branch .ways {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.branch .ways span {
+    width: 100%;
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--ink-muted);
+}
+.branch .ways .way {
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 18px;
+    font-family: inherit;
+    font-size: 24px;
+    line-height: 42px;
+    color: inherit;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+}
+.branch .ways button.way {
+    cursor: pointer;
+}
+.branch .ways button.way:hover,
+.branch .ways button.way:focus-visible {
+    border-color: var(--accent);
+}
+.branch .ways .way[data-current="true"] {
+    background: var(--lit);
+    border-color: var(--accent);
+}

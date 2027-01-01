@@ -1,0 +1,63 @@
+{
+    "summary": "A small shop: one route that turns a cart into a paid order.",
+    "modules": [
+        {
+            "id": "orders",
+            "name": "Orders",
+            "about": "Turns a cart into an order and charges for it.",
+            "paths": ["src/orders"]
+        },
+        {
+            "id": "shop",
+            "name": "The shop around them",
+            "about": "The application, its one route, carts and payments.",
+            "paths": ["src/app.js", "src/routes.js", "src/carts.js", "src/payments.js"]
+        }
+    ],
+    "entries": [
+        {
+            "name": "npm start",
+            "about": "Starts the application on port 3000.",
+            "source": { "file": "package.json", "lines": [6, 6] }
+        },
+        {
+            "name": "POST /orders",
+            "about": "The only route: it makes an order from the cart of the user.",
+            "source": { "file": "src/routes.js", "lines": [6, 6] }
+        }
+    ],
+    "flows": [
+        {
+            "name": "An order is made",
+            "steps": [
+                {
+                    "about": "The route hands the request to createOrder.",
+                    "source": { "file": "src/routes.js", "lines": [6, 6] }
+                },
+                {
+                    "about": "The cart is found; an empty one ends the request with 422.",
+                    "source": { "file": "src/orders/create.js", "lines": [6, 9] }
+                },
+                {
+                    "about": "The order is created as a copy of the cart.",
+                    "source": { "file": "src/orders/store.js", "lines": [5, 8] }
+                },
+                {
+                    "about": "The payment is charged, which marks the order as paid.",
+                    "source": { "file": "src/payments.js", "lines": [3, 6] }
+                }
+            ]
+        }
+    ],
+    "risks": [
+        {
+            "about": "Nothing handles a charge that fails: the order would stay unpaid and the customer would get only a general error page.",
+            "source": { "file": "src/orders/create.js", "lines": [10, 12] }
+        }
+    ],
+    "unknown": ["Where carts are filled: nothing in this repository writes to them."],
+    "terms": [
+        { "word": "cart", "means": "What a user means to buy, before it is an order." },
+        { "word": "charge", "means": "Taking the money for an order; it marks the order as paid." }
+    ]
+}

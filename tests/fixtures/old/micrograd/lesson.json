@@ -1,0 +1,570 @@
+{
+  "id": "01-01-how-blame-flows-back",
+  "module": "The engine",
+  "title": "How blame flows back",
+  "segments": [
+    {
+      "say": "Ninety four lines that do what the large frameworks do: they compute a number, and then tell you how much each input is to blame for it.",
+      "scene": {
+        "type": "title",
+        "points": [
+          "Every number remembers what made it",
+          "The blame flows back through the same graph",
+          "Why it is added up, and what happens when you forget to clear it"
+        ]
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            1,
+            94
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "This is the whole object. A value, its gradient, a function that does nothing yet, and the values it was made from.",
+      "scene": {
+        "type": "annotate",
+        "file": "micrograd/engine.py",
+        "lines": [
+          5,
+          11
+        ],
+        "notes": [
+          {
+            "line": 7,
+            "text": "the gradient: nothing is known yet"
+          },
+          {
+            "line": 9,
+            "text": "how to pass the blame on: replaced by each operation"
+          },
+          {
+            "line": 10,
+            "text": "the values this one was made from"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Take two numbers, multiply them, and add the first one again. While Python computes this, a graph appears behind it. Notice that a is used twice.",
+      "scene": {
+        "type": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "a = 2",
+            "note": "grad 0"
+          },
+          {
+            "id": "b",
+            "label": "b = −3",
+            "note": "grad 0"
+          },
+          {
+            "id": "c",
+            "label": "c = a × b = −6",
+            "note": "grad 0"
+          },
+          {
+            "id": "d",
+            "label": "d = c + a = −4",
+            "note": "grad 0"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "a",
+            "to": "c"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "d"
+          },
+          {
+            "from": "a",
+            "to": "d"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            13,
+            15
+          ],
+          "level": "read"
+        },
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            24,
+            26
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Each operation also leaves a note for later. The product writes a small function: my share of the blame, times the value of the other one.",
+      "scene": {
+        "type": "code",
+        "file": "micrograd/engine.py",
+        "lines": [
+          24,
+          33
+        ]
+      }
+    },
+    {
+      "say": "That small function is a closure. It holds the two inputs and the result, so all three stay alive, and the way back is there when we want it.",
+      "scene": {
+        "type": "holders",
+        "holders": [
+          {
+            "id": "fn",
+            "name": "_backward of c",
+            "note": "made inside the product"
+          },
+          {
+            "id": "d",
+            "name": "d",
+            "note": "through its set of children"
+          }
+        ],
+        "things": [
+          {
+            "id": "a",
+            "name": "a",
+            "value": "2"
+          },
+          {
+            "id": "b",
+            "name": "b",
+            "value": "−3"
+          },
+          {
+            "id": "c",
+            "name": "c",
+            "value": "−6"
+          }
+        ],
+        "holds": [
+          {
+            "from": "fn",
+            "to": "a"
+          },
+          {
+            "from": "fn",
+            "to": "b"
+          },
+          {
+            "from": "fn",
+            "to": "c"
+          },
+          {
+            "from": "d",
+            "to": "a"
+          },
+          {
+            "from": "d",
+            "to": "c"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            10,
+            10
+          ],
+          "level": "read"
+        },
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            28,
+            31
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The way back needs an order. Nobody may pass blame on before all of theirs has arrived. So the graph is laid out in a row, inputs first.",
+      "scene": {
+        "type": "cells",
+        "title": "The order of the way back",
+        "cells": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "note": "each value after everything it was made from"
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            56,
+            65
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "And then it is walked from the other end. The result goes first, with a gradient of one: it is fully to blame for itself.",
+      "scene": {
+        "type": "cells",
+        "title": "The order of the way back",
+        "cells": [
+          "d",
+          "c",
+          "b",
+          "a"
+        ],
+        "lit": [
+          0
+        ],
+        "note": "reversed: the result first"
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            67,
+            70
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The sum is simple. It passes its gradient on, unchanged, to both sides. So c has one, and a has one already.",
+      "scene": {
+        "type": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "a = 2",
+            "note": "grad 1"
+          },
+          {
+            "id": "b",
+            "label": "b = −3",
+            "note": "grad 0"
+          },
+          {
+            "id": "c",
+            "label": "c = a × b = −6",
+            "note": "grad 1"
+          },
+          {
+            "id": "d",
+            "label": "d = c + a = −4",
+            "note": "grad 1"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "a",
+            "to": "c"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "d"
+          },
+          {
+            "from": "a",
+            "to": "d"
+          }
+        ],
+        "at": "d"
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            17,
+            19
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The product crosses over. The share of a is the value of b, and that is minus three. The share of b is the value of a, and that is two. So a had one, and now it has minus two.",
+      "scene": {
+        "type": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "a = 2",
+            "note": "grad 1 − 3 = −2"
+          },
+          {
+            "id": "b",
+            "label": "b = −3",
+            "note": "grad 2"
+          },
+          {
+            "id": "c",
+            "label": "c = a × b = −6",
+            "note": "grad 1"
+          },
+          {
+            "id": "d",
+            "label": "d = c + a = −4",
+            "note": "grad 1"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "a",
+            "to": "c"
+          },
+          {
+            "from": "b",
+            "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "d"
+          },
+          {
+            "from": "a",
+            "to": "d"
+          }
+        ],
+        "at": "c"
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            28,
+            30
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Is it true? Move a, and look at the result. The line falls by two for each step to the right. Minus two: that is what a gradient is.",
+      "scene": {
+        "type": "plot",
+        "title": "d = a × b + a, with b = −3, worked out by hand",
+        "x": "a",
+        "y": "d",
+        "curves": [
+          {
+            "name": "d",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                -2
+              ],
+              [
+                2,
+                -4
+              ],
+              [
+                3,
+                -6
+              ],
+              [
+                4,
+                -8
+              ]
+            ]
+          }
+        ],
+        "marks": [
+          {
+            "x": 2,
+            "y": -4,
+            "label": "we are here"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            24,
+            26
+          ],
+          "level": "read"
+        },
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            13,
+            15
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "This is why there is a plus before the equals sign. With a plain equals sign, the second share would replace the first, and a would have minus three. A value that is used twice must be blamed twice.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "heading": "With =",
+          "points": [
+            "1 arrives from the sum",
+            "−3 arrives and replaces it",
+            "a has −3: wrong"
+          ]
+        },
+        "right": {
+          "heading": "With +=",
+          "points": [
+            "1 arrives from the sum",
+            "−3 is added to it",
+            "a has −2: right"
+          ]
+        },
+        "verdict": "Used twice, blamed twice"
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            29,
+            30
+          ],
+          "level": "read"
+        },
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            18,
+            19
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The plus has a price. Call backward again without clearing, and the old blame is still there. It is worse than twice as much: the middle of the graph remembers too, so a goes from minus two to minus seven.",
+      "scene": {
+        "type": "table",
+        "columns": [
+          "Value",
+          "after one call",
+          "after a second call"
+        ],
+        "rows": [
+          [
+            "d",
+            "1",
+            "1: set again"
+          ],
+          [
+            "c",
+            "1",
+            "2"
+          ],
+          [
+            "b",
+            "2",
+            "6"
+          ],
+          [
+            "a",
+            "−2",
+            "−7"
+          ]
+        ],
+        "mark": [
+          4
+        ]
+      },
+      "evidence": [
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            67,
+            70
+          ],
+          "level": "read"
+        },
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            17,
+            19
+          ],
+          "level": "read"
+        },
+        {
+          "file": "micrograd/engine.py",
+          "lines": [
+            28,
+            30
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The network brings a function that clears its parameters. Call it before each step of training. The values in the middle need no clearing, because each run builds a new graph.",
+      "scene": {
+        "type": "code",
+        "file": "micrograd/nn.py",
+        "lines": [
+          6,
+          8
+        ]
+      },
+      "evidence": [
+        {
+          "file": "micrograd/nn.py",
+          "lines": [
+            20,
+            22
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "That is the engine. A framework does the same with whole tables of numbers, on faster hardware, and with a longer list of operations.",
+      "scene": {
+        "type": "summary",
+        "points": [
+          "A value knows its parents and how to blame them",
+          "The order: everybody before the values they were made from",
+          "Shares are added, never replaced",
+          "Clear before the next round"
+        ],
+        "files": [
+          "micrograd/engine.py",
+          "micrograd/nn.py"
+        ]
+      },
+      "general": true
+    }
+  ]
+}

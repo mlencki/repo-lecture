@@ -1,0 +1,521 @@
+{
+  "id": "01-01-from-a-key-to-the-screen",
+  "module": "One key, start to end",
+  "title": "From a key to the screen",
+  "segments": [
+    {
+      "say": "A text editor in one file of C, with no library for the screen. We follow one key press, from the bytes the terminal sends to the picture you see.",
+      "scene": {
+        "type": "title",
+        "points": [
+          "A key arrives as one byte, or as several",
+          "A line is kept three times",
+          "The screen is a window over the file",
+          "One write draws it all"
+        ]
+      },
+      "general": true
+    },
+    {
+      "say": "Page up is not one byte. It is four: escape, a bracket, the digit five, and a tilde. The editor has to read them one after another and put them together.",
+      "scene": {
+        "type": "anatomy",
+        "text": "\\x1b [ 5 ~",
+        "parts": [
+          {
+            "piece": "\\x1b",
+            "means": "escape: something longer may follow"
+          },
+          {
+            "piece": "[",
+            "means": "the usual start of a sequence"
+          },
+          {
+            "piece": "5",
+            "means": "which key: five is page up"
+          },
+          {
+            "piece": "~",
+            "means": "the end of this kind of sequence"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            261,
+            276
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Here is the difficulty. The escape key alone sends the same first byte. So the editor reads again, and if nothing comes in a tenth of a second, it was only escape.",
+      "scene": {
+        "type": "annotate",
+        "file": "kilo.c",
+        "lines": [
+          256,
+          264
+        ],
+        "notes": [
+          {
+            "line": 256,
+            "text": "waits until there is a byte at all"
+          },
+          {
+            "line": 263,
+            "text": "nothing more in 100 ms: it was the escape key"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            238,
+            239
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "To get bytes this early, the terminal must stop being helpful. Four switches go off: it no longer prints what you type, waits for enter, or turns control C into a signal.",
+      "scene": {
+        "type": "table",
+        "columns": [
+          "Switch",
+          "On: the terminal",
+          "Off: the editor gets"
+        ],
+        "rows": [
+          [
+            "ECHO",
+            "prints every key itself",
+            "a silent keyboard"
+          ],
+          [
+            "ICANON",
+            "waits for a whole line",
+            "each byte at once"
+          ],
+          [
+            "IEXTEN",
+            "keeps some control keys",
+            "all control keys"
+          ],
+          [
+            "ISIG",
+            "control C stops the program",
+            "control C as a byte"
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            234,
+            239
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Now a line of the file. It is kept three times: the characters of the file, the characters for the screen, and one number for the colour of each of those. Here a tab becomes seven spaces, and the word if becomes a keyword.",
+      "scene": {
+        "type": "journey",
+        "stops": [
+          {
+            "name": "chars",
+            "note": "what is saved",
+            "fields": [
+              {
+                "name": "text",
+                "value": "⇥if"
+              },
+              {
+                "name": "size",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "name": "render",
+            "note": "what is drawn",
+            "fields": [
+              {
+                "name": "text",
+                "value": "·······if"
+              },
+              {
+                "name": "size",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "name": "hl",
+            "note": "a colour for each",
+            "fields": [
+              {
+                "name": "text",
+                "value": "0 0 0 0 0 0 0 4 4"
+              },
+              {
+                "name": "size",
+                "value": "9"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            81,
+            90
+          ],
+          "level": "read"
+        },
+        {
+          "file": "kilo.c",
+          "lines": [
+            573,
+            587
+          ],
+          "level": "read"
+        },
+        {
+          "file": "kilo.c",
+          "lines": [
+            59,
+            63
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "You type a letter in the middle of a line. In memory, the line is letters with a zero at the end, and there is no room in it.",
+      "scene": {
+        "type": "cells",
+        "title": "A letter goes into the middle of a line",
+        "cells": [
+          "k",
+          "i",
+          "o",
+          "\\0"
+        ],
+        "note": "kio, and we want an l before the o"
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            671,
+            674
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "So it is made one place longer, and everything from the gap on moves one to the right. For a moment the letter o is there twice.",
+      "scene": {
+        "type": "cells",
+        "title": "A letter goes into the middle of a line",
+        "cells": [
+          "k",
+          "i",
+          "o",
+          "o",
+          "\\0"
+        ],
+        "lit": [
+          2
+        ],
+        "note": "memmove copies the o and the zero one place on"
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            674,
+            675
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Then the new letter is written over the old one. Each key press does this for one line, and only for one line.",
+      "scene": {
+        "type": "cells",
+        "title": "A letter goes into the middle of a line",
+        "cells": [
+          "k",
+          "i",
+          "l",
+          "o",
+          "\\0"
+        ],
+        "lit": [
+          2
+        ],
+        "note": "the new letter takes the free place"
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            676,
+            679
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The screen shows only a part of the file. Two offsets say where that part begins, one for rows and one for columns. The cursor is counted inside the window, not inside the file.",
+      "scene": {
+        "type": "space",
+        "title": "The file and the screen, in rows and columns",
+        "width": 190,
+        "height": 100,
+        "things": [
+          {
+            "id": "file",
+            "label": "the file: 90 rows",
+            "x": 95,
+            "y": 50,
+            "w": 120,
+            "h": 90
+          },
+          {
+            "id": "win",
+            "label": "the screen: 24 rows",
+            "x": 95,
+            "y": 37,
+            "w": 80,
+            "h": 24,
+            "area": true
+          }
+        ],
+        "gaps": [
+          {
+            "from": [
+              45,
+              5
+            ],
+            "to": [
+              45,
+              25
+            ],
+            "label": "row offset 20"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            97,
+            102
+          ],
+          "level": "read"
+        },
+        {
+          "file": "kilo.c",
+          "lines": [
+            703,
+            706
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Press the down arrow on the last row of the screen, and the cursor does not move at all. The offset grows by one instead. Do it twenty times, and the window has moved twenty rows down the file.",
+      "scene": {
+        "type": "space",
+        "title": "The file and the screen, in rows and columns",
+        "width": 190,
+        "height": 100,
+        "things": [
+          {
+            "id": "file",
+            "label": "the file: 90 rows",
+            "x": 95,
+            "y": 50,
+            "w": 120,
+            "h": 90
+          },
+          {
+            "id": "win",
+            "label": "the screen: 24 rows",
+            "x": 95,
+            "y": 57,
+            "w": 80,
+            "h": 24,
+            "area": true
+          }
+        ],
+        "gaps": [
+          {
+            "from": [
+              45,
+              5
+            ],
+            "to": [
+              45,
+              45
+            ],
+            "label": "row offset 40"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            1161,
+            1169
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Drawing starts here. Nothing is printed. Each piece is added to one buffer: hide the cursor, go to the top left corner, then row after row.",
+      "scene": {
+        "type": "code",
+        "file": "kilo.c",
+        "lines": [
+          886,
+          891
+        ]
+      }
+    },
+    {
+      "say": "At the very end there is one write for the whole screen. If each piece went out alone, you could see the screen being built, and that is what flicker is.",
+      "scene": {
+        "type": "code",
+        "file": "kilo.c",
+        "lines": [
+          993,
+          997
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            856,
+            859
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "One more thing, found on the way. Two loops keep the number of each line right. One runs after a line is added, the other after a line is removed. Both of them count up. The second should count down.",
+      "scene": {
+        "type": "copies",
+        "copies": [
+          {
+            "file": "kilo.c",
+            "line": 597
+          },
+          {
+            "file": "kilo.c",
+            "line": 628
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            621,
+            631
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "That number decides which neighbour is asked whether a comment is still open. So after you delete a line, the colours below it can be wrong. It is a known issue of the project.",
+      "scene": {
+        "type": "uses",
+        "file": "kilo.c",
+        "name": "idx",
+        "parts": [
+          {
+            "name": "Colours ask the neighbour",
+            "from": 382,
+            "to": 516
+          },
+          {
+            "name": "A line is added",
+            "from": 592,
+            "to": 610
+          },
+          {
+            "name": "A line is removed",
+            "from": 621,
+            "to": 631
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            408,
+            408
+          ],
+          "level": "read"
+        },
+        {
+          "file": "kilo.c",
+          "lines": [
+            514,
+            515
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "So the editor is one loop: read a key, change the lines, draw everything again. You can now find each of the three in the file.",
+      "scene": {
+        "type": "summary",
+        "points": [
+          "Escape and an arrow differ only by what comes next, and when",
+          "A line has a form for the file, one for the screen and one for colour",
+          "The window moves, the file stays",
+          "The screen is built in memory and written once"
+        ],
+        "files": [
+          "kilo.c"
+        ]
+      },
+      "evidence": [
+        {
+          "file": "kilo.c",
+          "lines": [
+            1290,
+            1308
+          ],
+          "level": "read"
+        }
+      ]
+    }
+  ]
+}

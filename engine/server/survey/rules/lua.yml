@@ -1,0 +1,13 @@
+id: lua-function
+language: Lua
+role: item
+symbolType: function
+rule: { kind: function_declaration, has: { field: name, pattern: $NAME } }
+name: $NAME
+---
+id: lua-assigned-function
+language: Lua
+role: item
+symbolType: function
+rule: { pattern: $NAME = function($$$) $$$ end }
+name: $NAME

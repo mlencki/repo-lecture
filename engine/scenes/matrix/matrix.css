@@ -1,0 +1,68 @@
+.matrix {
+    position: absolute;
+    inset: 0;
+}
+.matrix > * {
+    position: absolute;
+}
+.matrix .column-name {
+    font: var(--font-column);
+    text-align: center;
+    white-space: nowrap;
+}
+.matrix [data-lit="true"] {
+    color: var(--accent);
+}
+.matrix .line-in {
+    border-top: 2px solid var(--rule);
+}
+.matrix .line-in > b {
+    font: var(--font-name);
+    white-space: nowrap;
+}
+.matrix .cell-in {
+    font: var(--font-cell);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    white-space: nowrap;
+}
+.matrix .cell-in span,
+.matrix .dot {
+    position: relative;
+}
+.matrix .light {
+    position: absolute;
+    inset: 5px 4px;
+    background: var(--lit);
+    border-radius: 10px;
+}
+.matrix .dot {
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    border: 3px solid var(--ink-dim);
+    border-radius: 50%;
+}
+.matrix .dot[data-yes="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.matrix .common {
+    box-sizing: border-box;
+    border: 3px solid var(--accent);
+    border-radius: 14px;
+}
+.matrix p {
+    font: var(--font-remark);
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+}
+.matrix .found {
+    font: var(--font-found);
+    color: var(--accent);
+}

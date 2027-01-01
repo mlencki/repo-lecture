@@ -1,0 +1,93 @@
+.box {
+    padding: 32px 36px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+.eyebrow {
+    font-size: max(20px, 24px / var(--scale, 1));
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+/* The button of an exercise that leads on: it has the answer judged or shown, or lets the lesson go on. */
+.stage button.onward {
+    height: 60px;
+    padding: 0 26px;
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: inherit;
+    background: var(--lit);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    cursor: pointer;
+}
+.stage button.onward:hover,
+.stage button.onward:focus-visible {
+    color: var(--ground);
+    background: var(--accent);
+}
+/* The question of an exercise that is judged at a press: room is kept beside it for that button, so nothing moves when it comes. */
+.stage .posed {
+    position: relative;
+    padding-right: 320px;
+}
+.stage .posed .onward {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+.badge {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font: 600 max(18px, 23px / var(--scale, 1)) / 1 var(--mono);
+    color: var(--ground);
+    background: var(--accent);
+}
+/* The head of an arrow, in any drawing; the head of a lit arrow has the class "lit". */
+.stage marker path {
+    fill: var(--ink-dim);
+}
+.stage marker.lit path {
+    fill: var(--accent);
+}
+.path-head {
+    font: 500 24px / 36px var(--mono);
+    white-space: nowrap;
+}
+.path-head span {
+    margin-left: 20px;
+    color: var(--ink-muted);
+}
+.numbered {
+    display: grid;
+    align-content: center;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 28px;
+    line-height: 38px;
+}
+.numbered li {
+    display: flex;
+    gap: 16px;
+}
+.numbered li > div {
+    min-width: 0;
+}
+.numbered code {
+    display: block;
+    overflow: hidden;
+    font: 24px / 32px var(--mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink-muted);
+}

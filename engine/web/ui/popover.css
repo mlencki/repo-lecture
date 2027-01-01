@@ -1,0 +1,33 @@
+.popover-panel {
+    width: max-content;
+    min-width: 17rem;
+    max-width: min(100vw - 2rem, var(--container-panel));
+    max-height: 70dvh;
+    margin: 0;
+    padding: var(--spacing-4);
+    overflow: auto;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    /* Where a browser cannot place it by its button: under the bar. */
+    inset: var(--spacing-16) var(--spacing-4) auto auto;
+}
+.popover-panel:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+@supports (position-area: block-end span-inline-start) {
+    .popover-panel {
+        inset: auto;
+        margin-block: var(--spacing-2);
+        position-area: block-end span-inline-start;
+        position-try-fallbacks: --in-the-middle;
+    }
+}
+/* On a phone, where there is no room at the left of the button. */
+@position-try --in-the-middle {
+    position-area: block-end span-all;
+    justify-self: center;
+}

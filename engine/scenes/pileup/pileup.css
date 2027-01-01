@@ -1,0 +1,64 @@
+.pileup {
+    position: absolute;
+    inset: 0;
+}
+.pileup .key {
+    position: absolute;
+    right: 0;
+    top: 0;
+    display: flex;
+    gap: 36px;
+    font-size: 24px;
+    line-height: 30px;
+}
+.pileup i {
+    display: inline-block;
+    width: 26px;
+    height: 18px;
+    margin-right: 8px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background: var(--ink-muted);
+}
+.pileup .time {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+}
+.pileup .block {
+    position: absolute;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background: var(--ink-muted);
+}
+/* What is over the level is the point of the picture. */
+.pileup [data-left="true"] {
+    background: var(--lit);
+    border: 2px solid var(--accent);
+}
+.pileup b,
+.pileup .time > span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+.pileup b {
+    font-size: 34px;
+    line-height: 44px;
+}
+.pileup .time > span {
+    font-size: 24px;
+    line-height: 34px;
+    white-space: nowrap;
+}
+.pileup .time[data-lit="true"] > * {
+    color: var(--accent);
+}
+.pileup .floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--rule);
+}

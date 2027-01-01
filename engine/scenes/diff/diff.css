@@ -1,0 +1,18 @@
+/* Small, between the edge of the light and the number: a number of five digits begins 29 px in. */
+.diff .symbol {
+    position: absolute;
+    left: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-muted);
+}
+.diff [data-kind="added"] .symbol {
+    color: var(--accent);
+}
+.diff [data-kind="removed"] .text {
+    color: var(--ink-muted);
+}
+.diff [data-struck="true"] {
+    text-decoration: line-through;
+    text-decoration-color: var(--ink-dim);
+}

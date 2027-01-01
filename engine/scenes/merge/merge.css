@@ -1,0 +1,75 @@
+.merge-of .sum {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+.merge-of .column {
+    display: flex;
+}
+.merge-of .joins {
+    width: var(--space-joins);
+    text-align: center;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 84px;
+    color: var(--ink-muted);
+}
+.merge-of .card {
+    box-sizing: border-box;
+    padding: 20px 0;
+    background: var(--panel);
+    border: 2px solid var(--ink-dim);
+    border-radius: 14px;
+}
+.merge-of .card[data-result="true"] {
+    border-color: var(--accent);
+}
+.merge-of h3 {
+    font: var(--font-name);
+    margin: 0 0 14px 28px;
+}
+.merge-of .line {
+    font: var(--font-row);
+    height: 1lh;
+    padding-left: 18px;
+    display: flex;
+    font-variant-ligatures: none;
+    white-space: pre;
+}
+.merge-of .line[data-inside="true"] {
+    padding-left: 54px;
+}
+.merge-of i {
+    display: inline-block;
+    width: 32px;
+    font: 600 26px / 1.6 var(--mono);
+    font-style: normal;
+    color: var(--accent);
+}
+.merge-of em {
+    font-style: normal;
+}
+.merge-of .line[data-state="new"],
+.merge-of .line[data-state="replaced"] {
+    background: var(--lit);
+}
+.merge-of .line[data-state="lost"] {
+    color: var(--ink-muted);
+}
+.merge-of .line[data-state="lost"] span {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+}
+.merge-of .key {
+    font: var(--font-key);
+    position: absolute;
+    right: 0;
+    display: flex;
+    gap: 34px;
+    white-space: nowrap;
+}
+.merge-of .key i {
+    width: auto;
+    line-height: 1;
+}

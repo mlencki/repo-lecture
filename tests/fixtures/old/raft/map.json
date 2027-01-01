@@ -1,0 +1,166 @@
+{
+  "summary": "The Raft consensus algorithm in Go, used by etcd: a state machine without network or disk of its own. It takes messages and ticks, and says what to send, to store and to apply.",
+  "modules": [
+    {
+      "id": "core",
+      "name": "The state machine",
+      "about": "Terms, elections, and what each role does with a message.",
+      "paths": [
+        "raft.go"
+      ]
+    },
+    {
+      "id": "log",
+      "name": "The log",
+      "about": "Entries, stored and not yet stored, and what is committed.",
+      "paths": [
+        "log.go",
+        "log_unstable.go",
+        "storage.go"
+      ]
+    },
+    {
+      "id": "quorum",
+      "name": "Majorities",
+      "about": "Which index and which vote has a majority, in one group or two.",
+      "paths": [
+        "quorum"
+      ]
+    },
+    {
+      "id": "tracker",
+      "name": "Progress",
+      "about": "What the leader knows of each follower.",
+      "paths": [
+        "tracker"
+      ]
+    },
+    {
+      "id": "node",
+      "name": "The driver",
+      "about": "The loop between the application and the state machine.",
+      "paths": [
+        "node.go",
+        "rawnode.go"
+      ]
+    },
+    {
+      "id": "confchange",
+      "name": "Changing the members",
+      "about": "From one group of servers to another.",
+      "paths": [
+        "confchange"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "Step",
+      "about": "Every message goes in here.",
+      "source": {
+        "file": "raft.go",
+        "lines": [
+          1089,
+          1271
+        ]
+      }
+    },
+    {
+      "name": "Tick",
+      "about": "Time goes in here, for a follower and for a leader.",
+      "source": {
+        "file": "raft.go",
+        "lines": [
+          850,
+          889
+        ]
+      }
+    }
+  ],
+  "flows": [
+    {
+      "name": "An entry becomes safe",
+      "steps": [
+        {
+          "about": "The leader appends it to its own log.",
+          "source": {
+            "file": "raft.go",
+            "lines": [
+              812,
+              847
+            ]
+          }
+        },
+        {
+          "about": "A follower checks what stands before it and takes it.",
+          "source": {
+            "file": "raft.go",
+            "lines": [
+              1783,
+              1795
+            ]
+          }
+        },
+        {
+          "about": "The answer moves the progress of the follower.",
+          "source": {
+            "file": "raft.go",
+            "lines": [
+              1519,
+              1522
+            ]
+          }
+        },
+        {
+          "about": "The leader asks for the index a majority has.",
+          "source": {
+            "file": "raft.go",
+            "lines": [
+              775,
+              779
+            ]
+          }
+        },
+        {
+          "about": "It commits when the term is its own.",
+          "source": {
+            "file": "log.go",
+            "lines": [
+              455,
+              464
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "about": "The library stores and sends nothing: an application that sends before it has stored breaks the promise.",
+      "source": {
+        "file": "doc.go",
+        "lines": [
+          60,
+          100
+        ]
+      }
+    }
+  ],
+  "unknown": [
+    "How etcd itself drives this library: it is not in this repository."
+  ],
+  "terms": [
+    {
+      "word": "term",
+      "means": "A number that grows with each election: the time of one leader."
+    },
+    {
+      "word": "committed",
+      "means": "On a majority of servers, never to be lost."
+    },
+    {
+      "word": "quorum",
+      "means": "As many servers as are needed to decide."
+    }
+  ]
+}

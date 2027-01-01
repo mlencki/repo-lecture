@@ -1,0 +1,17 @@
+.theatre:fullscreen {
+    --container-stage: min(100vw, (100dvh - 6.25rem) * 16 / 9);
+    --container-theatre: var(--container-stage);
+    align-items: center;
+    justify-content: safe center;
+    width: 100%;
+    background: var(--ground);
+}
+/* On a phone the page scrolls anyway, and the picture stays as wide as the window. */
+:root {
+    --least-stage: 26rem;
+}
+@media (width >= 64rem) and (height >= 40rem) {
+    :root {
+        --least-stage: 14rem;
+    }
+}

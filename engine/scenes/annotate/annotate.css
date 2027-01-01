@@ -1,0 +1,11 @@
+.annotate .note {
+    position: absolute;
+    left: 1190px;
+    width: 570px;
+    display: flex;
+    gap: 18px;
+    padding: 4px 0 0 0;
+}
+.annotate .note p {
+    margin: 0;
+}

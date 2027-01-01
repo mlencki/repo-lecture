@@ -1,0 +1,26 @@
+[
+ {
+  "scene": "title",
+  "words": "Module 1 · Orders How an order is made One handler, four steps What stops an empty cart When the money is taken This lesson follows one request through the shop: the one that turns a cart into an order."
+ },
+ {
+  "scene": "code",
+  "words": "Module 1 · Orders · How an order is made src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } Where the request is Find the cart carts.find Is it empty? answer 422 and stop Create the order orders.create Charge payments.charge The handler starts by finding the cart of the user who sent the request."
+ },
+ {
+  "scene": "code",
+  "words": "Module 1 · Orders · How an order is made src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } Where the request is Find the cart carts.find Is it empty? answer 422 and stop Create the order orders.create Charge payments.charge and the request ends here."
+ },
+ {
+  "scene": "code",
+  "words": "Module 1 · Orders · How an order is made src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } Where the request is Find the cart carts.find Is it empty? answer 422 and stop Create the order orders.create Charge payments.charge 422 tells the caller that the request was understood, but cannot be carried out."
+ },
+ {
+  "scene": "code",
+  "words": "Module 1 · Orders · How an order is made src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } Where the request is Find the cart carts.find Is it empty? answer 422 and stop Create the order orders.create Charge payments.charge Only then is the order created from the cart, and only after that is the payment charged."
+ },
+ {
+  "scene": "summary",
+  "words": "Module 1 · Orders · How an order is made To keep 1 An empty cart never reaches payment 2 The order is a copy of the cart 3 Money is taken last src/orders/create.js src/orders/store.js So the order of the lines is the rule of the shop: check first, create second, charge last."
+ }
+]

@@ -1,0 +1,51 @@
+.timeline .axis {
+    position: absolute;
+    height: 2px;
+    background: var(--rule);
+}
+.timeline .event {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 0 var(--space-sides);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.timeline .time {
+    font: var(--font-time);
+    height: 40px;
+    margin-bottom: 72px;
+    font-variant-ligatures: none;
+    white-space: nowrap;
+    color: var(--ink-muted);
+}
+.timeline .point {
+    position: absolute;
+    left: 50%;
+    top: 66px;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid var(--ink-dim);
+    background: var(--ground);
+}
+.timeline .event[data-passed="true"] .point {
+    background: var(--ink-dim);
+}
+.timeline .label {
+    font: var(--font-label);
+}
+.timeline .note {
+    font: var(--font-note);
+    margin-top: var(--space-above);
+    color: var(--ink-muted);
+}
+.timeline .dot {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent);
+}

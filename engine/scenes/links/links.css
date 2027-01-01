@@ -1,0 +1,34 @@
+.links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.links .eyebrow {
+    margin-bottom: 18px;
+}
+.links a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 2px var(--space-between);
+    padding: 18px 0;
+    color: var(--ink);
+    text-decoration: none;
+    border-top: 1px solid var(--rule);
+}
+.links b {
+    font: var(--font-title);
+    grid-column: 1 / -1;
+}
+.links a:hover b,
+.links a:focus-visible b {
+    color: var(--accent);
+}
+.links code {
+    font: var(--font-site);
+    color: var(--accent);
+}
+.links span {
+    font: var(--font-why);
+    color: var(--ink-muted);
+}

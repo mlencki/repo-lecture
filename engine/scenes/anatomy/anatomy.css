@@ -1,0 +1,43 @@
+.anatomy .whole {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.anatomy pre {
+    position: absolute;
+    top: 0;
+    margin: 0;
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    line-height: 60px;
+    white-space: pre;
+    color: var(--code-plain);
+}
+.anatomy .taken > i {
+    position: absolute;
+    top: 62px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+.anatomy .taken > .badge {
+    position: absolute;
+    top: 74px;
+}
+.anatomy .means {
+    font: var(--font-meaning);
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: grid;
+    align-items: center;
+    gap: 24px;
+    height: var(--space-row);
+    border-top: 1px solid var(--rule);
+}
+.anatomy .means code {
+    font: var(--font-piece);
+    font-variant-ligatures: none;
+    white-space: pre;
+    color: var(--accent);
+}

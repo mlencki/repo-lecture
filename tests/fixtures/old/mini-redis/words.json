@@ -1,0 +1,58 @@
+[
+ {
+  "scene": "title",
+  "words": "A request A request that comes in pieces A request is a frame, and a frame can come in pieces Keys that expire, and one task that sleeps until then How the server stops without cutting anybody off what happens when only half of the request arrives."
+ },
+ {
+  "scene": "anatomy",
+  "words": "A request · A request that comes in pieces *2\\r\\n$3\\r\\nGET\\r\\n$3\\r\\nfoo\\r\\n 1 1 *2 an array: two parts follow 2 2 $3 the next part has three bytes 3 3 GET the command 4 4 foo the key exactly that many bytes. So the reader always knows how much is missing."
+ },
+ {
+  "scene": "cells",
+  "words": "A request · A request that comes in pieces The read buffer of one connection 0 1 2 *2 $3 GE incomplete: nothing is taken out, more is read looks at the buffer, finds the frame incomplete, and reads again."
+ },
+ {
+  "scene": "cells",
+  "words": "A request · A request that comes in pieces The read buffer of one connection 0 1 2 3 4 5 6 *2 $3 GET $3 foo *2 $ one whole frame, and a piece of the next The next read brings the rest, and also the beginning of another request."
+ },
+ {
+  "scene": "cells",
+  "words": "A request · A request that comes in pieces The read buffer of one connection 0 1 2 3 4 5 6 *2 $ the buffer moves on by the length of the frame and none is read twice from the network."
+ },
+ {
+  "scene": "runs",
+  "words": "A request · A request that comes in pieces src/connection.rs 69 if 0 == self.stream. read_buf (& mut self.buffer). await ? { 70 // The remote closed the connection. For this to be a clean 71 // shutdown, there should be no data in the read buffer. If 72 // there is, this means that the peer closed the socket while 73 // sending a frame. 74 if self.buffer. is_empty () { 75 return Ok(None); 76 } else { 77 return Err( \"connection reset by peer\" . into ()); 78 } 79 } Between frames No frame, no error In half a frame An error: connection reset frame in the buffer is an error, because somebody was in the middle of a sentence."
+ },
+ {
+  "scene": "cells",
+  "words": "A request · A request that comes in pieces Expirations, sorted by time 0 1 2 2s cat 5s mug 9s pen made-up keys: the task sleeps until the first when. The first one in it is always the next to go."
+ },
+ {
+  "scene": "lanes",
+  "words": "A request · A request that comes in pieces woken: sooner than 9 set set clean-up task sleeps until 9 sleeps until 6 it must be woken, or it would sleep too long. If yours expires later, it is left alone."
+ },
+ {
+  "scene": "code",
+  "words": "A request · A request that comes in pieces src/db.rs 207 } 208 209 // Release the mutex before notifying the background task. This helps 210 // reduce contention by avoiding the background task waking up only to 211 // be unable to acquire the mutex due to this function still holding it. 212 drop (state); 213 214 if notify { 215 // Finally, only notify the background task if it needs to update 216 // its state to reflect a new expiration. 217 self.shared.background_task. notify_one (); 218 } 219 } 220 221 /// Returns a `Receiver` for the requested channel. round, it would wake up and at once wait for the lock."
+ },
+ {
+  "scene": "holders",
+  "words": "A request · A request that comes in pieces connection one connection two the clean-up task has a handle of its own the shared data shared by 3 holders can never end the task: it is one of them."
+ },
+ {
+  "scene": "annotate",
+  "words": "A request · A request that comes in pieces src/db.rs 272 /// `DbShutdown`s `Drop` implementation. 273 fn shutdown_purge_task (&self) { 274 // The background task must be signaled to shut down. This is done by 275 // setting `State::shutdown` to `true` and signalling the task. 276 let mut state = self.shared.state. lock (). unwrap (); 1 277 state.shutdown = true; 278 279 // Drop the lock before signalling the background task. This helps 280 // reduce lock contention by ensuring the background task doesn't 281 // wake up only to be unable to acquire the mutex. 2 282 drop (state); 3 283 self.shared.background_task. notify_one (); 284 } 285 } 286 1 the flag the task looks at 2 the lock goes before the wake-up, again 3 the task wakes, sees the flag, ends it raises a flag, and it wakes the task, which then sees the flag and ends."
+ },
+ {
+  "scene": "domino",
+  "words": "A request · A request that comes in pieces The server drops its sender → The last connection drops the last one → The channel closes → The server stops never uses, and when the last sender is gone, the channel closes. That silence is the message."
+ },
+ {
+  "scene": "domino",
+  "words": "A request · A request that comes in pieces The server drops its sender taken away One sender is always left The channel stays open The server waits for ever channel never closes, and the server waits for a goodbye from itself."
+ },
+ {
+  "scene": "summary",
+  "words": "A request · A request that comes in pieces To keep 1 Lengths first: a reader knows what is missing 2 One sleeping task, woken only when it must be 3 Drop the lock, then wake 4 A dropped sender is a message src/connection.rs src/db.rs src/server.rs is dropped, and you will understand most of it."
+ }
+]

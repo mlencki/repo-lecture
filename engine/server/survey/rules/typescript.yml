@@ -1,0 +1,62 @@
+# The rules of ast-grep find an exported variable only when it stands alone and ends with a semicolon.
+id: ts-exported-variable
+language: TypeScript
+role: item
+symbolType: constant
+rule:
+    kind: variable_declarator
+    has: { field: name, pattern: $NAME }
+    inside:
+        any: [{ kind: lexical_declaration }, { kind: variable_declaration }]
+        inside:
+            kind: export_statement
+            not:
+                any:
+                    - pattern: "export const $N = $V;"
+                    - pattern: "export let $N = $V;"
+                    - pattern: "export const $N: $T = $V;"
+                    - pattern: "export let $N: $T = $V;"
+name: $NAME
+isExported: true
+---
+id: ts-top-level-var
+language: TypeScript
+role: item
+symbolType: variable
+rule:
+    kind: variable_declarator
+    has: { field: name, pattern: $NAME }
+    inside: { kind: variable_declaration, inside: { kind: program } }
+name: $NAME
+isExported: false
+---
+id: tsx-exported-variable
+language: Tsx
+role: item
+symbolType: constant
+rule:
+    kind: variable_declarator
+    has: { field: name, pattern: $NAME }
+    inside:
+        any: [{ kind: lexical_declaration }, { kind: variable_declaration }]
+        inside:
+            kind: export_statement
+            not:
+                any:
+                    - pattern: "export const $N = $V;"
+                    - pattern: "export let $N = $V;"
+                    - pattern: "export const $N: $T = $V;"
+                    - pattern: "export let $N: $T = $V;"
+name: $NAME
+isExported: true
+---
+id: tsx-top-level-var
+language: Tsx
+role: item
+symbolType: variable
+rule:
+    kind: variable_declarator
+    has: { field: name, pattern: $NAME }
+    inside: { kind: variable_declaration, inside: { kind: program } }
+name: $NAME
+isExported: false

@@ -1,0 +1,30 @@
+.http {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-between);
+}
+.http .box {
+    font: var(--font-line);
+    font-variant-ligatures: none;
+}
+.http .eyebrow {
+    margin-bottom: 14px;
+    font-family: var(--sans);
+}
+.http .line {
+    line-height: 40px;
+}
+.http .line b {
+    font-weight: 600;
+    color: var(--accent);
+}
+.http .header {
+    color: var(--ink-muted);
+}
+.http pre {
+    margin: 14px 0 0;
+    padding-top: 14px;
+    font: inherit;
+    box-shadow: inset 0 1px 0 var(--rule);
+}

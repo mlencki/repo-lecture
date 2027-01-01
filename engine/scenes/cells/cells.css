@@ -1,0 +1,154 @@
+.cells {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+}
+.cells .eyebrow {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.cells .place,
+.cells .held {
+    position: absolute;
+    width: 5.12em;
+    margin: 0 0.24em;
+}
+.cells .place i {
+    display: block;
+    box-sizing: border-box;
+    height: 4.64em;
+    margin-bottom: 0.24em;
+    border: 2px dashed var(--rule);
+    border-radius: 12px;
+}
+.cells .place .light {
+    position: absolute;
+    inset: 0 0 auto;
+}
+.cells .place span {
+    font: 0.84em / 1.43 var(--mono);
+    color: var(--ink-muted);
+}
+.cells .held {
+    height: 4.64em;
+    font: 500 1em / 4.64 var(--mono);
+    font-variant-ligatures: none;
+    white-space: pre;
+    background: var(--panel);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 2px var(--ink-dim);
+}
+.cells .place .light,
+.cells .held i {
+    border-radius: 12px;
+    background: var(--lit);
+    border: 3px solid var(--accent);
+    box-sizing: border-box;
+}
+.cells .held i {
+    position: absolute;
+    inset: 0;
+}
+.cells .held span {
+    position: relative;
+}
+.cells .pointer {
+    position: absolute;
+    width: 5.83em;
+    font-size: 0.96em;
+    font-weight: 600;
+    line-height: 1.58;
+    white-space: nowrap;
+    color: var(--accent);
+}
+.cells .pointer i {
+    display: block;
+    width: 0;
+    margin: 0 auto;
+    border: 0.46em solid transparent;
+    border-top: 0;
+    border-bottom-color: var(--accent);
+}
+.cells p {
+    position: absolute;
+    left: 160px;
+    right: 160px;
+    margin: 0;
+    font-size: 30px;
+    line-height: 44px;
+}
+.grid-of > * {
+    position: absolute;
+}
+.grid-of > div:not([class]),
+.grid-of > div:not([class]) > div {
+    position: absolute;
+    inset: 0;
+}
+.grid-of small {
+    font: var(--font-head);
+    white-space: nowrap;
+    color: var(--ink-muted);
+}
+.grid-of .row-name {
+    font: var(--font-name);
+    position: absolute;
+    white-space: nowrap;
+}
+.grid-of .slot,
+.grid-of .value {
+    font: var(--font-value);
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px dashed var(--rule);
+    border-radius: 10px;
+}
+.grid-of .value {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-variant-ligatures: none;
+    white-space: pre;
+    background: var(--panel);
+    border: 2px solid var(--ink-dim);
+}
+.grid-of .value[data-lit="true"] {
+    background: var(--lit);
+    border-color: var(--accent);
+}
+.grid-of .value[data-shaded="true"] {
+    border-color: transparent;
+}
+.grid-of .value[data-shaded="true"][data-lit="true"] {
+    border: 4px solid var(--ink);
+}
+.grid-of .group-of {
+    display: grid;
+    height: 72px;
+    white-space: nowrap;
+    border-bottom: 4px solid var(--ink-dim);
+}
+.grid-of .group-of b {
+    font: var(--font-group);
+}
+.grid-of .group-of span {
+    font: var(--font-note);
+    color: var(--ink-muted);
+}
+.grid-of .pointer {
+    font: var(--font-pointer);
+}
+.grid-of p {
+    font: var(--font-remark);
+    left: 0;
+    right: 0;
+}
+.grid-of .line-of {
+    width: 4px;
+    background: var(--accent);
+}
+.grid-of .line-word {
+    font: var(--font-word);
+    white-space: nowrap;
+    color: var(--accent);
+}

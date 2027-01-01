@@ -1,0 +1,19 @@
+{
+    // Tests count as users: what only a test uses is not reported.
+    // The page is reached from index.html and Vite's settings by their path, which knip does not read.
+    "entry": [
+        "engine/cli.ts",
+        "engine/web/main.tsx",
+        "engine/web/vite.config.ts",
+        "tests/pictures/{config,scenes.spec}.ts"
+    ],
+    "project": ["engine/**/*.{ts,tsx}", "tests/**/*.ts", "!tests/fixtures/**"],
+    "vitest": { "config": "tests/vitest.config.ts" },
+    "playwright": { "config": "tests/playwright.config.ts" },
+    // Not imported: engine/server/survey/ast-grep.ts starts the program inside it by its path.
+    "ignoreDependencies": ["@ast-grep/cli"],
+    // No packages: the Dockerfile puts them into the image.
+    "ignoreBinaries": ["ffmpeg", "ffprobe", "ruff", "shellcheck"],
+    // An `export` too many on a name its own file uses is a matter of tidiness and no dead code.
+    "ignoreExportsUsedInFile": true
+}

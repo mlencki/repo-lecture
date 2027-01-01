@@ -1,0 +1,83 @@
+.share-of {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.share-of .entire {
+    position: absolute;
+    left: 0;
+    box-sizing: border-box;
+    background: var(--panel);
+    border: 2px dashed var(--ink-dim);
+    border-radius: 12px;
+}
+.share-of .part {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--ink-dim);
+    border-radius: 8px;
+}
+.share-of .colour {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+}
+.share-of .part .badge {
+    position: relative;
+    color: var(--ink);
+    background: var(--ground);
+}
+.share-of .limit {
+    position: absolute;
+    border-left: 4px solid var(--ink);
+}
+.share-of .limit span {
+    position: absolute;
+    right: 14px;
+    top: -26px;
+    font-size: 24px;
+    line-height: 30px;
+    white-space: nowrap;
+}
+.share-of ol {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 60px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.share-of li {
+    height: 92px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.share-of .badge.none {
+    box-sizing: border-box;
+    background: none;
+    border: 2px dashed var(--ink-dim);
+}
+.share-of li b {
+    width: 130px;
+    text-align: right;
+    font-size: 38px;
+    font-weight: 600;
+}
+.share-of li[data-lit="true"] b {
+    color: var(--accent);
+}
+.share-of .label {
+    font-size: 27px;
+    line-height: 34px;
+}
+.share-of small {
+    display: block;
+    font: 24px / 30px var(--mono);
+    color: var(--ink-muted);
+}

@@ -1,0 +1,91 @@
+.plot {
+    position: absolute;
+    inset: 0;
+}
+.plot svg {
+    position: absolute;
+    inset: 0;
+}
+.plot .grid {
+    stroke: var(--rule);
+    stroke-width: 1.5;
+}
+.plot .tick {
+    font: 23.5px var(--mono);
+    fill: var(--ink-muted);
+}
+.plot .limit {
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 10 8;
+}
+.plot .limit-name {
+    position: absolute;
+    font-size: 24px;
+    line-height: 32px;
+}
+.plot .line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.plot circle {
+    fill: var(--accent);
+}
+/* The second and the third line differ from the first by their stroke too, not by colour alone. */
+.plot [data-line="1"] .line {
+    stroke: var(--ink);
+    stroke-dasharray: 4 14;
+}
+.plot [data-line="1"] circle {
+    fill: var(--ink);
+}
+.plot [data-line="2"] .line {
+    stroke: var(--ink-muted);
+    stroke-width: 4;
+}
+.plot [data-line="2"] circle {
+    fill: var(--ink-muted);
+}
+.plot b {
+    position: absolute;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 36px;
+    white-space: nowrap;
+    color: var(--accent);
+}
+.plot b[data-line="1"] {
+    color: var(--ink);
+}
+.plot b[data-line="2"] {
+    color: var(--ink-muted);
+}
+.plot .mark circle {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+}
+.plot .mark text {
+    font: 600 24px var(--sans);
+    fill: var(--ink);
+    stroke: var(--ground);
+    stroke-width: 8;
+    paint-order: stroke;
+}
+.plot .axis {
+    position: absolute;
+    bottom: 0;
+    text-align: right;
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--ink-muted);
+}
+.plot .axis.up {
+    left: 0;
+    top: 32px;
+    bottom: auto;
+    text-align: left;
+}

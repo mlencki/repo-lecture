@@ -1,0 +1,36 @@
+.spot .line {
+    position: absolute;
+    left: 15px;
+    padding: 0;
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 8px;
+}
+.spot button.line {
+    cursor: pointer;
+}
+.spot button.line:hover,
+.spot button.line:focus-visible {
+    border-color: var(--accent);
+}
+/* A wrong press: the line stays framed, with a cross before its number. */
+.spot .line[data-wrong] {
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 20px;
+    color: var(--ink);
+    border: 2px solid var(--ink-muted);
+}
+.spot .verdict {
+    margin: 0;
+    font-size: 26px;
+    line-height: 36px;
+}
+.spot .task h2 {
+    margin-bottom: 20px;
+}
+.spot .verdict[data-found="true"] {
+    font-weight: 600;
+    color: var(--accent);
+}

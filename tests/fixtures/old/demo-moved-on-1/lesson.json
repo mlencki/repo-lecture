@@ -1,0 +1,2602 @@
+{
+ "id": "01-04-moved-on",
+ "module": "Orders",
+ "title": "One picture after another of the same kind, 1",
+ "segments": [
+  {
+   "say": "This is what title can show when it says more than usual.",
+   "scene": {
+    "type": "title",
+    "points": [
+     "One handler, four steps",
+     "What stops an empty cart",
+     "When the money is taken"
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is anatomy, moved on to another place.",
+   "scene": {
+    "type": "anatomy",
+    "text": "return res.status(422).json({ error: 'Cart is empty' });",
+    "file": "src/orders/create.js",
+    "parts": [
+     {
+      "piece": "return",
+      "means": "Nothing after this line runs: no order, no charge."
+     },
+     {
+      "piece": "status(422)",
+      "means": "The request was understood and cannot be carried out."
+     },
+     {
+      "piece": "{ error: 'Cart is empty' }",
+      "means": "The body: the reason, for whoever called."
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is anatomy, moved on to another place.",
+   "scene": {
+    "type": "anatomy",
+    "text": "return res.status(422).json({ error: 'Cart is empty' });",
+    "file": "src/orders/create.js",
+    "parts": [
+     {
+      "piece": "return",
+      "means": "Nothing after this line runs: no order, no charge."
+     },
+     {
+      "piece": "status(422)",
+      "means": "The request was understood and cannot be carried out."
+     },
+     {
+      "piece": "{ error: 'Cart is empty' }",
+      "means": "The body: the reason, for whoever called."
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is anatomy, moved on to another place.",
+   "scene": {
+    "type": "anatomy",
+    "text": "return res.status(422).json({ error: 'Cart is empty' });",
+    "file": "src/orders/create.js",
+    "parts": [
+     {
+      "piece": "return",
+      "means": "Nothing after this line runs: no order, no charge."
+     },
+     {
+      "piece": "status(422)",
+      "means": "The request was understood and cannot be carried out."
+     },
+     {
+      "piece": "{ error: 'Cart is empty' }",
+      "means": "The body: the reason, for whoever called."
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is outline, moved on to another place.",
+   "scene": {
+    "type": "outline",
+    "file": "src/orders/create.js",
+    "parts": [
+     {
+      "name": "What it needs",
+      "lines": [
+       1,
+       3
+      ],
+      "note": "carts, payments and the store of orders"
+     },
+     {
+      "name": "The cart, or the end",
+      "lines": [
+       6,
+       9
+      ],
+      "note": "an empty cart is refused here"
+     },
+     {
+      "name": "The order and the charge",
+      "lines": [
+       10,
+       12
+      ]
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is outline, moved on to another place.",
+   "scene": {
+    "type": "outline",
+    "file": "src/orders/create.js",
+    "parts": [
+     {
+      "name": "What it needs",
+      "lines": [
+       1,
+       3
+      ],
+      "note": "carts, payments and the store of orders"
+     },
+     {
+      "name": "The cart, or the end",
+      "lines": [
+       6,
+       9
+      ],
+      "note": "an empty cart is refused here"
+     },
+     {
+      "name": "The order and the charge",
+      "lines": [
+       10,
+       12
+      ]
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is outline, moved on to another place.",
+   "scene": {
+    "type": "outline",
+    "file": "src/orders/create.js",
+    "parts": [
+     {
+      "name": "What it needs",
+      "lines": [
+       1,
+       3
+      ],
+      "note": "carts, payments and the store of orders"
+     },
+     {
+      "name": "The cart, or the end",
+      "lines": [
+       6,
+       9
+      ],
+      "note": "an empty cart is refused here"
+     },
+     {
+      "name": "The order and the charge",
+      "lines": [
+       10,
+       12
+      ]
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is blocks, moved on to another place.",
+   "scene": {
+    "type": "blocks",
+    "file": "src/orders/create.js",
+    "lines": [
+     5,
+     13
+    ],
+    "blocks": [
+     {
+      "lines": [
+       5,
+       13
+      ],
+      "label": "The handler",
+      "note": "runs once for each request"
+     },
+     {
+      "lines": [
+       7,
+       9
+      ],
+      "label": "Only for an empty cart",
+      "note": "and then nothing below runs"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is blocks, moved on to another place.",
+   "scene": {
+    "type": "blocks",
+    "file": "src/orders/create.js",
+    "lines": [
+     5,
+     13
+    ],
+    "blocks": [
+     {
+      "lines": [
+       5,
+       13
+      ],
+      "label": "The handler",
+      "note": "runs once for each request"
+     },
+     {
+      "lines": [
+       7,
+       9
+      ],
+      "label": "Only for an empty cart",
+      "note": "and then nothing below runs"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is blocks, moved on to another place.",
+   "scene": {
+    "type": "blocks",
+    "file": "src/orders/create.js",
+    "lines": [
+     5,
+     13
+    ],
+    "blocks": [
+     {
+      "lines": [
+       5,
+       13
+      ],
+      "label": "The handler",
+      "note": "runs once for each request"
+     },
+     {
+      "lines": [
+       7,
+       9
+      ],
+      "label": "Only for an empty cart",
+      "note": "and then nothing below runs"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is uses, moved on to another place.",
+   "scene": {
+    "type": "uses",
+    "file": "src/orders/create.js",
+    "name": "cart",
+    "sets": [
+     6
+    ],
+    "parts": [
+     {
+      "name": "What it needs",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "name": "The cart, or the end",
+      "from": 5,
+      "to": 9
+     },
+     {
+      "name": "The order and the charge",
+      "from": 10,
+      "to": 13
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is uses, moved on to another place.",
+   "scene": {
+    "type": "uses",
+    "file": "src/orders/create.js",
+    "name": "cart",
+    "sets": [
+     6
+    ],
+    "parts": [
+     {
+      "name": "What it needs",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "name": "The cart, or the end",
+      "from": 5,
+      "to": 9
+     },
+     {
+      "name": "The order and the charge",
+      "from": 10,
+      "to": 13
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is uses, moved on to another place.",
+   "scene": {
+    "type": "uses",
+    "file": "src/orders/create.js",
+    "name": "cart",
+    "sets": [
+     6
+    ],
+    "parts": [
+     {
+      "name": "What it needs",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "name": "The cart, or the end",
+      "from": 5,
+      "to": 9
+     },
+     {
+      "name": "The order and the charge",
+      "from": 10,
+      "to": 13
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is copies, moved on to another place.",
+   "scene": {
+    "type": "copies",
+    "copies": [
+     {
+      "file": "src/orders/create.js",
+      "line": 1
+     },
+     {
+      "file": "src/orders/create.js",
+      "line": 2
+     },
+     {
+      "file": "src/orders/create.js",
+      "line": 3
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is copies, moved on to another place.",
+   "scene": {
+    "type": "copies",
+    "copies": [
+     {
+      "file": "src/orders/create.js",
+      "line": 1
+     },
+     {
+      "file": "src/orders/create.js",
+      "line": 2
+     },
+     {
+      "file": "src/orders/create.js",
+      "line": 3
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is copies, moved on to another place.",
+   "scene": {
+    "type": "copies",
+    "copies": [
+     {
+      "file": "src/orders/create.js",
+      "line": 1
+     },
+     {
+      "file": "src/orders/create.js",
+      "line": 2
+     },
+     {
+      "file": "src/orders/create.js",
+      "line": 3
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is journey, moved on to another place.",
+   "scene": {
+    "type": "journey",
+    "stops": [
+     {
+      "name": "The request",
+      "note": "POST /orders",
+      "fields": [
+       {
+        "name": "user.id",
+        "value": "7"
+       }
+      ]
+     },
+     {
+      "name": "The cart",
+      "note": "src/carts.js",
+      "fields": [
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       }
+      ]
+     },
+     {
+      "name": "The order",
+      "note": "src/orders/store.js",
+      "fields": [
+       {
+        "name": "id",
+        "value": "1"
+       },
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       },
+       {
+        "name": "total",
+        "value": "30"
+       },
+       {
+        "name": "paid",
+        "value": "false"
+       }
+      ]
+     },
+     {
+      "name": "The charged order",
+      "note": "src/payments.js",
+      "fields": [
+       {
+        "name": "id",
+        "value": "1"
+       },
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       },
+       {
+        "name": "total",
+        "value": "30"
+       },
+       {
+        "name": "paid",
+        "value": "true"
+       }
+      ]
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is journey, moved on to another place.",
+   "scene": {
+    "type": "journey",
+    "stops": [
+     {
+      "name": "The request",
+      "note": "POST /orders",
+      "fields": [
+       {
+        "name": "user.id",
+        "value": "7"
+       }
+      ]
+     },
+     {
+      "name": "The cart",
+      "note": "src/carts.js",
+      "fields": [
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       }
+      ]
+     },
+     {
+      "name": "The order",
+      "note": "src/orders/store.js",
+      "fields": [
+       {
+        "name": "id",
+        "value": "1"
+       },
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       },
+       {
+        "name": "total",
+        "value": "30"
+       },
+       {
+        "name": "paid",
+        "value": "false"
+       }
+      ]
+     },
+     {
+      "name": "The charged order",
+      "note": "src/payments.js",
+      "fields": [
+       {
+        "name": "id",
+        "value": "1"
+       },
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       },
+       {
+        "name": "total",
+        "value": "30"
+       },
+       {
+        "name": "paid",
+        "value": "true"
+       }
+      ]
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is journey, moved on to another place.",
+   "scene": {
+    "type": "journey",
+    "stops": [
+     {
+      "name": "The request",
+      "note": "POST /orders",
+      "fields": [
+       {
+        "name": "user.id",
+        "value": "7"
+       }
+      ]
+     },
+     {
+      "name": "The cart",
+      "note": "src/carts.js",
+      "fields": [
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       }
+      ]
+     },
+     {
+      "name": "The order",
+      "note": "src/orders/store.js",
+      "fields": [
+       {
+        "name": "id",
+        "value": "1"
+       },
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       },
+       {
+        "name": "total",
+        "value": "30"
+       },
+       {
+        "name": "paid",
+        "value": "false"
+       }
+      ]
+     },
+     {
+      "name": "The charged order",
+      "note": "src/payments.js",
+      "fields": [
+       {
+        "name": "id",
+        "value": "1"
+       },
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       },
+       {
+        "name": "total",
+        "value": "30"
+       },
+       {
+        "name": "paid",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is chart, moved on to another place.",
+   "scene": {
+    "type": "chart",
+    "title": "Lines in each file of the shop",
+    "unit": "lines",
+    "bars": [
+     {
+      "label": "src/orders/create.js",
+      "value": 13
+     },
+     {
+      "label": "src/orders/store.js",
+      "value": 9
+     },
+     {
+      "label": "src/carts.js",
+      "value": 8
+     },
+     {
+      "label": "src/payments.js",
+      "value": 7
+     },
+     {
+      "label": "src/app.js",
+      "value": 7
+     },
+     {
+      "label": "src/routes.js",
+      "value": 6
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is chart, moved on to another place.",
+   "scene": {
+    "type": "chart",
+    "title": "Lines in each file of the shop",
+    "unit": "lines",
+    "bars": [
+     {
+      "label": "src/orders/create.js",
+      "value": 13
+     },
+     {
+      "label": "src/orders/store.js",
+      "value": 9
+     },
+     {
+      "label": "src/carts.js",
+      "value": 8
+     },
+     {
+      "label": "src/payments.js",
+      "value": 7
+     },
+     {
+      "label": "src/app.js",
+      "value": 7
+     },
+     {
+      "label": "src/routes.js",
+      "value": 6
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is chart, moved on to another place.",
+   "scene": {
+    "type": "chart",
+    "title": "Lines in each file of the shop",
+    "unit": "lines",
+    "bars": [
+     {
+      "label": "src/orders/create.js",
+      "value": 13
+     },
+     {
+      "label": "src/orders/store.js",
+      "value": 9
+     },
+     {
+      "label": "src/carts.js",
+      "value": 8
+     },
+     {
+      "label": "src/payments.js",
+      "value": 7
+     },
+     {
+      "label": "src/app.js",
+      "value": 7
+     },
+     {
+      "label": "src/routes.js",
+      "value": 6
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is sieve, moved on to another place.",
+   "scene": {
+    "type": "sieve",
+    "rule": "a cart with something in it",
+    "items": [
+     {
+      "in": "mug, pen",
+      "out": "mug, pen",
+      "why": "becomes an order"
+     },
+     {
+      "in": "(empty)",
+      "why": "422"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is sieve, moved on to another place.",
+   "scene": {
+    "type": "sieve",
+    "rule": "a cart with something in it",
+    "items": [
+     {
+      "in": "mug, pen",
+      "out": "mug, pen",
+      "why": "becomes an order"
+     },
+     {
+      "in": "(empty)",
+      "why": "422"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is sieve, moved on to another place.",
+   "scene": {
+    "type": "sieve",
+    "rule": "a cart with something in it",
+    "items": [
+     {
+      "in": "mug, pen",
+      "out": "mug, pen",
+      "why": "becomes an order"
+     },
+     {
+      "in": "(empty)",
+      "why": "422"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is layers, moved on to another place.",
+   "scene": {
+    "type": "layers",
+    "layers": [
+     {
+      "name": "Routing",
+      "note": "which address goes to which handler",
+      "inside": [
+       "routes.js"
+      ]
+     },
+     {
+      "name": "Handlers",
+      "note": "one function for each kind of request",
+      "inside": [
+       "orders/create.js"
+      ]
+     },
+     {
+      "name": "Stores and services",
+      "note": "where data is kept and money is taken",
+      "inside": [
+       "carts.js",
+       "orders/store.js",
+       "payments.js"
+      ]
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is layers, moved on to another place.",
+   "scene": {
+    "type": "layers",
+    "layers": [
+     {
+      "name": "Routing",
+      "note": "which address goes to which handler",
+      "inside": [
+       "routes.js"
+      ]
+     },
+     {
+      "name": "Handlers",
+      "note": "one function for each kind of request",
+      "inside": [
+       "orders/create.js"
+      ]
+     },
+     {
+      "name": "Stores and services",
+      "note": "where data is kept and money is taken",
+      "inside": [
+       "carts.js",
+       "orders/store.js",
+       "payments.js"
+      ]
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is layers, moved on to another place.",
+   "scene": {
+    "type": "layers",
+    "layers": [
+     {
+      "name": "Routing",
+      "note": "which address goes to which handler",
+      "inside": [
+       "routes.js"
+      ]
+     },
+     {
+      "name": "Handlers",
+      "note": "one function for each kind of request",
+      "inside": [
+       "orders/create.js"
+      ]
+     },
+     {
+      "name": "Stores and services",
+      "note": "where data is kept and money is taken",
+      "inside": [
+       "carts.js",
+       "orders/store.js",
+       "payments.js"
+      ]
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is timeline, moved on to another place.",
+   "scene": {
+    "type": "timeline",
+    "events": [
+     {
+      "time": "on start",
+      "label": "The server listens",
+      "note": "src/app.js"
+     },
+     {
+      "time": "request",
+      "label": "The route is matched",
+      "note": "src/routes.js"
+     },
+     {
+      "time": "await 1",
+      "label": "The cart is found",
+      "note": "carts.find"
+     },
+     {
+      "time": "await 2",
+      "label": "The order is created",
+      "note": "orders.create"
+     },
+     {
+      "time": "await 3",
+      "label": "The order is charged",
+      "note": "payments.charge"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is timeline, moved on to another place.",
+   "scene": {
+    "type": "timeline",
+    "events": [
+     {
+      "time": "on start",
+      "label": "The server listens",
+      "note": "src/app.js"
+     },
+     {
+      "time": "request",
+      "label": "The route is matched",
+      "note": "src/routes.js"
+     },
+     {
+      "time": "await 1",
+      "label": "The cart is found",
+      "note": "carts.find"
+     },
+     {
+      "time": "await 2",
+      "label": "The order is created",
+      "note": "orders.create"
+     },
+     {
+      "time": "await 3",
+      "label": "The order is charged",
+      "note": "payments.charge"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is timeline, moved on to another place.",
+   "scene": {
+    "type": "timeline",
+    "events": [
+     {
+      "time": "on start",
+      "label": "The server listens",
+      "note": "src/app.js"
+     },
+     {
+      "time": "request",
+      "label": "The route is matched",
+      "note": "src/routes.js"
+     },
+     {
+      "time": "await 1",
+      "label": "The cart is found",
+      "note": "carts.find"
+     },
+     {
+      "time": "await 2",
+      "label": "The order is created",
+      "note": "orders.create"
+     },
+     {
+      "time": "await 3",
+      "label": "The order is charged",
+      "note": "payments.charge"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is history, moved on to another place.",
+   "scene": {
+    "type": "history",
+    "path": "src/orders",
+    "moments": [
+     {
+      "day": "2025-02-10",
+      "label": "The first order: a cart and a total"
+     },
+     {
+      "day": "2025-06-02",
+      "label": "An empty cart is refused"
+     },
+     {
+      "day": "2025-11-20",
+      "label": "The order is made before the charge"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is history, moved on to another place.",
+   "scene": {
+    "type": "history",
+    "path": "src/orders",
+    "moments": [
+     {
+      "day": "2025-02-10",
+      "label": "The first order: a cart and a total"
+     },
+     {
+      "day": "2025-06-02",
+      "label": "An empty cart is refused"
+     },
+     {
+      "day": "2025-11-20",
+      "label": "The order is made before the charge"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is history, moved on to another place.",
+   "scene": {
+    "type": "history",
+    "path": "src/orders",
+    "moments": [
+     {
+      "day": "2025-02-10",
+      "label": "The first order: a cart and a total"
+     },
+     {
+      "day": "2025-06-02",
+      "label": "An empty cart is refused"
+     },
+     {
+      "day": "2025-11-20",
+      "label": "The order is made before the charge"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is pileup, moved on to another place.",
+   "scene": {
+    "type": "pileup",
+    "title": "Orders in the memory of the shop, if it kept them",
+    "level": {
+     "at": 1,
+     "under": "just answered",
+     "over": "left behind"
+    },
+    "times": [
+     {
+      "label": "1 request",
+      "added": 1
+     },
+     {
+      "label": "2 requests",
+      "added": 1
+     },
+     {
+      "label": "5 requests",
+      "added": 3
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is pileup, moved on to another place.",
+   "scene": {
+    "type": "pileup",
+    "title": "Orders in the memory of the shop, if it kept them",
+    "level": {
+     "at": 1,
+     "under": "just answered",
+     "over": "left behind"
+    },
+    "times": [
+     {
+      "label": "1 request",
+      "added": 1
+     },
+     {
+      "label": "2 requests",
+      "added": 1
+     },
+     {
+      "label": "5 requests",
+      "added": 3
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is pileup, moved on to another place.",
+   "scene": {
+    "type": "pileup",
+    "title": "Orders in the memory of the shop, if it kept them",
+    "level": {
+     "at": 1,
+     "under": "just answered",
+     "over": "left behind"
+    },
+    "times": [
+     {
+      "label": "1 request",
+      "added": 1
+     },
+     {
+      "label": "2 requests",
+      "added": 1
+     },
+     {
+      "label": "5 requests",
+      "added": 3
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is boundary, moved on to another place.",
+   "scene": {
+    "type": "boundary",
+    "zones": [
+     {
+      "name": "The caller"
+     },
+     {
+      "name": "The handler",
+      "note": "create.js"
+     },
+     {
+      "name": "The payment"
+     }
+    ],
+    "ways": [
+     {
+      "name": "A cart with a mug",
+      "stops": [
+       {
+        "zone": 1,
+        "label": "POST /orders"
+       },
+       {
+        "zone": 2,
+        "label": "something in it?",
+        "gate": "check"
+       },
+       {
+        "zone": 3,
+        "label": "charge"
+       }
+      ]
+     },
+     {
+      "name": "An empty cart",
+      "stops": [
+       {
+        "zone": 1,
+        "label": "POST /orders"
+       },
+       {
+        "zone": 2,
+        "label": "refused with 422",
+        "gate": "check"
+       }
+      ]
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is boundary, moved on to another place.",
+   "scene": {
+    "type": "boundary",
+    "zones": [
+     {
+      "name": "The caller"
+     },
+     {
+      "name": "The handler",
+      "note": "create.js"
+     },
+     {
+      "name": "The payment"
+     }
+    ],
+    "ways": [
+     {
+      "name": "A cart with a mug",
+      "stops": [
+       {
+        "zone": 1,
+        "label": "POST /orders"
+       },
+       {
+        "zone": 2,
+        "label": "something in it?",
+        "gate": "check"
+       },
+       {
+        "zone": 3,
+        "label": "charge"
+       }
+      ]
+     },
+     {
+      "name": "An empty cart",
+      "stops": [
+       {
+        "zone": 1,
+        "label": "POST /orders"
+       },
+       {
+        "zone": 2,
+        "label": "refused with 422",
+        "gate": "check"
+       }
+      ]
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is boundary, moved on to another place.",
+   "scene": {
+    "type": "boundary",
+    "zones": [
+     {
+      "name": "The caller"
+     },
+     {
+      "name": "The handler",
+      "note": "create.js"
+     },
+     {
+      "name": "The payment"
+     }
+    ],
+    "ways": [
+     {
+      "name": "A cart with a mug",
+      "stops": [
+       {
+        "zone": 1,
+        "label": "POST /orders"
+       },
+       {
+        "zone": 2,
+        "label": "something in it?",
+        "gate": "check"
+       },
+       {
+        "zone": 3,
+        "label": "charge"
+       }
+      ]
+     },
+     {
+      "name": "An empty cart",
+      "stops": [
+       {
+        "zone": 1,
+        "label": "POST /orders"
+       },
+       {
+        "zone": 2,
+        "label": "refused with 422",
+        "gate": "check"
+       }
+      ]
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is heatmap, moved on to another place.",
+   "scene": {
+    "type": "heatmap",
+    "marks": [
+     {
+      "path": "src/orders",
+      "label": "where an order is made"
+     },
+     {
+      "path": "src/payments.js",
+      "label": "the only part that takes money"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is heatmap, moved on to another place.",
+   "scene": {
+    "type": "heatmap",
+    "marks": [
+     {
+      "path": "src/orders",
+      "label": "where an order is made"
+     },
+     {
+      "path": "src/payments.js",
+      "label": "the only part that takes money"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is heatmap, moved on to another place.",
+   "scene": {
+    "type": "heatmap",
+    "marks": [
+     {
+      "path": "src/orders",
+      "label": "where an order is made"
+     },
+     {
+      "path": "src/payments.js",
+      "label": "the only part that takes money"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is share, moved on to another place.",
+   "scene": {
+    "type": "share",
+    "title": "The lines of create.js",
+    "unit": "lines",
+    "whole": 13,
+    "parts": [
+     {
+      "label": "imports",
+      "value": 3
+     },
+     {
+      "label": "the cart, or the end",
+      "value": 4
+     },
+     {
+      "label": "the order and the charge",
+      "value": 3
+     }
+    ],
+    "rest": "the frame of the function",
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is share, moved on to another place.",
+   "scene": {
+    "type": "share",
+    "title": "The lines of create.js",
+    "unit": "lines",
+    "whole": 13,
+    "parts": [
+     {
+      "label": "imports",
+      "value": 3
+     },
+     {
+      "label": "the cart, or the end",
+      "value": 4
+     },
+     {
+      "label": "the order and the charge",
+      "value": 3
+     }
+    ],
+    "rest": "the frame of the function",
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is share, moved on to another place.",
+   "scene": {
+    "type": "share",
+    "title": "The lines of create.js",
+    "unit": "lines",
+    "whole": 13,
+    "parts": [
+     {
+      "label": "imports",
+      "value": 3
+     },
+     {
+      "label": "the cart, or the end",
+      "value": 4
+     },
+     {
+      "label": "the order and the charge",
+      "value": 3
+     }
+    ],
+    "rest": "the frame of the function"
+   },
+   "general": true
+  },
+  {
+   "say": "This is cycle, moved on to another place.",
+   "scene": {
+    "type": "cycle",
+    "steps": [
+     {
+      "label": "A request comes",
+      "note": "src/app.js"
+     },
+     {
+      "label": "The route is found",
+      "note": "src/routes.js"
+     },
+     {
+      "label": "The handler runs",
+      "note": "createOrder"
+     },
+     {
+      "label": "An answer is sent",
+      "note": "res.json"
+     }
+    ],
+    "centre": "once for every request",
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is cycle, moved on to another place.",
+   "scene": {
+    "type": "cycle",
+    "steps": [
+     {
+      "label": "A request comes",
+      "note": "src/app.js"
+     },
+     {
+      "label": "The route is found",
+      "note": "src/routes.js"
+     },
+     {
+      "label": "The handler runs",
+      "note": "createOrder"
+     },
+     {
+      "label": "An answer is sent",
+      "note": "res.json"
+     }
+    ],
+    "centre": "once for every request",
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is cycle, moved on to another place.",
+   "scene": {
+    "type": "cycle",
+    "steps": [
+     {
+      "label": "A request comes",
+      "note": "src/app.js"
+     },
+     {
+      "label": "The route is found",
+      "note": "src/routes.js"
+     },
+     {
+      "label": "The handler runs",
+      "note": "createOrder"
+     },
+     {
+      "label": "An answer is sent",
+      "note": "res.json"
+     }
+    ],
+    "centre": "once for every request"
+   },
+   "general": true
+  },
+  {
+   "say": "This is dive, moved on to another place.",
+   "scene": {
+    "type": "dive",
+    "file": "src/orders/create.js",
+    "lines": [
+     10,
+     12
+    ],
+    "call": "orders.create(cart)",
+    "into": {
+     "file": "src/orders/store.js",
+     "lines": [
+      5,
+      8
+     ]
+    },
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is dive, moved on to another place.",
+   "scene": {
+    "type": "dive",
+    "file": "src/orders/create.js",
+    "lines": [
+     10,
+     12
+    ],
+    "call": "orders.create(cart)",
+    "into": {
+     "file": "src/orders/store.js",
+     "lines": [
+      5,
+      8
+     ]
+    },
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is stack, moved on to another place.",
+   "scene": {
+    "type": "stack",
+    "frames": [
+     {
+      "name": "routes.post('/orders')",
+      "place": "src/routes.js:6"
+     },
+     {
+      "name": "createOrder",
+      "place": "src/orders/create.js:5"
+     },
+     {
+      "name": "orders.create",
+      "place": "src/orders/store.js:5"
+     },
+     {
+      "name": "cart.items.reduce",
+      "place": "src/orders/store.js:6"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is stack, moved on to another place.",
+   "scene": {
+    "type": "stack",
+    "frames": [
+     {
+      "name": "routes.post('/orders')",
+      "place": "src/routes.js:6"
+     },
+     {
+      "name": "createOrder",
+      "place": "src/orders/create.js:5"
+     },
+     {
+      "name": "orders.create",
+      "place": "src/orders/store.js:5"
+     },
+     {
+      "name": "cart.items.reduce",
+      "place": "src/orders/store.js:6"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is zoom, moved on to another place.",
+   "scene": {
+    "type": "zoom",
+    "levels": [
+     {
+      "label": "shop",
+      "note": "the repository"
+     },
+     {
+      "label": "src/orders",
+      "note": "everything about an order",
+      "beside": [
+       "src/carts.js",
+       "src/payments.js",
+       "src/routes.js"
+      ]
+     },
+     {
+      "label": "create.js",
+      "note": "the handler of POST /orders",
+      "beside": [
+       "store.js"
+      ]
+     },
+     {
+      "label": "createOrder",
+      "note": "lines 5 to 13"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is zoom, moved on to another place.",
+   "scene": {
+    "type": "zoom",
+    "levels": [
+     {
+      "label": "shop",
+      "note": "the repository"
+     },
+     {
+      "label": "src/orders",
+      "note": "everything about an order",
+      "beside": [
+       "src/carts.js",
+       "src/payments.js",
+       "src/routes.js"
+      ]
+     },
+     {
+      "label": "create.js",
+      "note": "the handler of POST /orders",
+      "beside": [
+       "store.js"
+      ]
+     },
+     {
+      "label": "createOrder",
+      "note": "lines 5 to 13"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is trace, moved on to another place.",
+   "scene": {
+    "type": "trace",
+    "file": "src/orders/create.js",
+    "lines": [
+     5,
+     12
+    ],
+    "steps": [
+     {
+      "line": 6,
+      "values": {
+       "cart": "{ items: [mug, pen] }"
+      }
+     },
+     {
+      "line": 7,
+      "values": {}
+     },
+     {
+      "line": 10,
+      "values": {
+       "order": "{ id: 1, paid: false }"
+      }
+     },
+     {
+      "line": 11,
+      "values": {
+       "order": "{ id: 1, paid: true }"
+      }
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is trace, moved on to another place.",
+   "scene": {
+    "type": "trace",
+    "file": "src/orders/create.js",
+    "lines": [
+     5,
+     12
+    ],
+    "steps": [
+     {
+      "line": 6,
+      "values": {
+       "cart": "{ items: [mug, pen] }"
+      }
+     },
+     {
+      "line": 7,
+      "values": {}
+     },
+     {
+      "line": 10,
+      "values": {
+       "order": "{ id: 1, paid: false }"
+      }
+     },
+     {
+      "line": 11,
+      "values": {
+       "order": "{ id: 1, paid: true }"
+      }
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is dive, moved on to another place.",
+   "scene": {
+    "type": "dive",
+    "file": "src/orders/create.js",
+    "lines": [
+     10,
+     12
+    ],
+    "call": "orders.create(cart)",
+    "into": {
+     "file": "src/orders/store.js",
+     "lines": [
+      5,
+      8
+     ]
+    }
+   },
+   "general": true
+  },
+  {
+   "say": "This is tree, moved on to another place.",
+   "scene": {
+    "type": "tree",
+    "entries": [
+     {
+      "path": "src/app.js",
+      "note": "starts the server"
+     },
+     {
+      "path": "src/routes.js",
+      "note": "every address and its handler"
+     },
+     {
+      "path": "src/orders/create.js",
+      "note": "the handler of POST /orders"
+     },
+     {
+      "path": "src/orders/store.js",
+      "note": "makes the order from a cart"
+     },
+     {
+      "path": "src/carts.js"
+     },
+     {
+      "path": "src/payments.js"
+     },
+     {
+      "path": "package.json"
+     }
+    ],
+    "at": 3
+   },
+   "general": true
+  },
+  {
+   "say": "This is tree, moved on to another place.",
+   "scene": {
+    "type": "tree",
+    "entries": [
+     {
+      "path": "src/app.js",
+      "note": "starts the server"
+     },
+     {
+      "path": "src/routes.js",
+      "note": "every address and its handler"
+     },
+     {
+      "path": "src/orders/create.js",
+      "note": "the handler of POST /orders"
+     },
+     {
+      "path": "src/orders/store.js",
+      "note": "makes the order from a cart"
+     },
+     {
+      "path": "src/carts.js"
+     },
+     {
+      "path": "src/payments.js"
+     },
+     {
+      "path": "package.json"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is tree, moved on to another place.",
+   "scene": {
+    "type": "tree",
+    "entries": [
+     {
+      "path": "src/app.js",
+      "note": "starts the server"
+     },
+     {
+      "path": "src/routes.js",
+      "note": "every address and its handler"
+     },
+     {
+      "path": "src/orders/create.js",
+      "note": "the handler of POST /orders"
+     },
+     {
+      "path": "src/orders/store.js",
+      "note": "makes the order from a cart"
+     },
+     {
+      "path": "src/carts.js"
+     },
+     {
+      "path": "src/payments.js"
+     },
+     {
+      "path": "package.json"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is state, moved on to another place.",
+   "scene": {
+    "type": "state",
+    "states": [
+     {
+      "id": "cart",
+      "label": "Cart"
+     },
+     {
+      "id": "unpaid",
+      "label": "Unpaid"
+     },
+     {
+      "id": "paid",
+      "label": "Paid"
+     }
+    ],
+    "moves": [
+     {
+      "from": "cart",
+      "to": "unpaid",
+      "label": "create"
+     },
+     {
+      "from": "unpaid",
+      "to": "paid",
+      "label": "charge"
+     },
+     {
+      "from": "unpaid",
+      "to": "unpaid",
+      "label": "charge fails"
+     }
+    ],
+    "at": "cart"
+   },
+   "general": true
+  },
+  {
+   "say": "This is state, moved on to another place.",
+   "scene": {
+    "type": "state",
+    "states": [
+     {
+      "id": "cart",
+      "label": "Cart"
+     },
+     {
+      "id": "unpaid",
+      "label": "Unpaid"
+     },
+     {
+      "id": "paid",
+      "label": "Paid"
+     }
+    ],
+    "moves": [
+     {
+      "from": "cart",
+      "to": "unpaid",
+      "label": "create"
+     },
+     {
+      "from": "unpaid",
+      "to": "paid",
+      "label": "charge"
+     },
+     {
+      "from": "unpaid",
+      "to": "unpaid",
+      "label": "charge fails"
+     }
+    ],
+    "at": "paid"
+   },
+   "general": true
+  },
+  {
+   "say": "This is state, moved on to another place.",
+   "scene": {
+    "type": "state",
+    "states": [
+     {
+      "id": "cart",
+      "label": "Cart"
+     },
+     {
+      "id": "unpaid",
+      "label": "Unpaid"
+     },
+     {
+      "id": "paid",
+      "label": "Paid"
+     }
+    ],
+    "moves": [
+     {
+      "from": "cart",
+      "to": "unpaid",
+      "label": "create"
+     },
+     {
+      "from": "unpaid",
+      "to": "paid",
+      "label": "charge"
+     },
+     {
+      "from": "unpaid",
+      "to": "unpaid",
+      "label": "charge fails"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is lanes, moved on to another place.",
+   "scene": {
+    "type": "lanes",
+    "lanes": [
+     {
+      "name": "createOrder",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "waits for the cart",
+        "waits": true
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "checks it"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "waits for the store",
+        "waits": true
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "waits for the charge",
+        "waits": true
+       },
+       {
+        "from": 11,
+        "to": 12
+       }
+      ]
+     },
+     {
+      "name": "carts",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "find"
+       }
+      ]
+     },
+     {
+      "name": "orders",
+      "spans": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "create"
+       }
+      ]
+     },
+     {
+      "name": "payments",
+      "spans": [
+       {
+        "from": 8,
+        "to": 11,
+        "label": "charge"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "time": 11,
+      "label": "the order is paid"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is lanes, moved on to another place.",
+   "scene": {
+    "type": "lanes",
+    "lanes": [
+     {
+      "name": "createOrder",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "waits for the cart",
+        "waits": true
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "checks it"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "waits for the store",
+        "waits": true
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "waits for the charge",
+        "waits": true
+       },
+       {
+        "from": 11,
+        "to": 12
+       }
+      ]
+     },
+     {
+      "name": "carts",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "find"
+       }
+      ]
+     },
+     {
+      "name": "orders",
+      "spans": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "create"
+       }
+      ]
+     },
+     {
+      "name": "payments",
+      "spans": [
+       {
+        "from": 8,
+        "to": 11,
+        "label": "charge"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "time": 11,
+      "label": "the order is paid"
+     }
+    ],
+    "at": 9
+   },
+   "general": true
+  },
+  {
+   "say": "This is lanes, moved on to another place.",
+   "scene": {
+    "type": "lanes",
+    "lanes": [
+     {
+      "name": "createOrder",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "waits for the cart",
+        "waits": true
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "checks it"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "waits for the store",
+        "waits": true
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "waits for the charge",
+        "waits": true
+       },
+       {
+        "from": 11,
+        "to": 12
+       }
+      ]
+     },
+     {
+      "name": "carts",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "find"
+       }
+      ]
+     },
+     {
+      "name": "orders",
+      "spans": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "create"
+       }
+      ]
+     },
+     {
+      "name": "payments",
+      "spans": [
+       {
+        "from": 8,
+        "to": 11,
+        "label": "charge"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "time": 11,
+      "label": "the order is paid"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is holders, moved on to another place.",
+   "scene": {
+    "type": "holders",
+    "holders": [
+     {
+      "id": "cart",
+      "name": "the cart",
+      "note": "src/carts.js"
+     },
+     {
+      "id": "order",
+      "name": "the order",
+      "note": "a copy of the list"
+     }
+    ],
+    "things": [
+     {
+      "id": "list",
+      "name": "items of the cart"
+     },
+     {
+      "id": "copy",
+      "name": "items of the order"
+     },
+     {
+      "id": "mug",
+      "name": "the mug"
+     }
+    ],
+    "holds": [
+     {
+      "from": "cart",
+      "to": "list"
+     },
+     {
+      "from": "cart",
+      "to": "mug"
+     },
+     {
+      "from": "order",
+      "to": "copy"
+     },
+     {
+      "from": "order",
+      "to": "mug"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is holders, moved on to another place.",
+   "scene": {
+    "type": "holders",
+    "holders": [
+     {
+      "id": "cart",
+      "name": "the cart",
+      "note": "src/carts.js"
+     },
+     {
+      "id": "order",
+      "name": "the order",
+      "note": "a copy of the list"
+     }
+    ],
+    "things": [
+     {
+      "id": "list",
+      "name": "items of the cart"
+     },
+     {
+      "id": "copy",
+      "name": "items of the order"
+     },
+     {
+      "id": "mug",
+      "name": "the mug"
+     }
+    ],
+    "holds": [
+     {
+      "from": "cart",
+      "to": "list"
+     },
+     {
+      "from": "cart",
+      "to": "mug"
+     },
+     {
+      "from": "order",
+      "to": "copy"
+     },
+     {
+      "from": "order",
+      "to": "mug"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is holders, moved on to another place.",
+   "scene": {
+    "type": "holders",
+    "holders": [
+     {
+      "id": "cart",
+      "name": "the cart",
+      "note": "src/carts.js"
+     },
+     {
+      "id": "order",
+      "name": "the order",
+      "note": "a copy of the list"
+     }
+    ],
+    "things": [
+     {
+      "id": "list",
+      "name": "items of the cart"
+     },
+     {
+      "id": "copy",
+      "name": "items of the order"
+     },
+     {
+      "id": "mug",
+      "name": "the mug"
+     }
+    ],
+    "holds": [
+     {
+      "from": "cart",
+      "to": "list"
+     },
+     {
+      "from": "cart",
+      "to": "mug"
+     },
+     {
+      "from": "order",
+      "to": "copy"
+     },
+     {
+      "from": "order",
+      "to": "mug"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is plot, moved on to another place.",
+   "scene": {
+    "type": "plot",
+    "title": "What a cart of mugs at 8 each costs",
+    "x": "mugs in the cart",
+    "y": "total of the order",
+    "curves": [
+     {
+      "name": "the total",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        16
+       ],
+       [
+        3,
+        24
+       ],
+       [
+        4,
+        32
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "x": 0,
+      "y": 0,
+      "label": "refused with 422"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is plot, moved on to another place.",
+   "scene": {
+    "type": "plot",
+    "title": "What a cart of mugs at 8 each costs",
+    "x": "mugs in the cart",
+    "y": "total of the order",
+    "curves": [
+     {
+      "name": "the total",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        16
+       ],
+       [
+        3,
+        24
+       ],
+       [
+        4,
+        32
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "x": 0,
+      "y": 0,
+      "label": "refused with 422"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is picture, moved on to another place.",
+   "scene": {
+    "type": "picture",
+    "file": "docs/shop.svg",
+    "shows": "The shop as its authors drew it",
+    "spots": [
+     {
+      "x": 37,
+      "y": 13,
+      "label": "every request comes in here"
+     },
+     {
+      "x": 70,
+      "y": 67,
+      "label": "the only part that takes money"
+     }
+    ],
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is picture, moved on to another place.",
+   "scene": {
+    "type": "picture",
+    "file": "docs/shop.svg",
+    "shows": "The shop as its authors drew it",
+    "spots": [
+     {
+      "x": 37,
+      "y": 13,
+      "label": "every request comes in here"
+     },
+     {
+      "x": 70,
+      "y": 67,
+      "label": "the only part that takes money"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is picture, moved on to another place.",
+   "scene": {
+    "type": "picture",
+    "file": "docs/shop.svg",
+    "shows": "The shop as its authors drew it",
+    "spots": [
+     {
+      "x": 37,
+      "y": 13,
+      "label": "every request comes in here"
+     },
+     {
+      "x": 70,
+      "y": 67,
+      "label": "the only part that takes money"
+     }
+    ]
+   },
+   "general": true
+  }
+ ]
+}

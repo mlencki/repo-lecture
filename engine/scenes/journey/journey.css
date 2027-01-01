@@ -1,0 +1,52 @@
+.journey {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* The cards stand on one line at their tops, so that the eye goes along their names. */
+.journey .stops {
+    display: flex;
+    align-items: flex-start;
+}
+.journey .stop {
+    width: var(--space-width);
+    box-sizing: border-box;
+    padding: var(--space-sides);
+    overflow-wrap: anywhere;
+}
+.journey .arrow {
+    flex: none;
+    margin-top: 42px;
+}
+.journey .arrow line {
+    stroke: var(--ink-dim);
+    stroke-width: 2;
+}
+.journey h3 {
+    font: var(--font-stop);
+    margin: 0;
+}
+.journey .note {
+    font: var(--font-note);
+    color: var(--ink-muted);
+}
+.journey .field {
+    margin-top: var(--space-above);
+    padding: var(--space-ends) 0 var(--space-ends) var(--space-before);
+    font-variant-ligatures: none;
+    white-space: pre;
+    border-radius: 6px;
+    box-shadow: inset 2px 0 0 var(--rule);
+}
+.journey .field[data-changed="true"] {
+    background: var(--lit);
+    box-shadow: inset 4px 0 0 var(--accent);
+}
+.journey .name {
+    font: var(--font-name);
+    color: var(--ink-muted);
+}
+.journey .value {
+    font: var(--font-value);
+    height: 1lh;
+}

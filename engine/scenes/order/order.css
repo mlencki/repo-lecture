@@ -1,0 +1,91 @@
+.order {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.order .posed {
+    margin-bottom: 28px;
+}
+.order h2 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 50px;
+    text-wrap: balance;
+}
+.order .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+.order ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+/* A step and a place are the same height, with room for two lines, so the two columns stand row by row. */
+.order .card,
+.order .slot {
+    position: relative;
+    width: 100%;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 24px;
+    font-family: inherit;
+    font-size: 26px;
+    line-height: 32px;
+    color: inherit;
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+}
+.order button {
+    cursor: pointer;
+}
+.order ol button:hover,
+.order ol button:focus-visible {
+    border-color: var(--accent);
+}
+.order .slot[data-empty="true"] {
+    background: none;
+    border: 1px dashed var(--ink-dim);
+}
+.order .card[data-wrong="true"] {
+    border-color: var(--ink-dim);
+    color: var(--ink-muted);
+    text-decoration: line-through;
+}
+.order .light {
+    position: absolute;
+    inset: -1px;
+    border-radius: 12px;
+    background: var(--lit);
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+.order .place,
+.order .words,
+.order .undo {
+    position: relative;
+}
+.order .place {
+    flex: none;
+    width: 20px;
+    font: 500 24px var(--mono);
+    color: var(--accent);
+}
+.order .words {
+    flex: 1;
+}
+.order .undo {
+    flex: none;
+    font-size: 24px;
+    color: var(--ink-muted);
+}

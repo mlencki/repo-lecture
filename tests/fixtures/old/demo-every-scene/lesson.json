@@ -1,0 +1,2476 @@
+{
+    "id": "01-02-every-scene",
+    "module": "Module 1 · Orders",
+    "title": "The same order, in every kind of scene",
+    "segments": [
+        {
+            "say": "This lesson tells the story of one order again, and each part of it uses a different kind of scene.",
+            "scene": {
+                "type": "title",
+                "points": ["The parts and who calls whom", "One request and its answers", "What an order can be"]
+            },
+            "general": true
+        },
+        {
+            "say": "Four files take part. The handler in create dot J S is where a request arrives, and it calls the other three.",
+            "scene": {
+                "type": "flow",
+                "nodes": [
+                    {
+                        "id": "handler",
+                        "label": "createOrder",
+                        "note": "src/orders/create.js"
+                    },
+                    {
+                        "id": "carts",
+                        "label": "carts",
+                        "note": "src/carts.js"
+                    },
+                    {
+                        "id": "orders",
+                        "label": "orders",
+                        "note": "src/orders/store.js"
+                    },
+                    {
+                        "id": "payments",
+                        "label": "payments",
+                        "note": "src/payments.js"
+                    }
+                ],
+                "arrows": [
+                    {
+                        "from": "handler",
+                        "to": "carts",
+                        "label": "find"
+                    },
+                    {
+                        "from": "handler",
+                        "to": "orders",
+                        "label": "create"
+                    },
+                    {
+                        "from": "handler",
+                        "to": "payments",
+                        "label": "charge"
+                    }
+                ],
+                "at": "handler"
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [1, 3],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The last of the three is payments. In this small shop it only marks the order as paid.",
+            "scene": {
+                "type": "flow",
+                "nodes": [
+                    {
+                        "id": "handler",
+                        "label": "createOrder",
+                        "note": "src/orders/create.js"
+                    },
+                    {
+                        "id": "carts",
+                        "label": "carts",
+                        "note": "src/carts.js"
+                    },
+                    {
+                        "id": "orders",
+                        "label": "orders",
+                        "note": "src/orders/store.js"
+                    },
+                    {
+                        "id": "payments",
+                        "label": "payments",
+                        "note": "src/payments.js"
+                    }
+                ],
+                "arrows": [
+                    {
+                        "from": "handler",
+                        "to": "carts",
+                        "label": "find"
+                    },
+                    {
+                        "from": "handler",
+                        "to": "orders",
+                        "label": "create"
+                    },
+                    {
+                        "from": "handler",
+                        "to": "payments",
+                        "label": "charge"
+                    }
+                ],
+                "at": "payments"
+            },
+            "evidence": [
+                {
+                    "file": "src/payments.js",
+                    "lines": [3, 6],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Where is that handler? The repository is small. Inside it, the folder for orders stands beside three files.",
+            "scene": {
+                "type": "zoom",
+                "levels": [
+                    {
+                        "label": "shop",
+                        "note": "the repository"
+                    },
+                    {
+                        "label": "src/orders",
+                        "note": "everything about an order",
+                        "beside": ["src/carts.js", "src/payments.js", "src/routes.js"]
+                    },
+                    {
+                        "label": "create.js",
+                        "note": "the handler of POST /orders",
+                        "beside": ["store.js"]
+                    },
+                    {
+                        "label": "createOrder",
+                        "note": "lines 5 to 13"
+                    }
+                ],
+                "at": 2
+            },
+            "evidence": [
+                {
+                    "file": "src/routes.js",
+                    "lines": [2, 2],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "In that folder, create dot J S holds one function, create order, and that function is the whole handler.",
+            "scene": {
+                "type": "zoom",
+                "levels": [
+                    {
+                        "label": "shop",
+                        "note": "the repository"
+                    },
+                    {
+                        "label": "src/orders",
+                        "note": "everything about an order",
+                        "beside": ["src/carts.js", "src/payments.js", "src/routes.js"]
+                    },
+                    {
+                        "label": "create.js",
+                        "note": "the handler of POST /orders",
+                        "beside": ["store.js"]
+                    },
+                    {
+                        "label": "createOrder",
+                        "note": "lines 5 to 13"
+                    }
+                ],
+                "at": 4
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "One word first. A handler is the function that the router calls for one kind of request, and here is where the shop names its only one.",
+            "scene": {
+                "type": "term",
+                "term": "handler",
+                "meaning": "The function that the router calls for one kind of request. It is given the request and the response, and it must send an answer.",
+                "file": "src/routes.js",
+                "lines": [6, 6]
+            }
+        },
+        {
+            "say": "Seen as a tree, the handler stands in the folder for orders, beside the store, and one level below the routes.",
+            "scene": {
+                "type": "tree",
+                "entries": [
+                    {
+                        "path": "src/app.js",
+                        "note": "starts the server"
+                    },
+                    {
+                        "path": "src/routes.js",
+                        "note": "every address and its handler"
+                    },
+                    {
+                        "path": "src/orders/create.js",
+                        "note": "the handler of POST /orders"
+                    },
+                    {
+                        "path": "src/orders/store.js",
+                        "note": "makes the order from a cart"
+                    },
+                    {
+                        "path": "src/carts.js"
+                    },
+                    {
+                        "path": "src/payments.js"
+                    },
+                    {
+                        "path": "package.json"
+                    }
+                ],
+                "at": 3
+            },
+            "evidence": [
+                {
+                    "file": "src/routes.js",
+                    "lines": [2, 2],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The shop has three layers. Routing is on top, the stores and services are at the bottom, and our handler is the layer between them.",
+            "scene": {
+                "type": "layers",
+                "layers": [
+                    {
+                        "name": "Routing",
+                        "note": "which address goes to which handler",
+                        "inside": ["routes.js"]
+                    },
+                    {
+                        "name": "Handlers",
+                        "note": "one function for each kind of request",
+                        "inside": ["orders/create.js"]
+                    },
+                    {
+                        "name": "Stores and services",
+                        "note": "where data is kept and money is taken",
+                        "inside": ["carts.js", "orders/store.js", "payments.js"]
+                    }
+                ],
+                "at": 2
+            },
+            "evidence": [
+                {
+                    "file": "src/routes.js",
+                    "lines": [6, 6],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [1, 3],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "When a request comes in, the router calls the handler, and the handler calls create in the store. Three calls are now on the stack.",
+            "scene": {
+                "type": "stack",
+                "frames": [
+                    {
+                        "name": "routes.post('/orders')",
+                        "place": "src/routes.js:6"
+                    },
+                    {
+                        "name": "createOrder",
+                        "place": "src/orders/create.js:5"
+                    },
+                    {
+                        "name": "orders.create",
+                        "place": "src/orders/store.js:5"
+                    },
+                    {
+                        "name": "cart.items.reduce",
+                        "place": "src/orders/store.js:6"
+                    }
+                ],
+                "at": 3
+            },
+            "evidence": [
+                {
+                    "file": "src/routes.js",
+                    "lines": [6, 6],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [10, 10],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The store adds up the total and returns. Its call leaves the stack, and the handler runs again.",
+            "scene": {
+                "type": "stack",
+                "frames": [
+                    {
+                        "name": "routes.post('/orders')",
+                        "place": "src/routes.js:6"
+                    },
+                    {
+                        "name": "createOrder",
+                        "place": "src/orders/create.js:5"
+                    },
+                    {
+                        "name": "orders.create",
+                        "place": "src/orders/store.js:5"
+                    },
+                    {
+                        "name": "cart.items.reduce",
+                        "place": "src/orders/store.js:6"
+                    }
+                ],
+                "at": 2
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [6, 7],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Laid out in time, the server starts listening once. Each request is then matched to its route, and the handler waits three times: for the cart, for the order, and for the charge.",
+            "scene": {
+                "type": "timeline",
+                "events": [
+                    {
+                        "time": "on start",
+                        "label": "The server listens",
+                        "note": "src/app.js"
+                    },
+                    {
+                        "time": "request",
+                        "label": "The route is matched",
+                        "note": "src/routes.js"
+                    },
+                    {
+                        "time": "await 1",
+                        "label": "The cart is found",
+                        "note": "carts.find"
+                    },
+                    {
+                        "time": "await 2",
+                        "label": "The order is created",
+                        "note": "orders.create"
+                    },
+                    {
+                        "time": "await 3",
+                        "label": "The order is charged",
+                        "note": "payments.charge"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/app.js",
+                    "lines": [7, 7],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [6, 11],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "In time it goes like this. The browser posts to orders. The shop creates the order by itself. Then it asks payments to charge. Last, the browser gets the order back.",
+            "scene": {
+                "type": "sequence",
+                "parties": ["Browser", "Shop", "Payments"],
+                "messages": [
+                    {
+                        "from": 1,
+                        "to": 2,
+                        "text": "POST /orders"
+                    },
+                    {
+                        "from": 2,
+                        "to": 2,
+                        "text": "create the order"
+                    },
+                    {
+                        "from": 2,
+                        "to": 3,
+                        "text": "charge"
+                    },
+                    {
+                        "from": 2,
+                        "to": 1,
+                        "text": "201 with the order",
+                        "reply": true
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/routes.js",
+                    "lines": [6, 6],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [10, 12],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Two lines of the handler deserve a closer look. The check for an empty cart comes before anything is created. And the charge comes last, when the order already exists.",
+            "scene": {
+                "type": "annotate",
+                "file": "src/orders/create.js",
+                "lines": [5, 11],
+                "notes": [
+                    {
+                        "line": 7,
+                        "text": "An empty cart stops here, before anything is created."
+                    },
+                    {
+                        "line": 11,
+                        "text": "Charged last: by now the order exists."
+                    }
+                ]
+            }
+        },
+        {
+            "say": "This is what a customer with an empty cart sees: the request is refused, and the body says why.",
+            "scene": {
+                "type": "http",
+                "request": {
+                    "method": "POST",
+                    "path": "/orders",
+                    "headers": ["Authorization: Bearer …"]
+                },
+                "response": {
+                    "status": 422,
+                    "body": "{\n  \"error\": \"Cart is empty\"\n}"
+                }
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 9],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The handler has two answers, and each of them has exactly one cause.",
+            "scene": {
+                "type": "table",
+                "columns": ["Status", "Meaning", "Sent when"],
+                "rows": [["201", "Created", "The order was made and charged"], ["422", "Cannot be carried out", "The cart has no items"]]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [8, 8],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [12, 12],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Follow the data itself. The request brings only the number of the user. The cart adds the items. The order adds its own number, a total, and paid set to false. The charge changes one field: paid becomes true.",
+            "scene": {
+                "type": "journey",
+                "stops": [
+                    {
+                        "name": "The request",
+                        "note": "POST /orders",
+                        "fields": [
+                            {
+                                "name": "user.id",
+                                "value": "7"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "The cart",
+                        "note": "src/carts.js",
+                        "fields": [
+                            {
+                                "name": "userId",
+                                "value": "7"
+                            },
+                            {
+                                "name": "items",
+                                "value": "[mug, pen]"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "The order",
+                        "note": "src/orders/store.js",
+                        "fields": [
+                            {
+                                "name": "id",
+                                "value": "1"
+                            },
+                            {
+                                "name": "userId",
+                                "value": "7"
+                            },
+                            {
+                                "name": "items",
+                                "value": "[mug, pen]"
+                            },
+                            {
+                                "name": "total",
+                                "value": "30"
+                            },
+                            {
+                                "name": "paid",
+                                "value": "false"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "The charged order",
+                        "note": "src/payments.js",
+                        "fields": [
+                            {
+                                "name": "id",
+                                "value": "1"
+                            },
+                            {
+                                "name": "userId",
+                                "value": "7"
+                            },
+                            {
+                                "name": "items",
+                                "value": "[mug, pen]"
+                            },
+                            {
+                                "name": "total",
+                                "value": "30"
+                            },
+                            {
+                                "name": "paid",
+                                "value": "true"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/carts.js",
+                    "lines": [6, 6],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [7, 7],
+                    "level": "read"
+                },
+                {
+                    "file": "src/payments.js",
+                    "lines": [4, 4],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Three shapes of data take part. An order keeps the number of the user from the cart, and both hold a list of items.",
+            "scene": {
+                "type": "schema",
+                "tables": [
+                    {
+                        "id": "cart",
+                        "name": "cart",
+                        "fields": [
+                            {
+                                "name": "userId",
+                                "type": "id",
+                                "key": true
+                            },
+                            {
+                                "name": "items",
+                                "type": "item[]"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "order",
+                        "name": "order",
+                        "fields": [
+                            {
+                                "name": "id",
+                                "type": "number",
+                                "key": true
+                            },
+                            {
+                                "name": "userId",
+                                "type": "id"
+                            },
+                            {
+                                "name": "items",
+                                "type": "item[]"
+                            },
+                            {
+                                "name": "total",
+                                "type": "number"
+                            },
+                            {
+                                "name": "paid",
+                                "type": "boolean"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "item",
+                        "name": "item",
+                        "fields": [
+                            {
+                                "name": "price",
+                                "type": "number"
+                            },
+                            {
+                                "name": "count",
+                                "type": "number"
+                            }
+                        ]
+                    }
+                ],
+                "relations": [
+                    {
+                        "from": "order.userId",
+                        "to": "cart.userId"
+                    },
+                    {
+                        "from": "order.items",
+                        "to": "item"
+                    },
+                    {
+                        "from": "cart.items",
+                        "to": "item"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/carts.js",
+                    "lines": [6, 6],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [6, 7],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "How large is all of this? The handler is the longest file of the shop, and it has only thirteen lines.",
+            "scene": {
+                "type": "chart",
+                "title": "Lines in each file of the shop",
+                "unit": "lines",
+                "bars": [
+                    {
+                        "label": "src/orders/create.js",
+                        "value": 13
+                    },
+                    {
+                        "label": "src/orders/store.js",
+                        "value": 9
+                    },
+                    {
+                        "label": "src/carts.js",
+                        "value": 8
+                    },
+                    {
+                        "label": "src/payments.js",
+                        "value": 7
+                    },
+                    {
+                        "label": "src/app.js",
+                        "value": 7
+                    },
+                    {
+                        "label": "src/routes.js",
+                        "value": 6
+                    }
+                ],
+                "at": 1
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [1, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "An order starts its life unpaid. Only a charge moves it to paid, and nothing in this code moves it back.",
+            "scene": {
+                "type": "state",
+                "states": [
+                    {
+                        "id": "cart",
+                        "label": "Cart"
+                    },
+                    {
+                        "id": "unpaid",
+                        "label": "Unpaid order"
+                    },
+                    {
+                        "id": "paid",
+                        "label": "Paid order"
+                    }
+                ],
+                "moves": [
+                    {
+                        "from": "cart",
+                        "to": "unpaid",
+                        "label": "orders.create"
+                    },
+                    {
+                        "from": "unpaid",
+                        "to": "paid",
+                        "label": "payments.charge"
+                    }
+                ],
+                "at": "unpaid"
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [7, 7],
+                    "level": "read"
+                },
+                {
+                    "file": "src/payments.js",
+                    "lines": [4, 4],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The author of the store wrote down what an order is. It is a copy, so a cart that changes later does not change the order.",
+            "scene": {
+                "type": "quote",
+                "text": "An order is a copy of the cart at this moment, with a number and a total.",
+                "source": "a comment above orders.create",
+                "about": "src/orders/store.js"
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [4, 4],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The handler could have charged first. It creates first, and that choice decides what a failure leaves behind.",
+            "scene": {
+                "type": "compare",
+                "left": {
+                    "heading": "Charge first",
+                    "points": ["Money is taken before the order exists", "A failure afterwards needs a refund"]
+                },
+                "right": {
+                    "heading": "Create first",
+                    "points": ["The order exists before any money moves", "A failed payment leaves an unpaid order"]
+                }
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [10, 11],
+                    "level": "guess"
+                }
+            ]
+        },
+        {
+            "say": "And this is where a new order gets its number and its total: it is a copy of the cart at that moment.",
+            "scene": {
+                "type": "code",
+                "file": "src/orders/store.js",
+                "lines": [5, 8]
+            }
+        },
+        {
+            "say": "An earlier version charged the cart first and created the order after. Now the two lines stand the other way round: the order is created, and then that order is charged.",
+            "scene": {
+                "type": "diff",
+                "file": "src/orders/create.js",
+                "lines": [10, 11],
+                "before": ["    await payments.charge(cart);", "    const order = await orders.create(cart);"]
+            }
+        },
+        {
+            "say": "The handler and payments are two files. The handler imports payments by name, and its last call runs the function charge over there.",
+            "scene": {
+                "type": "pair",
+                "left": {
+                    "file": "src/orders/create.js",
+                    "lines": [1, 11]
+                },
+                "right": {
+                    "file": "src/payments.js",
+                    "lines": [1, 7]
+                },
+                "links": [
+                    {
+                        "from": 2,
+                        "to": 1,
+                        "label": "the import and what it names"
+                    },
+                    {
+                        "from": 11,
+                        "to": 3,
+                        "label": "the call and the function it runs"
+                    }
+                ]
+            }
+        },
+        {
+            "say": "Follow one request with a cart of two items. The order is created with paid set to false.",
+            "scene": {
+                "type": "trace",
+                "file": "src/orders/create.js",
+                "lines": [5, 12],
+                "steps": [
+                    {
+                        "line": 6,
+                        "values": {
+                            "cart": "{ items: [mug, pen] }"
+                        }
+                    },
+                    {
+                        "line": 7,
+                        "values": {}
+                    },
+                    {
+                        "line": 10,
+                        "values": {
+                            "order": "{ id: 1, paid: false }"
+                        }
+                    },
+                    {
+                        "line": 11,
+                        "values": {
+                            "order": "{ id: 1, paid: true }"
+                        }
+                    }
+                ],
+                "at": 3
+            }
+        },
+        {
+            "say": "One line later the charge has run, and the same order now says paid is true.",
+            "scene": {
+                "type": "trace",
+                "file": "src/orders/create.js",
+                "lines": [5, 12],
+                "steps": [
+                    {
+                        "line": 6,
+                        "values": {
+                            "cart": "{ items: [mug, pen] }"
+                        }
+                    },
+                    {
+                        "line": 7,
+                        "values": {}
+                    },
+                    {
+                        "line": 10,
+                        "values": {
+                            "order": "{ id: 1, paid: false }"
+                        }
+                    },
+                    {
+                        "line": 11,
+                        "values": {
+                            "order": "{ id: 1, paid: true }"
+                        }
+                    }
+                ],
+                "at": 4
+            }
+        },
+        {
+            "say": "From the shell, the empty cart looks like this. The first line of the answer carries the status, and the last line is the body with the reason.",
+            "scene": {
+                "type": "terminal",
+                "command": "curl -i -X POST localhost:3000/orders",
+                "output": ["HTTP/1.1 422 Unprocessable Entity", "Content-Type: application/json; charset=utf-8", "", "{\"error\":\"Cart is empty\"}"]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 9],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Seen from far away, the file of the handler has three parts. First what it needs, then the cart, where an empty one ends the request, and last the order and its charge.",
+            "scene": {
+                "type": "outline",
+                "file": "src/orders/create.js",
+                "parts": [
+                    {
+                        "name": "What it needs",
+                        "lines": [1, 3],
+                        "note": "carts, payments and the store of orders",
+                        "said": "First what it needs"
+                    },
+                    {
+                        "name": "The cart, or the end",
+                        "lines": [6, 9],
+                        "note": "an empty cart is refused here",
+                        "said": "then the cart"
+                    },
+                    {
+                        "name": "The order and the charge",
+                        "lines": [10, 12],
+                        "said": "last the order"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [1, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "One line taken apart. Return: nothing after it runs. The status says the request was understood and cannot be carried out. And the body gives the reason.",
+            "scene": {
+                "type": "anatomy",
+                "text": "return res.status(422).json({ error: 'Cart is empty' });",
+                "file": "src/orders/create.js",
+                "parts": [
+                    {
+                        "piece": "return",
+                        "means": "Nothing after this line runs: no order, no charge.",
+                        "said": "Return"
+                    },
+                    {
+                        "piece": "status(422)",
+                        "means": "The request was understood and cannot be carried out.",
+                        "said": "The status"
+                    },
+                    {
+                        "piece": "{ error: 'Cart is empty' }",
+                        "means": "The body: the reason, for whoever called.",
+                        "said": "the body"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [8, 8],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The same handler can be built up in steps. The simplest version trusts the cart: it charges, then makes the order.",
+            "scene": {
+                "type": "morph",
+                "title": "From a cart to an order",
+                "file": "src/orders/create.js",
+                "code": [
+                    "export async function createOrder(req, res) {",
+                    "    const cart = await carts.find(req.user.id);",
+                    "    await payments.charge(cart);",
+                    "    const order = await orders.create(cart);",
+                    "    res.status(201).json(order);",
+                    "}"
+                ],
+                "note": "The simplest version: charge, then make the order."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "But a cart may be empty, and nobody should be asked for nothing. So the empty one is refused first.",
+            "scene": {
+                "type": "morph",
+                "title": "From a cart to an order",
+                "file": "src/orders/create.js",
+                "code": [
+                    "export async function createOrder(req, res) {",
+                    "    const cart = await carts.find(req.user.id);",
+                    "    if (cart.items.length === 0) {",
+                    "        return res.status(422).json({ error: 'Cart is empty' });",
+                    "    }",
+                    "    await payments.charge(cart);",
+                    "    const order = await orders.create(cart);",
+                    "    res.status(201).json(order);",
+                    "}"
+                ],
+                "note": "An empty cart is refused before anything else happens."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "And this is what stands in the file. The order comes before the charge, and it is the order that is charged, not the cart.",
+            "scene": {
+                "type": "morph",
+                "title": "From a cart to an order",
+                "file": "src/orders/create.js",
+                "lines": [5, 13],
+                "note": "The order is made first, and the order is what is charged."
+            }
+        },
+        {
+            "say": "What does orders create do? Go inside the call: it adds up the prices, and gives back an order with a number and a copy of the items.",
+            "scene": {
+                "type": "dive",
+                "file": "src/orders/create.js",
+                "lines": [10, 12],
+                "call": "orders.create(cart)",
+                "into": {
+                    "file": "src/orders/store.js",
+                    "lines": [5, 8]
+                }
+            }
+        },
+        {
+            "say": "And back out. The caller has its order now, and hands it to the payment.",
+            "scene": {
+                "type": "dive",
+                "file": "src/orders/create.js",
+                "lines": [10, 12],
+                "call": "orders.create(cart)",
+                "into": {
+                    "file": "src/orders/store.js",
+                    "lines": [5, 8]
+                },
+                "at": 1
+            }
+        },
+        {
+            "say": "In time it looks like this. The handler mostly waits: for the cart, for the store, for the charge. Nothing here runs side by side. The lengths are only drawn, they were not measured.",
+            "scene": {
+                "type": "lanes",
+                "lanes": [
+                    {
+                        "name": "createOrder",
+                        "spans": [
+                            {
+                                "from": 0,
+                                "to": 3,
+                                "label": "waits for the cart",
+                                "waits": true
+                            },
+                            {
+                                "from": 3,
+                                "to": 5,
+                                "label": "checks it"
+                            },
+                            {
+                                "from": 5,
+                                "to": 8,
+                                "label": "waits for the store",
+                                "waits": true
+                            },
+                            {
+                                "from": 8,
+                                "to": 11,
+                                "label": "waits for the charge",
+                                "waits": true
+                            },
+                            {
+                                "from": 11,
+                                "to": 12
+                            }
+                        ]
+                    },
+                    {
+                        "name": "carts",
+                        "spans": [
+                            {
+                                "from": 0,
+                                "to": 3,
+                                "label": "find"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "orders",
+                        "spans": [
+                            {
+                                "from": 5,
+                                "to": 8,
+                                "label": "create"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "payments",
+                        "spans": [
+                            {
+                                "from": 8,
+                                "to": 11,
+                                "label": "charge"
+                            }
+                        ]
+                    }
+                ],
+                "marks": [
+                    {
+                        "time": 11,
+                        "label": "the order is paid"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "And it all comes round again. A request comes, the route is found, the handler runs, an answer is sent, and the server waits for the next one.",
+            "scene": {
+                "type": "cycle",
+                "steps": [
+                    {
+                        "label": "A request comes",
+                        "note": "src/app.js"
+                    },
+                    {
+                        "label": "The route is found",
+                        "note": "src/routes.js"
+                    },
+                    {
+                        "label": "The handler runs",
+                        "note": "createOrder"
+                    },
+                    {
+                        "label": "An answer is sent",
+                        "note": "res.json"
+                    }
+                ],
+                "centre": "once for every request"
+            },
+            "evidence": [
+                {
+                    "file": "src/app.js",
+                    "lines": [1, 7],
+                    "level": "read"
+                },
+                {
+                    "file": "src/routes.js",
+                    "lines": [1, 6],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The order gets items of its own. Say the cart holds a mug and some pens. The mug is copied first.",
+            "scene": {
+                "type": "cells",
+                "title": "The items of the order",
+                "cells": ["mug", ""],
+                "lit": [0],
+                "note": "A place for each item of the cart."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [4, 8],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Then the pens. From now on the two lists are apart: what is put into the cart later does not come into the order.",
+            "scene": {
+                "type": "cells",
+                "title": "The items of the order",
+                "cells": ["mug", "pens"],
+                "lit": [1],
+                "note": "A copy: the cart may change, the order does not."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [4, 8],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "All the code of the shop at once: a tile is as large as its file. Most of it is where an order is made. The payment is small, and still the only part that takes money.",
+            "scene": {
+                "type": "heatmap",
+                "marks": [
+                    {
+                        "path": "src/orders",
+                        "label": "where an order is made",
+                        "said": "where an order is made"
+                    },
+                    {
+                        "path": "src/payments.js",
+                        "label": "the only part that takes money",
+                        "said": "The payment is small"
+                    }
+                ]
+            }
+        },
+        {
+            "say": "How did it come to this? The first order was only a cart with a total. Then an empty cart was refused. And in the autumn the order moved before the charge.",
+            "scene": {
+                "type": "history",
+                "path": "src/orders",
+                "moments": [
+                    {
+                        "day": "2025-02-10",
+                        "label": "The first order: a cart and a total",
+                        "said": "The first order"
+                    },
+                    {
+                        "day": "2025-06-02",
+                        "label": "An empty cart is refused",
+                        "said": "an empty cart was refused"
+                    },
+                    {
+                        "day": "2025-11-20",
+                        "label": "The order is made before the charge",
+                        "said": "the order moved"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "CHANGELOG.md",
+                    "lines": [3, 5],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The authors drew the shop too. Every request comes in at the top, and the box at the right is the only part that takes money.",
+            "scene": {
+                "type": "picture",
+                "file": "docs/shop.svg",
+                "shows": "The shop as its authors drew it",
+                "spots": [
+                    {
+                        "x": 37,
+                        "y": 13,
+                        "label": "every request comes in here",
+                        "said": "Every request comes in"
+                    },
+                    {
+                        "x": 70,
+                        "y": 67,
+                        "label": "the only part that takes money",
+                        "said": "the box at the right"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                },
+                {
+                    "file": "src/payments.js",
+                    "lines": [2, 6],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The name of the cart goes through most of the handler. It is set once, at the top, and read until the order is made.",
+            "scene": {
+                "type": "uses",
+                "file": "src/orders/create.js",
+                "name": "cart",
+                "sets": [6],
+                "parts": [
+                    {
+                        "name": "What it needs",
+                        "from": 1,
+                        "to": 3
+                    },
+                    {
+                        "name": "The cart, or the end",
+                        "from": 5,
+                        "to": 9
+                    },
+                    {
+                        "name": "The order and the charge",
+                        "from": 10,
+                        "to": 13
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The three imports are one line written three times. What is lit is all that differs between them.",
+            "scene": {
+                "type": "copies",
+                "copies": [
+                    {
+                        "file": "src/orders/create.js",
+                        "line": 1
+                    },
+                    {
+                        "file": "src/orders/create.js",
+                        "line": 2
+                    },
+                    {
+                        "file": "src/orders/create.js",
+                        "line": 3
+                    }
+                ]
+            }
+        },
+        {
+            "say": "The handler holds one block of its own, and that one runs only for an empty cart.",
+            "scene": {
+                "type": "blocks",
+                "file": "src/orders/create.js",
+                "lines": [5, 13],
+                "blocks": [
+                    {
+                        "lines": [5, 13],
+                        "label": "The handler",
+                        "note": "runs once for each request"
+                    },
+                    {
+                        "lines": [7, 9],
+                        "label": "Only for an empty cart",
+                        "note": "and then nothing below runs"
+                    }
+                ]
+            }
+        },
+        {
+            "say": "An empty cart leaves the handler at the eighth line. A cart with a mug in it goes on to the last.",
+            "scene": {
+                "type": "runs",
+                "file": "src/orders/create.js",
+                "lines": [5, 13],
+                "runs": [
+                    {
+                        "name": "An empty cart",
+                        "through": [6, 7, 8],
+                        "end": "422, and no order is made"
+                    },
+                    {
+                        "name": "A mug in the cart",
+                        "through": [6, 7, 10, 11, 12],
+                        "end": "201, with the paid order"
+                    }
+                ]
+            }
+        },
+        {
+            "say": "A quarter of this file brings in what it needs, and a third deals with the cart.",
+            "scene": {
+                "type": "share",
+                "title": "The lines of create.js",
+                "unit": "lines",
+                "whole": 13,
+                "parts": [
+                    {
+                        "label": "imports",
+                        "value": 3
+                    },
+                    {
+                        "label": "the cart, or the end",
+                        "value": 4
+                    },
+                    {
+                        "label": "the order and the charge",
+                        "value": 3
+                    }
+                ],
+                "rest": "the frame of the function",
+                "at": 2
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [1, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The total grows with the number of mugs, and a cart of none is refused before there is a total.",
+            "scene": {
+                "type": "plot",
+                "title": "What a cart of mugs at 8 each costs",
+                "x": "mugs in the cart",
+                "y": "total of the order",
+                "marks": [
+                    {
+                        "x": 0,
+                        "y": 0,
+                        "label": "refused with 422"
+                    }
+                ],
+                "curves": [
+                    {
+                        "name": "the total",
+                        "points": [[0, 0], [1, 8], [2, 16], [3, 24], [4, 32]]
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [6, 7],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 9],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "This one is only an example of a place: a mug on a shelf, thirty centimetres from its end.",
+            "scene": {
+                "type": "space",
+                "title": "A mug on the shelf of the shop",
+                "width": 200,
+                "height": 80,
+                "things": [
+                    {
+                        "id": "shelf",
+                        "label": "the shelf",
+                        "x": 100,
+                        "y": 45,
+                        "w": 160,
+                        "h": 50,
+                        "area": true
+                    },
+                    {
+                        "id": "mug",
+                        "label": "a mug",
+                        "x": 60,
+                        "y": 50,
+                        "w": 20,
+                        "h": 24
+                    }
+                ],
+                "gaps": [
+                    {
+                        "from": [20, 50],
+                        "to": [50, 50],
+                        "label": "30 cm"
+                    }
+                ]
+            },
+            "general": true
+        },
+        {
+            "say": "A text with gaps takes one value for each of them, and becomes a sentence.",
+            "scene": {
+                "type": "template",
+                "template": "The cart of {{user}} costs {{total}}",
+                "fill": {
+                    "user": "user 7",
+                    "total": "24"
+                },
+                "means": "One sentence, with both values in their places"
+            },
+            "general": true
+        },
+        {
+            "say": "If the orders were in a database, one question would add up what each user has paid.",
+            "scene": {
+                "type": "query",
+                "query": "SELECT user, SUM(total) FROM orders WHERE paid GROUP BY user",
+                "columns": ["user", "total", "paid"],
+                "rows": [["7", "24", "yes"], ["7", "8", "yes"], ["9", "16", "no"], ["9", "40", "yes"]],
+                "takes": [1, 2, 4],
+                "gives": {
+                    "columns": ["user", "sum"],
+                    "rows": [
+                        {
+                            "from": [1, 2],
+                            "cells": ["7", "32"]
+                        },
+                        {
+                            "from": [4],
+                            "cells": ["9", "40"]
+                        }
+                    ]
+                }
+            },
+            "general": true
+        },
+        {
+            "say": "The check at the top lets a cart with something in it through, and stops an empty one.",
+            "scene": {
+                "type": "sieve",
+                "rule": "a cart with something in it",
+                "items": [
+                    {
+                        "in": "mug, pen",
+                        "out": "mug, pen",
+                        "why": "becomes an order"
+                    },
+                    {
+                        "in": "(empty)",
+                        "why": "422"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 9],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Not every request needs every file. An empty cart is refused early, so the store and the payments are never asked.",
+            "scene": {
+                "type": "matrix",
+                "title": "What each request needs",
+                "columns": ["routes", "carts", "store", "payments"],
+                "rows": [
+                    {
+                        "name": "a new order",
+                        "cells": ["yes", "yes", "yes", "yes"]
+                    },
+                    {
+                        "name": "an empty cart",
+                        "cells": ["yes", "yes", "no", "no"]
+                    }
+                ],
+                "all": true,
+                "note": "What breaks one of these two breaks every request."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The shop has no page. If it had one, its button would send this request.",
+            "scene": {
+                "type": "screen",
+                "title": "The cart",
+                "items": [
+                    {
+                        "id": "head",
+                        "kind": "heading",
+                        "label": "Your cart",
+                        "x": 5,
+                        "y": 6,
+                        "w": 50,
+                        "h": 12
+                    },
+                    {
+                        "id": "list",
+                        "kind": "area",
+                        "label": "1 mug",
+                        "x": 5,
+                        "y": 24,
+                        "w": 90,
+                        "h": 40
+                    },
+                    {
+                        "id": "order",
+                        "kind": "button",
+                        "label": "Order",
+                        "x": 70,
+                        "y": 74,
+                        "w": 25,
+                        "h": 14,
+                        "does": "POST /orders",
+                        "file": "src/routes.js",
+                        "line": 6
+                    }
+                ],
+                "press": "order"
+            },
+            "evidence": [
+                {
+                    "file": "src/routes.js",
+                    "lines": [6, 6],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The shop forgets each order after the answer. If it kept them, they would only grow in number.",
+            "scene": {
+                "type": "pileup",
+                "title": "Orders in the memory of the shop, if it kept them",
+                "level": {
+                    "at": 1,
+                    "under": "just answered",
+                    "over": "left behind"
+                },
+                "times": [
+                    {
+                        "label": "1 request",
+                        "added": 1
+                    },
+                    {
+                        "label": "2 requests",
+                        "added": 1
+                    },
+                    {
+                        "label": "5 requests",
+                        "added": 3
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [5, 8],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The order holds a list of its own, but the mug in it is the same object that the cart holds.",
+            "scene": {
+                "type": "holders",
+                "holders": [
+                    {
+                        "id": "cart",
+                        "name": "the cart",
+                        "note": "src/carts.js"
+                    },
+                    {
+                        "id": "order",
+                        "name": "the order",
+                        "note": "a copy of the list"
+                    }
+                ],
+                "things": [
+                    {
+                        "id": "list",
+                        "name": "items of the cart"
+                    },
+                    {
+                        "id": "copy",
+                        "name": "items of the order"
+                    },
+                    {
+                        "id": "mug",
+                        "name": "the mug"
+                    }
+                ],
+                "holds": [
+                    {
+                        "from": "cart",
+                        "to": "list"
+                    },
+                    {
+                        "from": "cart",
+                        "to": "mug"
+                    },
+                    {
+                        "from": "order",
+                        "to": "copy"
+                    },
+                    {
+                        "from": "order",
+                        "to": "mug"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [7, 7],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Only a cart with something in it gets as far as the payment. The other is stopped in the handler.",
+            "scene": {
+                "type": "boundary",
+                "zones": [
+                    {
+                        "name": "The caller"
+                    },
+                    {
+                        "name": "The handler",
+                        "note": "create.js"
+                    },
+                    {
+                        "name": "The payment"
+                    }
+                ],
+                "ways": [
+                    {
+                        "name": "A cart with a mug",
+                        "stops": [
+                            {
+                                "zone": 1,
+                                "label": "POST /orders"
+                            },
+                            {
+                                "zone": 2,
+                                "label": "something in it?",
+                                "gate": "check"
+                            },
+                            {
+                                "zone": 3,
+                                "label": "charge"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "An empty cart",
+                        "stops": [
+                            {
+                                "zone": 1,
+                                "label": "POST /orders"
+                            },
+                            {
+                                "zone": 2,
+                                "label": "refused with 422",
+                                "gate": "check"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 11],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Take away the check for an empty cart, and two things that rest on it are no longer true.",
+            "scene": {
+                "type": "domino",
+                "links": [
+                    {
+                        "label": "The empty cart is refused"
+                    },
+                    {
+                        "label": "An order has something in it",
+                        "falls": "An order may be empty"
+                    },
+                    {
+                        "label": "There is a sum to charge",
+                        "falls": "The charge is for nothing"
+                    }
+                ],
+                "gone": 1
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 11],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "If the shop kept its orders in two more places, they would not always agree. The fourth order is in one place only, and could still be lost.",
+            "scene": {
+                "type": "cells",
+                "title": "The orders, in the shop and in two backups",
+                "first": 1,
+                "rows": [
+                    {
+                        "name": "the shop",
+                        "cells": ["#1", "#2", "#3", "#4"],
+                        "lit": [4]
+                    },
+                    {
+                        "name": "backup one",
+                        "cells": ["#1", "#2", "#3"]
+                    },
+                    {
+                        "name": "backup two",
+                        "cells": ["#1", "#2"]
+                    }
+                ],
+                "line": {
+                    "after": 2,
+                    "label": "in all three"
+                },
+                "note": "Order 4 is in one place only."
+            },
+            "general": true
+        },
+        {
+            "say": "A page of a long list shows only a part of it. The page begins at the third order, and the light is on the second one it shows.",
+            "scene": {
+                "type": "viewport",
+                "whole": "all orders",
+                "part": "the page",
+                "items": ["#1 mug", "#2 pen", "#3 mug, pen", "#4 cup", "#5 pen", "#6 mug", "#7 cup, cup", "#8 pen"],
+                "size": 3,
+                "from": 2,
+                "at": 3
+            },
+            "general": true
+        },
+        {
+            "say": "In an address, a space cannot stand as it is. One letter there becomes three, and all that comes after it moves.",
+            "scene": {
+                "type": "align",
+                "layers": ["what was typed", "the address", "the parts"],
+                "columns": [["a mug", "a%20mug", "name"], ["=", "=", ""], ["2", "2", "count"]],
+                "lit": [1],
+                "note": "A space takes three characters in an address."
+            },
+            "general": true
+        },
+        {
+            "say": "When the charge has run, the order says that it is paid. Nothing else in it has changed.",
+            "scene": {
+                "type": "merge",
+                "old": {
+                    "name": "the order",
+                    "fields": [
+                        {
+                            "name": "id",
+                            "value": "1"
+                        },
+                        {
+                            "name": "paid",
+                            "value": "false"
+                        }
+                    ]
+                },
+                "over": {
+                    "name": "the charge",
+                    "fields": [
+                        {
+                            "name": "paid",
+                            "value": "true"
+                        }
+                    ]
+                },
+                "result": "the order now"
+            },
+            "evidence": [
+                {
+                    "file": "src/payments.js",
+                    "lines": [1, 7],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Boxes can hold values too. Two mugs for twelve make twenty four, and with the pens the total is thirty.",
+            "scene": {
+                "type": "flow",
+                "nodes": [
+                    {
+                        "id": "price",
+                        "label": "price",
+                        "value": "12"
+                    },
+                    {
+                        "id": "count",
+                        "label": "count",
+                        "value": "2"
+                    },
+                    {
+                        "id": "mugs",
+                        "label": "price × count",
+                        "value": "24"
+                    },
+                    {
+                        "id": "total",
+                        "label": "mugs + 6",
+                        "value": "30"
+                    }
+                ],
+                "arrows": [
+                    {
+                        "from": "price",
+                        "to": "mugs"
+                    },
+                    {
+                        "from": "count",
+                        "to": "mugs"
+                    },
+                    {
+                        "from": "mugs",
+                        "to": "total"
+                    }
+                ]
+            },
+            "general": true
+        },
+        {
+            "say": "The router and the check stand around the making of an order. The request goes in through both, and the answer comes out.",
+            "scene": {
+                "type": "wrap",
+                "call": "POST /orders",
+                "layers": [
+                    {
+                        "name": "the router",
+                        "before": "finds the handler",
+                        "after": "sends the answer"
+                    },
+                    {
+                        "name": "the check",
+                        "before": "is there an item?"
+                    }
+                ],
+                "core": "create the order",
+                "answer": "the order, paid"
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "When an order is paid, not everything about it is different. The receipt is, and the total and the list are not.",
+            "scene": {
+                "type": "ripple",
+                "change": "The order is paid",
+                "told": [
+                    {
+                        "name": "the receipt",
+                        "note": "looks at paid",
+                        "before": "false",
+                        "now": "true"
+                    },
+                    {
+                        "name": "the total",
+                        "note": "looks at total",
+                        "before": "30",
+                        "now": "30"
+                    },
+                    {
+                        "name": "the list",
+                        "note": "looks at items",
+                        "before": "mug, pen",
+                        "now": "mug, pen"
+                    }
+                ],
+                "does": "is redrawn"
+            },
+            "general": true
+        },
+        {
+            "say": "A question before the end. What does a customer with an empty cart get? Choose one of the three answers.",
+            "scene": {
+                "type": "quiz",
+                "question": "What does a customer with an empty cart get?",
+                "options": ["An order with no items", "An error with status 422", "A charge of zero"],
+                "answer": 2,
+                "why": "The handler checks the cart before it creates anything."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 9],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "An error with status four hundred twenty two: the handler checks the cart before it creates anything."
+        },
+        {
+            "say": "Now you run the code in your head. A cart holds one mug at twelve and two pens at three each. What total does the order get?",
+            "scene": {
+                "type": "predict",
+                "file": "src/orders/store.js",
+                "lines": [5, 8],
+                "given": "A cart with one mug at 12 and two pens at 3 each",
+                "outcomes": ["An order with a total of 15", "An order with a total of 18", "An order with a total of 3"],
+                "answer": 2,
+                "why": "Each price is multiplied by its count before it is added."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [6, 7],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "Eighteen: each price is multiplied by its count before it is added to the total."
+        },
+        {
+            "say": "Here is the handler again. Which line stops an empty cart? Find it and press it.",
+            "scene": {
+                "type": "spot",
+                "file": "src/orders/create.js",
+                "lines": [5, 13],
+                "question": "Which line stops an empty cart?",
+                "answer": [7, 8],
+                "why": "The check on line 7 answers with an error before any order is made."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 9],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "It is line seven, with line eight: the check answers with an error before any order is made."
+        },
+        {
+            "say": "One piece of line eleven is missing. The order exists by now, so which call belongs in the gap?",
+            "scene": {
+                "type": "fill",
+                "file": "src/orders/create.js",
+                "lines": [5, 13],
+                "line": 11,
+                "options": ["orders.create", "payments.charge", "carts.find"],
+                "answer": 2,
+                "why": "The order exists by now; what is left is to take the money."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [10, 11],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "It is payments charge: the money is taken last, when the order already exists."
+        },
+        {
+            "say": "Put the whole handler together. In which order does it work on a cart with items? Press the steps one after another.",
+            "scene": {
+                "type": "order",
+                "question": "In which order does the handler work on a cart with items?",
+                "steps": [
+                    "Find the cart of the customer",
+                    "Check that the cart is not empty",
+                    "Create the order from the cart",
+                    "Charge the payment",
+                    "Answer with status 201"
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [6, 12],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "It finds the cart, checks it, creates the order, charges the payment, and answers last."
+        },
+        {
+            "say": "Now think back to the lesson before this one. What does the handler answer when the cart is empty? Say it to yourself, and then look at the answer.",
+            "scene": {
+                "type": "recall",
+                "from": "01-01-an-order",
+                "question": "What does the handler answer when the cart is empty?",
+                "answer": "An error with status 422. It checks the cart first, so no order is made and nothing is charged."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [7, 9],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "It answers with an error, status four hundred twenty two, and no order is made."
+        },
+        {
+            "say": "Four files took part in this order. Which file does what? Join each file with its task.",
+            "scene": {
+                "type": "match",
+                "question": "Which file does what when an order is made?",
+                "pairs": [
+                    {
+                        "left": "src/routes.js",
+                        "right": "Sends a post to /orders on to the handler"
+                    },
+                    {
+                        "left": "src/carts.js",
+                        "right": "Finds the cart of the customer"
+                    },
+                    {
+                        "left": "src/orders/store.js",
+                        "right": "Makes the order: a copy of the cart with a total"
+                    },
+                    {
+                        "left": "src/payments.js",
+                        "right": "Marks the order as paid"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/routes.js",
+                    "lines": [6, 6],
+                    "level": "read"
+                },
+                {
+                    "file": "src/carts.js",
+                    "lines": [5, 7],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [5, 8],
+                    "level": "read"
+                },
+                {
+                    "file": "src/payments.js",
+                    "lines": [3, 6],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The routes pass the request on, carts finds the cart, the store makes the order, and payments marks it as paid."
+        },
+        {
+            "say": "Now run the handler yourself, with a cart of a mug and a pen. Press for each step and watch the values.",
+            "scene": {
+                "type": "walk",
+                "file": "src/orders/create.js",
+                "lines": [5, 12],
+                "steps": [
+                    {
+                        "line": 6,
+                        "values": {
+                            "cart": "{ items: [mug, pen] }"
+                        }
+                    },
+                    {
+                        "line": 7,
+                        "values": {}
+                    },
+                    {
+                        "line": 10,
+                        "values": {
+                            "order": "{ id: 1, paid: false }"
+                        }
+                    },
+                    {
+                        "line": 11,
+                        "values": {
+                            "order": "{ id: 1, paid: true }"
+                        }
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [6, 11],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [7, 7],
+                    "level": "read"
+                },
+                {
+                    "file": "src/payments.js",
+                    "lines": [4, 4],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The cart is found, the check lets it pass, the order is made unpaid, and the charge marks it as paid."
+        },
+        {
+            "say": "Look around the four parts once more, in any order you like. Press a part to read what it does.",
+            "scene": {
+                "type": "explore",
+                "nodes": [
+                    {
+                        "id": "handler",
+                        "label": "createOrder",
+                        "note": "src/orders/create.js",
+                        "text": "Runs once for every post to /orders and calls the other three in turn."
+                    },
+                    {
+                        "id": "carts",
+                        "label": "carts",
+                        "note": "src/carts.js",
+                        "text": "Gives back the cart of a user, or an empty cart when the user has put nothing in yet."
+                    },
+                    {
+                        "id": "orders",
+                        "label": "orders",
+                        "note": "src/orders/store.js",
+                        "text": "Copies the cart into an order with a number and a total. The order is not paid yet."
+                    },
+                    {
+                        "id": "payments",
+                        "label": "payments",
+                        "note": "src/payments.js",
+                        "text": "Stands in for a payment provider: it marks the order as paid."
+                    }
+                ],
+                "arrows": [
+                    {
+                        "from": "handler",
+                        "to": "carts",
+                        "label": "find"
+                    },
+                    {
+                        "from": "handler",
+                        "to": "orders",
+                        "label": "create"
+                    },
+                    {
+                        "from": "handler",
+                        "to": "payments",
+                        "label": "charge"
+                    }
+                ]
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [5, 13],
+                    "level": "read"
+                },
+                {
+                    "file": "src/carts.js",
+                    "lines": [4, 7],
+                    "level": "read"
+                },
+                {
+                    "file": "src/orders/store.js",
+                    "lines": [4, 8],
+                    "level": "read"
+                },
+                {
+                    "file": "src/payments.js",
+                    "lines": [2, 6],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "The handler stands in the middle and calls the other three. Carts gives it the cart, the store makes the order, and payments marks the order as paid."
+        },
+        {
+            "say": "What if the cart is empty? Look at the flow and say where that case ends.",
+            "scene": {
+                "type": "branch",
+                "nodes": [
+                    {
+                        "id": "find",
+                        "label": "carts.find",
+                        "note": "src/carts.js"
+                    },
+                    {
+                        "id": "check",
+                        "label": "Is the cart empty?",
+                        "note": "create.js, line 7"
+                    },
+                    {
+                        "id": "refuse",
+                        "label": "Answer 422",
+                        "note": "Cart is empty"
+                    },
+                    {
+                        "id": "create",
+                        "label": "orders.create",
+                        "note": "src/orders/store.js"
+                    },
+                    {
+                        "id": "charge",
+                        "label": "payments.charge",
+                        "note": "src/payments.js"
+                    },
+                    {
+                        "id": "done",
+                        "label": "Answer 201",
+                        "note": "the order"
+                    }
+                ],
+                "arrows": [
+                    {
+                        "from": "find",
+                        "to": "check"
+                    },
+                    {
+                        "from": "check",
+                        "to": "refuse",
+                        "label": "yes"
+                    },
+                    {
+                        "from": "check",
+                        "to": "create",
+                        "label": "no"
+                    },
+                    {
+                        "from": "create",
+                        "to": "charge"
+                    },
+                    {
+                        "from": "charge",
+                        "to": "done"
+                    }
+                ],
+                "cases": [
+                    {
+                        "name": "The cart is empty",
+                        "path": ["find", "check", "refuse"]
+                    },
+                    {
+                        "name": "The cart has items",
+                        "path": ["find", "check", "create", "charge", "done"]
+                    }
+                ],
+                "asks": 1,
+                "why": "The check on line 7 answers before any order is made."
+            },
+            "evidence": [
+                {
+                    "file": "src/orders/create.js",
+                    "lines": [6, 12],
+                    "level": "read"
+                }
+            ]
+        },
+        {
+            "say": "It ends at the answer four hundred twenty two: the check stops it before any order is made."
+        },
+        {
+            "say": "What the shop sells stands in a tree. A mug is found from the top: first the kitchen, then the mugs.",
+            "scene": {
+                "type": "hierarchy",
+                "title": "What the shop sells",
+                "nodes": [
+                    { "id": "all", "label": "everything" },
+                    { "id": "kitchen", "label": "kitchen", "under": "all" },
+                    { "id": "mugs", "label": "mugs", "under": "kitchen" },
+                    { "id": "plates", "label": "plates", "under": "kitchen" },
+                    { "id": "paper", "label": "paper", "under": "all" }
+                ],
+                "lit": ["all", "kitchen", "mugs"]
+            },
+            "general": true
+        },
+        {
+            "say": "And when no kind can show it, a lesson may draw. The lid of a box stands open, and the angle is thirty five degrees.",
+            "scene": {
+                "type": "sketch",
+                "title": "How far the lid of the box opens",
+                "why": "space shows places and sizes but no angle; morph shows two states but not the turn between them.",
+                "shapes": [
+                    { "id": "box", "kind": "box", "points": [[50, 40], [110, 56]], "label": "the box of a mug", "look": "filled" },
+                    { "id": "closed", "kind": "line", "points": [[50, 40], [102, 40]], "look": "dashed" },
+                    { "id": "lid", "kind": "line", "points": [[50, 40], [92, 10]], "lit": true, "said": "The lid" },
+                    { "id": "angle", "kind": "arc", "points": [[50, 40], [66, 28.6], [70, 40]], "label": "35 degrees", "said": "the angle" }
+                ]
+            },
+            "general": true
+        },
+        {
+            "say": "One last question, and it has no right answer. How clear was the way an order is made? Say it as it is: what was not clear comes back in a later lesson.",
+            "scene": {
+                "type": "rate",
+                "about": "How an order is made, from the cart to the charge"
+            },
+            "general": true
+        },
+        {
+            "say": "Two pages say more than this lesson does: how Express finds a route, and what exactly the answer four hundred twenty two means.",
+            "scene": {
+                "type": "links",
+                "links": [
+                    {
+                        "title": "Express: routing",
+                        "url": "https://expressjs.com/en/guide/routing.html",
+                        "why": "How a path and a method are matched to a handler."
+                    },
+                    {
+                        "title": "RFC 9110: 422 Unprocessable Content",
+                        "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-422-unprocessable-content",
+                        "why": "What exactly the answer to an empty cart says."
+                    }
+                ]
+            },
+            "general": true
+        },
+        {
+            "say": "That was one order, seen in every kind of scene. Pick the scene that answers the question the viewer has at that moment.",
+            "scene": {
+                "type": "summary",
+                "points": ["One handler calls three files", "Two answers, one cause each", "An order is unpaid until it is charged"],
+                "files": ["src/orders/create.js", "src/orders/store.js", "src/payments.js", "src/routes.js"]
+            },
+            "general": true
+        }
+    ]
+}

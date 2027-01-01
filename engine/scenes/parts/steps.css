@@ -1,0 +1,56 @@
+.steps .way-through {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.steps .heading {
+    font-size: max(20px, 24px / var(--scale, 1));
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+.steps .thread {
+    position: absolute;
+    left: 10px;
+    width: 2px;
+    background: var(--rule);
+}
+.steps .step {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--space-step);
+}
+.steps .mark {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--rule);
+    background: var(--ground);
+}
+.steps .step[data-passed="true"] .mark {
+    border-color: var(--ink-dim);
+    background: var(--ink-dim);
+}
+.steps .label {
+    font: var(--font-label);
+    margin-left: var(--space-beside);
+}
+.steps .note {
+    font: var(--font-note);
+    margin-left: var(--space-beside);
+    color: var(--ink-muted);
+}
+.steps .dot {
+    position: absolute;
+    left: -3px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent);
+}

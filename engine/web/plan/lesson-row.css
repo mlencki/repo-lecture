@@ -1,0 +1,29 @@
+.lesson-row {
+    display: grid;
+    grid-template:
+        "mark title minutes"
+        ". status status"
+        ". actions actions"
+        / 18px minmax(0, 1fr) auto;
+    column-gap: var(--spacing-3);
+    align-items: center;
+    align-content: center;
+    min-height: 3rem;
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--radius-lg);
+}
+.lesson-row[data-making] {
+    background: color-mix(in srgb, var(--panel) 55%, transparent);
+}
+.lesson-row[aria-current] {
+    background: var(--panel);
+}
+/* Where there is room, as in the view of the plan, it is one line. */
+@container (width >= 44rem) {
+    .lesson-row {
+        grid-template: "mark title status minutes actions" / 18px minmax(0, 1fr) minmax(0, 16rem) 3.5rem 11rem;
+        column-gap: var(--spacing-4);
+        min-height: 4rem;
+        padding-inline: var(--spacing-4);
+    }
+}

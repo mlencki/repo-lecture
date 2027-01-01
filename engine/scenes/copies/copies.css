@@ -1,0 +1,39 @@
+.copies {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.copies .code {
+    border-radius: 10px;
+}
+.copies .code[data-lit="true"] {
+    border-color: var(--accent);
+}
+.copies .eyebrow {
+    text-transform: none;
+}
+.copies .from {
+    position: absolute;
+    right: 18px;
+    top: 0;
+    font: 23px / 30px var(--mono);
+    color: var(--ink-dim);
+}
+.copies .line {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+/* The row puts its number before the text; here it stands among the pieces, and the row's own is not wanted. */
+.copies .row > .number:not(.same) {
+    display: none;
+}
+.copies [data-differs="false"] {
+    opacity: 0.5;
+}
+.copies [data-differs="true"] {
+    padding: 1px 0;
+    border-radius: 5px;
+    background: var(--lit);
+    box-shadow: 0 0 0 2px var(--accent);
+}

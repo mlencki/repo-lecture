@@ -1,0 +1,74 @@
+.hierarchy {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+}
+.hierarchy > * {
+    position: absolute;
+}
+.hierarchy .eyebrow,
+.hierarchy p {
+    left: 0;
+    right: 0;
+    margin: 0;
+}
+.hierarchy svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.hierarchy path {
+    fill: none;
+    stroke: var(--ink-dim);
+    stroke-width: 2.5;
+}
+.hierarchy path.lit {
+    stroke: var(--accent);
+    stroke-width: 5;
+}
+.hierarchy .node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    white-space: pre;
+    background: var(--panel);
+    border: 2px solid var(--ink-dim);
+    border-radius: 12px;
+}
+.hierarchy .node i {
+    position: absolute;
+    inset: 0;
+    background: var(--lit);
+    border-radius: 10px;
+    box-shadow: 0 0 0 3px var(--accent);
+}
+.hierarchy .node b,
+.hierarchy .node small {
+    position: relative;
+    font: 600 1em / 1.35 var(--mono);
+    font-variant-ligatures: none;
+}
+.hierarchy .node small {
+    font-size: 0.7em;
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+.hierarchy .node b.was {
+    position: absolute;
+}
+.hierarchy .by {
+    translate: -50% -50%;
+    padding: 0 10px;
+    font-size: 24px;
+    line-height: 32px;
+    white-space: nowrap;
+    color: var(--ink-muted);
+    background: var(--ground);
+    border-radius: 6px;
+}
+.hierarchy p {
+    font-size: 28px;
+    line-height: 42px;
+}

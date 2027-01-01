@@ -1,0 +1,64 @@
+.space-of {
+    position: absolute;
+    inset: 0 auto 0 0;
+}
+.space-of .eyebrow {
+    white-space: nowrap;
+}
+.space-of .ground {
+    position: absolute;
+    left: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--panel);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px var(--rule);
+}
+.space-of svg {
+    position: absolute;
+    inset: 0;
+}
+.space-of path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+}
+.space-of .thing {
+    position: absolute;
+    box-sizing: border-box;
+    background: var(--lit);
+    border: 3px solid var(--ink-muted);
+    border-radius: 6px;
+}
+.space-of .thing[data-dot="true"] {
+    background: var(--accent);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.space-of .thing[data-area] {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border: 3px dashed var(--accent);
+}
+.space-of .name,
+.space-of .gap {
+    position: absolute;
+    translate: -50% 0;
+    font-size: 24px;
+    line-height: 30px;
+    white-space: nowrap;
+}
+.space-of .name[data-area] {
+    color: var(--accent);
+}
+.space-of .gap {
+    padding: 0 10px;
+    margin-top: 14px;
+    font: 600 24px / 32px var(--mono);
+    background: var(--ground);
+    border-radius: 8px;
+}
+.space-of .gap[data-down="true"] {
+    margin: -16px 0 0 18px;
+    translate: 0 0;
+}

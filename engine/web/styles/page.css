@@ -1,0 +1,195 @@
+/*
+ * The look of the page, in Tailwind. Its global reset is left out: the stage is on this page too, and scenes stand on
+ * what a browser gives them. All of the page is in layers, so a rule of a scene, which is in none, always wins.
+ */
+@layer theme, base, utilities;
+@layer utilities {
+    @tailwind utilities source(none);
+}
+@source "../**/*.tsx";
+
+/* Said so and not `grid`, which is the name of something else in a scene. */
+@utility d-grid {
+    display: grid;
+}
+
+/* The only sizes there are: what Tailwind brings of its own is taken away. */
+@theme {
+    --*: initial;
+
+    --breakpoint-sm: 40rem;
+    --breakpoint-lg: 62rem;
+
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.4;
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.45;
+    --text-base: 1rem;
+    --text-base--line-height: 1.5;
+    --text-lg: 1.1875rem;
+    --text-lg--line-height: 1.4;
+    --text-xl: 1.5rem;
+    --text-xl--line-height: 1.2;
+    --text-2xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem);
+    --text-2xl--line-height: 1.1;
+
+    --spacing-0: 0;
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+    /* The height of what is pressed. */
+    --spacing-control: 2.5rem;
+
+    --font-weight-normal: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-tight: -0.015em;
+    --tracking-normal: 0em;
+
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+
+    /* From here on a row of the plan is one line. */
+    --container-row: 44rem;
+    /* The measures of columns: a panel, a page of text, a page of rows. */
+    --container-panel: 29rem;
+    --container-text: 51rem;
+    --container-rows: 67.5rem;
+    /* As wide as the window allows while the whole stage and its controls are in sight. Where little is left, what stands
+       around the stage stops shrinking first. */
+    --container-stage: max(var(--least-stage), (100dvh - var(--around-stage, 11.5rem)) * 16 / 9);
+    --container-theatre: min(100%, max(36rem, var(--container-stage)));
+
+    --animate-turn: turn 1.6s linear infinite;
+    --animate-come: come 0.3s 0.25s backwards;
+
+    @keyframes turn {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    @keyframes come {
+        from {
+            opacity: 0;
+        }
+    }
+}
+
+/* The colours are those of the theme the viewer chose, which app/theme.ts puts on the page. */
+@theme inline {
+    --color-ground: var(--ground);
+    --color-panel: var(--panel);
+    --color-lit: var(--lit);
+    --color-rule: var(--rule);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-ink-dim: var(--ink-dim);
+    --color-accent: var(--accent);
+    /* What needs the viewer is told apart by its colour as well as by its mark. */
+    --color-warm: var(--code-number);
+
+    --font-page: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --font-code: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+}
+
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+    body {
+        margin: 0;
+        font: 1rem / 1.5 --theme(--font-page);
+        color: var(--ink);
+        background: var(--ground);
+    }
+    :where(h1, h2, h3, p, ul, ol, dl, dd, pre):not(.stage *) {
+        margin: 0;
+    }
+    :where(ul, ol):not(.stage *) {
+        padding: 0;
+        list-style: none;
+    }
+    /* A name without a space in it, such as a path, breaks where the line ends. */
+    :where(h1, h2, h3):not(.stage *) {
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+    }
+    h1:not(.stage *) {
+        font-size: var(--text-2xl);
+        line-height: var(--text-2xl--line-height);
+        letter-spacing: var(--tracking-tight);
+    }
+    h2:not(.stage *) {
+        font-size: var(--text-xl);
+        line-height: var(--text-xl--line-height);
+        letter-spacing: var(--tracking-tight);
+    }
+    h3:not(.stage *) {
+        font-size: var(--text-base);
+    }
+    a:not(.stage *) {
+        color: var(--accent);
+        text-underline-offset: 0.2em;
+    }
+    button:not(.stage *) {
+        font: inherit;
+        color: inherit;
+    }
+    summary {
+        cursor: pointer;
+    }
+    :where(select, textarea, input:not([type="range"], [type="checkbox"])):not(.stage *) {
+        min-height: var(--spacing-control);
+        padding: var(--spacing-2) var(--spacing-3);
+        font: inherit;
+        color: var(--ink);
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-md);
+    }
+    /* Drawn here: in a dark theme a browser fills an empty box with grey, as if it could not be pressed. */
+    input[type="checkbox"]:not(.stage *) {
+        display: grid;
+        flex: none;
+        place-content: center;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin: 0;
+        appearance: none;
+        cursor: pointer;
+        border: 2px solid var(--ink-muted);
+        border-radius: var(--radius-sm);
+        &:checked,
+        &:indeterminate {
+            background: var(--accent);
+            border-color: var(--accent);
+            &::before {
+                content: "";
+                width: 0.75rem;
+                height: 0.75rem;
+                background: var(--ground);
+                clip-path: polygon(14% 44%, 0 58%, 38% 94%, 100% 22%, 86% 8%, 38% 66%);
+            }
+        }
+        &:indeterminate::before {
+            clip-path: inset(42% 8%);
+        }
+        @media (forced-colors: active) {
+            appearance: auto;
+        }
+    }
+    textarea:not(.stage *) {
+        width: 100%;
+        resize: vertical;
+    }
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+}

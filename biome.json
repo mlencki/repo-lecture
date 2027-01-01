@@ -1,0 +1,120 @@
+{
+    "files": {
+        "includes": [
+            "engine/**",
+            "tests/**",
+            "examples/demo/*.json",
+            "examples/demo/lessons/**",
+            "*.json",
+            "*.jsonc",
+            "!tests/fixtures"
+        ]
+    },
+    "formatter": {
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 120
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single"
+        }
+    },
+    "linter": {
+        "rules": {
+            "preset": "recommended",
+            "complexity": {
+                "noExcessiveCognitiveComplexity": { "level": "warn", "options": { "maxAllowedComplexity": 20 } },
+                "noExcessiveLinesPerFunction": {
+                    "level": "warn",
+                    "options": { "maxLines": 50, "skipBlankLines": true }
+                },
+                "useMaxParams": { "level": "warn", "options": { "max": 4 } }
+            },
+            "style": {
+                "noNestedTernary": "warn"
+            },
+            "suspicious": {
+                "noUnknownAtRules": { "level": "error", "options": { "ignore": ["tailwind"] } }
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["engine/**"],
+            "linter": {
+                "rules": {
+                    "complexity": {
+                        "noExcessiveCognitiveComplexity": {
+                            "level": "error",
+                            "options": { "maxAllowedComplexity": 20 }
+                        },
+                        "noExcessiveLinesPerFunction": {
+                            "level": "error",
+                            "options": { "maxLines": 50, "skipBlankLines": true }
+                        },
+                        "useMaxParams": { "level": "error", "options": { "max": 4 } }
+                    },
+                    "style": {
+                        "noNestedTernary": "error"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["engine/web/**", "engine/scenes/**", "engine/shared/**", "!engine/web/vite.config.ts"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedGlobals": {
+                            "level": "error",
+                            "options": {
+                                "deniedGlobals": {
+                                    "process": "A browser has no process.",
+                                    "Buffer": "A browser has no Buffer.",
+                                    "global": "Use globalThis.",
+                                    "setImmediate": "A browser has no setImmediate."
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["engine/scenes/**/*.tsx"],
+            "linter": {
+                "rules": {
+                    "suspicious": {
+                        "noArrayIndexKey": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["**/*.tsx"],
+            "linter": {
+                "rules": {
+                    "complexity": {
+                        "noExcessiveLinesPerFunction": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["tests/**"],
+            "linter": {
+                "rules": {
+                    "suspicious": {
+                        "noExplicitAny": "off"
+                    }
+                }
+            }
+        }
+    ]
+}

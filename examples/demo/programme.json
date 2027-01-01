@@ -1,0 +1,60 @@
+{
+    "budget": 20,
+    "modules": [
+        {
+            "id": "orders",
+            "title": "Orders",
+            "about": "How an order is made, from the request to the charge.",
+            "depth": "deep",
+            "lessons": [
+                {
+                    "id": "01-01-an-order",
+                    "title": "How an order is made",
+                    "teaches": ["the order handler"],
+                    "needs": ["HTTP"],
+                    "minutes": 1
+                },
+                {
+                    "id": "01-02-every-scene",
+                    "title": "The same order, in every kind of scene",
+                    "teaches": ["the states of an order"],
+                    "needs": ["the order handler"],
+                    "minutes": 9
+                },
+                {
+                    "id": "01-03-payments",
+                    "title": "What a charge does, and what happens when it fails",
+                    "teaches": ["charging"],
+                    "needs": ["the order handler"],
+                    "minutes": 4,
+                    "outline": {
+                        "points": [
+                            "charge marks the order as paid and returns it",
+                            "Nothing catches a failure: what the customer would see"
+                        ],
+                        "shows": [
+                            { "file": "src/payments.js", "lines": [1, 7] },
+                            { "file": "src/orders/create.js", "lines": [10, 12] }
+                        ],
+                        "scenes": ["code", "sequence", "compare"]
+                    }
+                }
+            ]
+        },
+        {
+            "id": "shop",
+            "title": "The shop around them",
+            "about": "The application, its route and where carts come from.",
+            "depth": "overview",
+            "lessons": [
+                {
+                    "id": "02-01-the-application",
+                    "title": "One route and what starts it",
+                    "teaches": ["Express routing"],
+                    "needs": ["HTTP"],
+                    "minutes": 3
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,190 @@
+[
+ {
+  "scene": "title",
+  "words": "Orders The parts a lesson seldom uses One handler, four steps What stops an empty cart When the money is taken This is what title can show when it says more than usual."
+ },
+ {
+  "scene": "anatomy",
+  "words": "Orders · What scenes can say and seldom do return res.status(422).json({ error: 'Cart is empty' }); 1 1 return Nothing after this line runs: no order, no charge. 2 2 status(422) The request was understood and cannot be carried out. 3 3 { error: 'Cart is empty' } The body: the reason, for whoever called. This is what anatomy can show when it says more than usual."
+ },
+ {
+  "scene": "outline",
+  "words": "Orders · What scenes can say and seldom do src/orders/create.js 13 lines What it needs 1 - 3 carts, payments and the store of orders The cart, or the end 6 - 9 an empty cart is refused here The order and the charge 10 - 12 This is what outline can show when it says more than usual."
+ },
+ {
+  "scene": "blocks",
+  "words": "Orders · What scenes can say and seldom do src/orders/create.js 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } The handler runs once for each request Only for an empty cart and then nothing below runs This is what blocks can show when it says more than usual."
+ },
+ {
+  "scene": "uses",
+  "words": "Orders · What scenes can say and seldom do src/orders/create.js cart: 1 set · 2 read What it needs 1 - 3 nowhere The cart, or the end 5 - 9 1 set · 1 read The order and the charge 10 - 13 1 read This is what uses can show when it says more than usual."
+ },
+ {
+  "scene": "sieve",
+  "words": "Orders · What scenes can say and seldom do a cart with something in it mug, pen m u g , p e n becomes an order (empty) ( e m p t y ) does not pass 422 This is what sieve can show when it says more than usual."
+ },
+ {
+  "scene": "cycle",
+  "words": "Orders · What scenes can say and seldom do once for every request A request comes src/app.js The route is found src/routes.js The handler runs createOrder An answer is sent res.json This is what cycle can show when it says more than usual."
+ },
+ {
+  "scene": "holders",
+  "words": "Orders · What scenes can say and seldom do the cart src/carts.js the order a copy of the list items of the cart items of the order the mug shared by 2 This is what holders can show when it says more than usual."
+ },
+ {
+  "scene": "boundary",
+  "words": "Orders · What scenes can say and seldom do The caller The handler create.js The payment A cart with a mug POST /orders check something in it? charge An empty cart POST /orders check refused with 422 This is what boundary can show when it says more than usual."
+ },
+ {
+  "scene": "lanes",
+  "words": "Orders · What scenes can say and seldom do the order is paid createOrder waits for the cart checks it waits for the store waits for the charge carts find orders create payments charge This is what lanes can show when it says more than usual."
+ },
+ {
+  "scene": "pileup",
+  "words": "Orders · What scenes can say and seldom do Orders in the memory of the shop, if it kept them just answered left behind 1 1 request 2 2 requests 5 5 requests This is what pileup can show when it says more than usual."
+ },
+ {
+  "scene": "holders",
+  "words": "Orders · What scenes can say and seldom do Who still has the cart the page no longer needed · what it holds is gone the order the cart gone its items mug pen This is what holders can show when it says more than usual."
+ },
+ {
+  "scene": "copies",
+  "words": "Orders · What scenes can say and seldom do 3 of 40 copies in src/orders/create.js · lit: what differs 1 import { carts } from '. . / carts .js' ; 2 import { payments } from '../ payments .js' ; 3 import { orders } from './ store .js' ; This is what copies can show when it says more than usual."
+ },
+ {
+  "scene": "terminal",
+  "words": "Orders · What scenes can say and seldom do Terminal $ curl -i -X POST localhost:3000/orders HTTP/1.1 422 Unprocessable Entity Content-Type: application/json; charset=utf-8 {\"error\":\"Cart is empty\"} exit status 0 This is what terminal can show when it says more than usual."
+ },
+ {
+  "scene": "matrix",
+  "words": "Orders · What scenes can say and seldom do What each request needs routes carts store payments a new order an empty cart What breaks one of these two breaks every request. This is what matrix can show when it says more than usual."
+ },
+ {
+  "scene": "matrix",
+  "words": "Orders · What scenes can say and seldom do What each request needs routes carts store payments a new order an empty cart What breaks one of these two breaks every request. This is what matrix can show when it says more than usual."
+ },
+ {
+  "scene": "http",
+  "words": "Orders · What scenes can say and seldom do request POST /orders Content-Type: application/json { \"note\": \"gift\" } response 201 Location: /orders/1 { \"id\": 1 } This is what http can show when it says more than usual."
+ },
+ {
+  "scene": "journey",
+  "words": "Orders · What scenes can say and seldom do The request POST /orders user.id 7 The cart src/carts.js userId 7 items [mug, pen] This is what journey can show when it says more than usual."
+ },
+ {
+  "scene": "merge",
+  "words": "Orders · What scenes can say and seldom do the defaults port : 3000 cart {} most : 20 days : 7 + the settings cart {} most : 50 = what is used port : 3000 cart {} ≠ most : 50 days : 7 ≠ replaced : 1 This is what merge can show when it says more than usual."
+ },
+ {
+  "scene": "cells",
+  "words": "Orders · What scenes can say and seldom do How often each two are bought together now sold soon new mug pen cup mug 0 6 2 pen 6 0 9 Made-up numbers. This is what cells can show when it says more than usual."
+ },
+ {
+  "scene": "cells",
+  "words": "Orders · What scenes can say and seldom do How far the orders are 0 1 2 orders #1 #2 #3 charged up to here This is what cells can show when it says more than usual."
+ },
+ {
+  "scene": "viewport",
+  "words": "Orders · What scenes can say and seldom do all orders 8 the page 3 2 #3 mug, pen 3 #4 cup 4 #5 pen begins at 2 + place 1 in it = 3 of the whole This is what viewport can show when it says more than usual."
+ },
+ {
+  "scene": "plot",
+  "words": "Orders · What scenes can say and seldom do What a cart of mugs at 8 each costs 0 10 20 30 40 0 0.5 1 1.5 2 2.5 3 3.5 4 refused with 422 free delivery from here the total mugs in the cart total of the order This is what plot can show when it says more than usual."
+ },
+ {
+  "scene": "sketch",
+  "words": "Orders · What scenes can say and seldom do How far the lid of the box opens a free drawing, not checked against the code the box of a mug This is what sketch can show when it says more than usual."
+ },
+ {
+  "scene": "sketch",
+  "words": "Orders · What scenes can say and seldom do How far the lid of the box opens a free drawing, not checked against the code the box of a mug This is what sketch can show when it says more than usual."
+ },
+ {
+  "scene": "template",
+  "words": "Orders · What scenes can say and seldom do The template GET /orders/ id What comes out GET /orders/ 7 /../../admin read as code A way out of the orders This is what template can show when it says more than usual."
+ },
+ {
+  "scene": "heatmap",
+  "words": "Orders · What scenes can say and seldom do src 6 files of code src/orders src/carts.js src/routes.js src/payments.js src/app.js create.js store.js 1 2 1 where an order is made src/orders 2 where it is paid src/payments.js This is what heatmap can show when it says more than usual."
+ },
+ {
+  "scene": "picture",
+  "words": "Orders · What scenes can say and seldom do as it was shop.svg as it is shop.svg The shop, twice This is what picture can show when it says more than usual."
+ },
+ {
+  "scene": "screen",
+  "words": "Orders · What scenes can say and seldom do The cart a sketch, drawn from the code Your cart 1 mug Order 1 1 POST /orders src/routes.js : 6 This is what screen can show when it says more than usual."
+ },
+ {
+  "scene": "flow",
+  "words": "Orders · What scenes can say and seldom do find create createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js This is what flow can show when it says more than usual."
+ },
+ {
+  "scene": "flow",
+  "words": "Orders · What scenes can say and seldom do the store find create charge createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js order 1 payments src/payments.js This is what flow can show when it says more than usual."
+ },
+ {
+  "scene": "wrap",
+  "words": "Orders · What scenes can say and seldom do the router finds the handler sends the answer the check is there an item? create the order POST /orders the order, paid This is what wrap can show when it says more than usual."
+ },
+ {
+  "scene": "wrap",
+  "words": "Orders · What scenes can say and seldom do the router finds the handler sends the answer the check is there an item? create the order POST /orders the order, paid This is what wrap can show when it says more than usual."
+ },
+ {
+  "scene": "timeline",
+  "words": "Orders · What scenes can say and seldom do on start The server listens src/app.js request The route is matched src/routes.js await 1 The cart is found carts.find await 2 The order is created orders.create await 3 The order is charged payments.charge This is what timeline can show when it says more than usual."
+ },
+ {
+  "scene": "hierarchy",
+  "words": "Orders · What scenes can say and seldom do What the shop sells everything kitchen mugs 12 of them plates 8 of them paper to eat A mug is found from the top, one choice at a time. This is what hierarchy can show when it says more than usual."
+ },
+ {
+  "scene": "history",
+  "words": "Orders · What scenes can say and seldom do src/orders 68 commits 10 Feb 2025 The first order: a cart and a total 1111111 2 Jun 2025 An empty cart is refused 2222222 20 Nov 2025 The order is made before the charge 3333333 This is what history can show when it says more than usual."
+ },
+ {
+  "scene": "ripple",
+  "words": "Orders · What scenes can say and seldom do The order is paid the receipt shows it is redrawn the cart is empty by now nothing to do is redrawn : 1 of 2 This is what ripple can show when it says more than usual."
+ },
+ {
+  "scene": "term",
+  "words": "Orders · What scenes can say and seldom do handler The function that answers one kind of request. For example The one for POST /orders makes an order. This is what term can show when it says more than usual."
+ },
+ {
+  "scene": "http",
+  "words": "Orders · What scenes can say and seldom do request GET /orders/1 response 200 This is what http can show when it says more than usual."
+ },
+ {
+  "scene": "http",
+  "words": "Orders · What scenes can say and seldom do request PUT /carts/7 { \"items\": [\"mug\"] } response 204 This is what http can show when it says more than usual."
+ },
+ {
+  "scene": "http",
+  "words": "Orders · What scenes can say and seldom do request PATCH /orders/1 { \"note\": \"gift\" } response 200 This is what http can show when it says more than usual."
+ },
+ {
+  "scene": "http",
+  "words": "Orders · What scenes can say and seldom do request DELETE /carts/7 response 404 This is what http can show when it says more than usual."
+ },
+ {
+  "scene": "sketch",
+  "words": "Orders · What scenes can say and seldom do A mug on its way a free drawing, not checked against the code the shelf a mug to the customer the door one mug an order the old way This is what sketch can show when it says more than usual."
+ },
+ {
+  "scene": "sketch",
+  "words": "Orders · What scenes can say and seldom do A mug on its way a free drawing, not checked against the code the shelf the mug the door one mug an order the old way the floor This is what sketch can show when it says more than usual."
+ },
+ {
+  "scene": "query",
+  "words": "Orders · What scenes can say and seldom do DELETE FROM carts WHERE age > 30 user items age 7 mug 3 8 pen 45 deleted 9 31 deleted This is what query can show when it says more than usual."
+ },
+ {
+  "scene": "query",
+  "words": "Orders · What scenes can say and seldom do UPDATE carts SET items = 0 WHERE age > 30 user items age 7 mug 3 8 pen 45 changed 9 31 changed This is what query can show when it says more than usual."
+ },
+ {
+  "scene": "screen",
+  "words": "Orders · What scenes can say and seldom do The order a sketch, drawn from the code Your order ← a mug One mug, 8 each Your name Order 1 2 1 read as user src/orders/create.js : 6 2 POST /orders src/routes.js : 6 This is what screen can show when it says more than usual."
+ }
+]

@@ -1,0 +1,54 @@
+{
+    "name": "repo-lecture",
+    "private": true,
+    "type": "module",
+    "license": "AGPL-3.0-only",
+    "engines": {
+        "node": ">=26"
+    },
+    "scripts": {
+        "lint": "biome check --reporter=concise --max-diagnostics=none . && tsc --noEmit && tsc --noEmit -p engine/server && knip && depcruise engine && vitest run --config tests/vitest.config.ts --configLoader native tests/generated.test.ts -t registered && shellcheck start lecture && ruff check engine && ruff format --check engine",
+        "test:files": "vitest run --config tests/vitest.config.ts --configLoader native --project files",
+        "test:alone": "vitest run --config tests/vitest.config.ts --configLoader native --project alone",
+        "test:browser": "playwright test --config tests/playwright.config.ts",
+        "generate": "vitest run --config tests/vitest.config.ts --configLoader native tests/generated.test.ts --update",
+        "test": "npm run test:files && npm run test:alone && npm run test:browser",
+        "check": "npm run lint && npm test"
+    },
+    "devDependencies": {
+        "@axe-core/playwright": "4.14.1",
+        "@biomejs/biome": "2.6.11",
+        "@tailwindcss/vite": "4.3.5",
+        "@types/d3-ease": "3.0.2",
+        "@types/d3-hierarchy": "3.1.7",
+        "@types/d3-shape": "3.2.0",
+        "@types/node": "26.6.12",
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+        "dependency-cruiser": "18.9.1",
+        "knip": "6.58.0",
+        "typescript": "7.1.2",
+        "vite": "8.4.4",
+        "vitest": "5.1.2",
+        "yaml": "2.9.1"
+    },
+    "dependencies": {
+        "@ast-grep/cli": "0.51.4",
+        "@commander-js/extra-typings": "15.1.0",
+        "@dagrejs/dagre": "3.1.5",
+        "@hono/node-server": "2.1.13",
+        "@hono/zod-validator": "0.9.2",
+        "@tanstack/react-query": "5.108.9",
+        "commander": "15.1.0",
+        "d3-ease": "3.0.2",
+        "d3-hierarchy": "3.1.2",
+        "d3-shape": "3.2.1",
+        "hono": "5.0.5",
+        "image-size": "2.4.0",
+        "playwright": "1.66.1",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "shiki": "4.6.1",
+        "zod": "4.6.7"
+    }
+}

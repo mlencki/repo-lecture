@@ -1,0 +1,57 @@
+.explore {
+    position: absolute;
+    inset: 0;
+}
+.explore .reading {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 528px;
+    height: 190px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 36px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+.explore .words {
+    flex: 1;
+}
+.explore h3 {
+    margin: 0 0 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 26px;
+    line-height: 34px;
+}
+.explore h3 b {
+    font-weight: 600;
+    color: var(--accent);
+}
+.explore h3 small {
+    font-size: 24px;
+    color: var(--ink-muted);
+}
+.explore p {
+    margin: 0;
+    font-size: 26px;
+    line-height: 36px;
+}
+.explore p[data-hint="true"] {
+    color: var(--ink-muted);
+}
+.explore .aside {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+.explore .read {
+    font-size: 24px;
+    color: var(--ink-muted);
+}

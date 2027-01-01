@@ -1,0 +1,115 @@
+.graph {
+    position: absolute;
+    transform-origin: 0 0;
+}
+.graph svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+}
+.graph .frame {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 6px 20px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 32px;
+    white-space: nowrap;
+    color: var(--ink-muted);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    border: 2px dashed var(--ink-dim);
+    border-radius: 18px;
+}
+.graph .link {
+    fill: none;
+    stroke: var(--ink-dim);
+    stroke-width: 2;
+}
+.graph .tag {
+    position: absolute;
+    translate: -50% -50%;
+    padding: 0 10px;
+    font-size: 20px;
+    line-height: 30px;
+    white-space: nowrap;
+    color: var(--ink-muted);
+    background: var(--ground);
+    border-radius: 6px;
+}
+.graph .node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 14px;
+}
+.graph .ground {
+    position: absolute;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+.graph[data-shape="pill"] .ground,
+.graph[data-shape="pill"] .node {
+    border-radius: 34px;
+}
+.graph .node b {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+    white-space: nowrap;
+}
+.graph .node small {
+    line-height: 26px;
+    white-space: nowrap;
+    color: var(--ink-muted);
+}
+.graph .node code {
+    font: 600 23px / 36px var(--mono);
+    white-space: nowrap;
+}
+.graph .node code[data-new="true"] {
+    color: var(--accent);
+}
+.graph .mark {
+    position: absolute;
+    border-radius: 14px;
+    background: var(--lit);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+.graph[data-shape="pill"] .mark {
+    border-radius: 34px;
+}
+/* In an exercise a box may be a button, and one the viewer has opened keeps a frame, a line and a tick. */
+.graph button.node {
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.graph button.node:hover,
+.graph button.node:focus-visible {
+    border-color: var(--accent);
+}
+.graph .node[data-seen="true"] {
+    border-color: var(--accent);
+    box-shadow: inset 0 -5px 0 var(--accent);
+}
+.graph .node[data-seen="true"]::after {
+    content: "✓";
+    position: absolute;
+    top: 4px;
+    right: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 24px;
+    color: var(--accent);
+}
+/* The arrows of a lit path, over the arrows as they are. */
+.graph .link.lit {
+    stroke: var(--accent);
+    stroke-width: 3;
+}

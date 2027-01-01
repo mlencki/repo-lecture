@@ -1,0 +1,42 @@
+.sequence .exchange {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.sequence svg {
+    position: absolute;
+    inset: 0;
+}
+.sequence .party {
+    font: var(--font-party);
+    position: absolute;
+    top: 0;
+    translate: -50% 0;
+    width: var(--space-width);
+    height: var(--space-height);
+    text-align: center;
+    white-space: nowrap;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+}
+.sequence line {
+    stroke: var(--ink-dim);
+    stroke-width: 2;
+}
+.sequence line.lane {
+    stroke: var(--rule);
+}
+.sequence .message {
+    font: var(--font-message);
+    position: absolute;
+    translate: -50% 0;
+    white-space: nowrap;
+}
+.sequence .message.own {
+    padding: 4px 16px;
+    color: var(--ink-muted);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+}

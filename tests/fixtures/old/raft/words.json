@@ -1,0 +1,58 @@
+[
+ {
+  "scene": "title",
+  "words": "Agreement When is an entry safe? Who leads, and why not two at once An entry goes out to the others The line that says: this one is safe What happens to an entry that was not when an entry of that list is safe. We find the few lines that decide it."
+ },
+ {
+  "scene": "state",
+  "words": "Agreement · When is an entry safe? hears nothing majority higher term higher term follower candidate leader and asks for votes. With a majority it leads. A higher term, and it steps down."
+ },
+ {
+  "scene": "lanes",
+  "words": "Agreement · When is an entry safe? the first one asks server 1 waits server 2 waits asks server 3 waits 0 19 ticks still waiting."
+ },
+ {
+  "scene": "sequence",
+  "words": "Agreement · When is an entry safe? leader follower A follower B entry 5, after entry 4 entry 5, after entry 4 I have up to 5 2 of 3: entry 5 is safe safe up to 5 counts who has it. Two of three is a majority, so it does not wait for the last one."
+ },
+ {
+  "scene": "cells",
+  "words": "Agreement · When is an entry safe? How far each of five servers has the list 0 1 2 3 4 4 7 2 6 3 made-up numbers, one for each server the order they happen to stand in."
+ },
+ {
+  "scene": "cells",
+  "words": "Agreement · When is an entry safe? How far each of five servers has the list 0 1 2 3 4 2 3 4 6 7 safe everything up to 4 is on three servers further, and three of five is a majority. No counting of votes, only a sort."
+ },
+ {
+  "scene": "code",
+  "words": "Agreement · When is an entry safe? quorum/majority.go 152 i-- 153 } 154 } 155 } 156 slices. Sort (srt) 157 158 // The smallest index into the array for which the value is acked by a 159 // quorum. In other words, from the end of the slice, move n/2+1 to the 160 // left (accounting for zero-indexing). 161 pos := n - (n/ 2 + 1 ) 162 return Index (srt[pos]) 163 } 164 165 // VoteResult takes a mapping of voters to yes/no (true/false) votes and returns 166 // a result indicating whether the vote is pending (i.e. neither a quorum of two, counted from zero."
+ },
+ {
+  "scene": "code",
+  "words": "Agreement · When is an entry safe? log.go 453 } 454 455 func (l *raftLog) maybeCommit (at entryID) bool { 456 // NB: term should never be 0 on a commit because the leader campaigned at 457 // least at term 1. But if it is 0 for some reason, we don't consider this a 458 // term match. 459 if at.term != 0 && at.index > l.committed && l. matchTerm (at) { 460 l. commitTo (at.index) 461 return true 462 } 463 return false 464 } 465 466 func (l *raftLog) restore (s *pb.Snapshot) { 467 l.logger. Infof ( \"log [%s] starts to restore snapshot [index: %d, term: %d]\" , l, s. GetMetadata (). GetIndex (), s. GetMetadata (). GetTerm ()) has reached a majority can still be overwritten, and this is the line that knows it."
+ },
+ {
+  "scene": "runs",
+  "words": "Agreement · When is an entry safe? log.go 109 func (l *raftLog) maybeAppend (a logSlice, committed uint64 ) (lastnewi uint64 , ok bool ) { 110 if !l. matchTerm (a.prev) { 111 return 0 , false 112 } 113 // TODO(pav-kv): propagate logSlice down the stack. It will be used all the 114 // way down in unstable, for safety checks, and for useful bookkeeping. 115 116 lastnewi = a.prev.index + uint64 ( len (a.entries)) 117 ci := l. findConflict (a.entries) 118 switch { It fits The entries are taken It does not fit Refused: try further back in both lists, the new entries fit. If not, it refuses, and the leader tries further back."
+ },
+ {
+  "scene": "cells",
+  "words": "Agreement · When is an entry safe? The list of one follower, by term 1 2 3 4 1 1 2 2 safe entries 3 and 4 never reached a majority nobody else has."
+ },
+ {
+  "scene": "cells",
+  "words": "Agreement · When is an entry safe? The list of one follower, by term 1 2 3 1 1 3 safe cut from place 3, then added everything from that place on is cut away, and the new entry takes it."
+ },
+ {
+  "scene": "code",
+  "words": "Agreement · When is an entry safe? log.go 116 lastnewi = a.prev.index + uint64 ( len (a.entries)) 117 ci := l. findConflict (a.entries) 118 switch { 119 case ci == 0 : 120 case ci <= l.committed: 121 l.logger. Panicf ( \"entry %d conflict with committed entry [committed(%d)]\" , ci, l.committed) 122 default : 123 offset := a.prev.index + 1 124 if ci-offset > uint64 ( len (a.entries)) { 125 l.logger. Panicf ( \"index, %d, is out of range [%d]\" , ci-offset, len (a.entries)) 126 } 127 l. append (a.entries[ci-offset:]...) 128 } 129 l. commitTo ( min (committed, lastnewi)) 130 return lastnewi, true because then the promise is already broken."
+ },
+ {
+  "scene": "table",
+  "words": "Agreement · When is an entry safe? Group Servers Has it up to Safe up to old 1, 2, 3 6, 5, 2 5 new 3, 4, 5 2, 4, 7 4 together 1 to 5 4 new one, and a decision needs a majority in each of them. The lower of the two answers counts."
+ },
+ {
+  "scene": "summary",
+  "words": "Agreement · When is an entry safe? To keep 1 A random wait, so that one asks first 2 Sort, take the middle: that is a majority 3 Only entries of the own term count 4 What is not safe may be cut; what is safe never quorum/majority.go log.go raft.go library serves that one sentence."
+ }
+]

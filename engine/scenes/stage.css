@@ -1,0 +1,70 @@
+/* Always 1920 by 1080; the page scales it as a whole. Nothing here moves by itself: it is drawn anew for each
+   time. */
+.stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    /* Letters are as wide as the font says, not rounded to whole pixels: the scenes are laid out by that. */
+    text-rendering: geometricPrecision;
+}
+/* A size in the styles of a scene is that of the whole box. */
+:where(.stage *) {
+    box-sizing: border-box;
+}
+/* The line above the scene: where we are, and at its end the mark of a guess when the segment is one. */
+.stage .above {
+    position: absolute;
+    top: 40px;
+    left: 80px;
+    right: 80px;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+}
+.stage .where {
+    /* It has the room the mark leaves, on one line however long the two names are: what does not fit is left out at its end. */
+    flex: 1;
+    min-width: 0;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 22px;
+    color: var(--ink-muted);
+}
+.stage .scene {
+    position: absolute;
+    top: 104px;
+    left: 80px;
+    width: 1760px;
+    height: 720px;
+}
+.stage .caption {
+    position: absolute;
+    left: 200px;
+    right: 200px;
+    top: 856px;
+    height: 104px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 34px;
+    line-height: 52px;
+    text-wrap: balance;
+}
+
+/* Said of a segment that was inferred and not read: the viewer should know how sure the lesson is. */
+.stage .guess {
+    flex: none;
+    margin-left: auto;
+    padding: 4px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 20px;
+    color: var(--accent);
+}

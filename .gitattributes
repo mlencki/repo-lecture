@@ -1,0 +1,4 @@
+# A shell cannot run a script with the line breaks of Windows.
+* text=auto eol=lf
+*.woff2 binary
+tests/fixtures/** -text

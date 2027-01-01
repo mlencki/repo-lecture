@@ -1,0 +1,17 @@
+[project]
+name = "repo-lecture-voice"
+version = "0.0.0"
+description = "The voice of repo-lecture: Kokoro through kokoro-onnx."
+requires-python = ">=3.13"
+dependencies = ["kokoro-onnx==0.4.9", "soundfile", "numpy"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+# The application folder in the container is not writable.
+cache-dir = "/tmp/ruff"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

@@ -1,0 +1,94 @@
+# How the voice says a word of code that it reads wrongly as it is written.
+# One pair a line: the written form, two spaces or more (or a tab), then the form the voice is given.
+# A term is replaced only as a whole word, a sign anywhere, and both in exactly this case; of two at one place the longer
+# wins.
+# Every pair here was heard with the default voice. A course adds its own in "spoken" of its course.json.
+
+## Abbreviations
+CLI             C L I
+IDE             I D E
+UX              U X
+IO              I O
+I/O             I O
+PHP             P H P
+ORM             O R M
+2FA             two factor authentication
+ACL             A C L
+MR              merge request
+CI              C I
+CI/CD           C I, C D
+QA              Q A
+OOP             O O P
+DI              dependency injection
+AOP             A O P
+ETL             E T L
+ELT             E L T
+OLTP            O L T P
+SLI             S L I
+EOF             end of file
+EOL             end of line
+AWS             A W S
+EC2             E C two
+IAM             I A M
+K8s             kubernetes
+SPA             S P A
+SaaS            sass
+PaaS            pass
+IaaS            eye-ass
+FaaS            fass
+GPG             G P G
+ECDSA           E C D S A
+HTTP            H T T P
+IPv4            I P version four
+IPv6            I P version six
+
+## Names
+niche           neesh
+Memcached       mem cashed
+kubectl         kube control
+etcd            et-see-dee
+Vite            veet
+esbuild         E S build
+ESLint          E S lint
+Vitest          vee-test
+systemctl       system control
+yq              Y Q
+isize           eye-size
+inode           eye-node
+chroot          C H root
+.NET            dot net
+ASP.NET         A S P dot net
+jQuery          jay query
+Koa             koh-ah
+TypeORM         type O R M
+LaTeX           lah-tek
+TeX             tek
+libc            lib C
+glibc           G lib C
+isNaN           is nan
+__dirname       dir name
+qux             kuks
+tsconfig        T S config
+pyproject.toml  pie project dot toml
+
+## Symbols
+!==             not equal equal
+=>              arrow
+->              arrow
+::              double colon
+&&              and
+||              or
+??              double question mark
+?.              question dot
+...             three dots
+--              double dash
+<<              shift left
+>>              shift right
+|>              pipe
+^               caret
+`               backtick
+\n              new line
+/* */           a block comment
+[]              empty brackets
+{}              empty braces
+()              parentheses

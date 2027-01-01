@@ -1,0 +1,57 @@
+.domino {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.domino .card {
+    position: absolute;
+    top: 0;
+    box-sizing: border-box;
+    background: var(--panel);
+    border: 2px solid var(--ink-dim);
+    border-radius: 14px;
+    transform-origin: 100% 100%;
+}
+.domino .card[data-away="true"] {
+    background: none;
+    border-style: dashed;
+}
+.domino .card[data-down="true"] {
+    background: var(--lit);
+    border-color: var(--accent);
+}
+.domino .card b {
+    position: absolute;
+    inset: 20px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 36px;
+}
+.domino .so {
+    position: absolute;
+    width: 44px;
+    top: 50%;
+    translate: 0 -50%;
+    text-align: center;
+    font-size: 32px;
+    color: var(--ink-muted);
+}
+.domino .taken {
+    position: absolute;
+    top: -76px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 34px;
+    color: var(--accent);
+}
+.domino .floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--rule);
+}

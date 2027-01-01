@@ -1,0 +1,54 @@
+# One service that stays up. Commands run inside it: docker compose exec -T app <command>
+services:
+    app:
+        build: .
+        # `start` sets the name of the published image. Without it the image is built here and belongs to this project alone.
+        image: ${IMAGE:-${COMPOSE_PROJECT_NAME}-app}
+        init: true
+        # The page is back after a crash, and after the computer was started again.
+        restart: unless-stopped
+        user: "${UID:-1000}:${GID:-1000}"
+        cap_drop: [ALL]
+        security_opt: ["no-new-privileges:true"]
+        # Nothing of the image can be changed while it runs. What the tool writes goes to the courses, to the models,
+        # and to a /tmp of its own that is gone with the container; a browser and a test run programs from there.
+        read_only: true
+        tmpfs: ["/tmp:exec,mode=1777"]
+        shm_size: 1gb
+        mem_limit: 3g
+        environment:
+            # The version of the tool on the disk, written by `start`: another one makes Compose start the container again,
+            # because a server goes on with the code it was started with.
+            LECTURE_CODE: "${CODE:-}"
+        # Ready when the page can be asked. It is looked at often, so the look is cheap.
+        healthcheck:
+            test: ["CMD", "bash", "-c", "exec 3<> /dev/tcp/127.0.0.1/8600"]
+            interval: 5s
+            timeout: 5s
+            start_period: 60s
+        ports:
+            - "127.0.0.1:${PORT:-8600}:8600"
+        volumes:
+            - ./engine:/app/engine:ro
+            - ./tests:/app/tests:ro
+            - ./examples:/app/examples:ro
+            - ./docs:/app/docs:ro
+            # What the agent reads. The tool uses only the instructions for a reviewer; its tests hold all of it to what exists.
+            - ./skills:/app/skills:ro
+            - ./AGENTS.md:/app/AGENTS.md:ro
+            - ./README.md:/app/README.md:ro
+            - ./start:/app/start:ro
+            - ./compose.yaml:/app/compose.yaml:ro
+            - ./Dockerfile:/app/Dockerfile:ro
+            - ./lecture:/app/lecture:ro
+            - ./.claude/skills:/app/.claude/skills:ro
+            - ./.agents:/app/.agents:ro
+            # Every course is a folder here. The tool writes only here.
+            - ./courses:/app/courses
+            # The repository of each course is mounted, read only, at /repos/<the name of the course>: one line for each
+            # in compose.override.yaml, which belongs to this computer and is not in git.
+            - models:/models
+        command: lecture serve --host 0.0.0.0
+
+volumes:
+    models:

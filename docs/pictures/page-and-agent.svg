@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 452" role="img" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>A button on the page puts a request into the queue. The agent takes it, does the work and puts the finished lesson into the files of the course, where the page finds it.</title>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b5aea0"/></marker><marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffc46b"/></marker><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8fbdf5"/></marker><marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9ad29a"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f0907c"/></marker><radialGradient id="glow"><stop offset="0" stop-color="#ffc46b" stop-opacity=".20"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="452" rx="22" fill="#1a1815"/>
+<ellipse cx="600" cy="150" rx="300" ry="170" fill="url(#glow)"/>
+<text x="40" y="48" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">The page</text>
+<rect x="40" y="66" width="320" height="312" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<path d="M40 100 H360" stroke="#3d3831" stroke-width="1.500"/>
+<circle cx="60" cy="83" r="5" fill="#5c564c" stroke="none" stroke-width="0"/>
+<circle cx="78" cy="83" r="5" fill="#5c564c" stroke="none" stroke-width="0"/>
+<circle cx="96" cy="83" r="5" fill="#5c564c" stroke="none" stroke-width="0"/>
+<rect x="56" y="116" width="288" height="66" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<text x="70" y="143" font-size="18" fill="#f4f0e6" font-weight="600" text-anchor="start">How an order is made</text>
+<circle cx="80" cy="163" r="8" fill="#9ad29a" stroke="none" stroke-width="0"/><path d="M76.4 163 l2.64 3.04 l4.8 -6.0" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="96" y="169" font-size="16" fill="#9ad29a" font-weight="400" text-anchor="start">ready</text>
+<rect x="56" y="196" width="288" height="66" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<text x="70" y="223" font-size="18" fill="#f4f0e6" font-weight="600" text-anchor="start">How it is paid</text>
+<rect x="70" y="232" width="62" height="24" rx="6" fill="#ffc46b" stroke="none" stroke-width="1.5" /><text x="101" y="249" font-size="15" fill="#1a1815" font-weight="700" text-anchor="middle">Make</text><path transform="translate(127 240) scale(0.9)" d="M0 0V24L6 18.500 10 27.500 14 25.700 10 17H18Z" fill="#f4f0e6" stroke="#1a1815" stroke-width="1.500"/>
+<rect x="56" y="276" width="288" height="66" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<text x="70" y="303" font-size="18" fill="#f4f0e6" font-weight="600" text-anchor="start">When the bank is slow</text>
+<text x="70" y="329" font-size="16" fill="#b5aea0" font-weight="400" text-anchor="start">planned</text>
+<text x="462" y="48" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">The queue</text>
+<rect x="462" y="66" width="276" height="150" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="478" y="82" width="244" height="54" rx="8" fill="#4a3a20" stroke="#ffc46b" stroke-width="1.5" />
+<text x="494" y="115" font-size="18" fill="#f4f0e6" font-weight="600" text-anchor="start">write "How it is paid"</text>
+<rect x="478" y="146" width="244" height="54" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<text x="494" y="179" font-size="18" fill="#b5aea0" font-weight="400" text-anchor="start">answer a question</text>
+<text x="462" y="262" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">The files of the course</text>
+<rect x="462" y="280" width="276" height="98" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="478" y="296" width="54" height="66" rx="7" fill="#14120f" stroke="#9ad29a" stroke-width="1.5" />
+<rect x="488" y="314" width="32" height="7" rx="3.5" fill="#9ad29a" opacity="1"/><rect x="488" y="328" width="24" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="488" y="342" width="30" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<text x="548" y="324" font-size="18" fill="#f4f0e6" font-weight="400" text-anchor="start">the finished lesson</text>
+<text x="548" y="350" font-size="16" fill="#9ad29a" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">versions/</text>
+<text x="840" y="48" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Your agent</text>
+<rect x="840" y="66" width="320" height="312" rx="12" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<text x="858" y="106" font-size="18" fill="#ffc46b" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">$ lecture queue wait</text>
+<text x="858" y="146" font-size="18" fill="#b5aea0" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">  a request has come</text>
+<text x="858" y="186" font-size="18" fill="#f4f0e6" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">  writes the lesson</text>
+<text x="858" y="226" font-size="18" fill="#f4f0e6" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">  checks it</text>
+<text x="858" y="266" font-size="18" fill="#f4f0e6" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">  has it reviewed</text>
+<text x="858" y="306" font-size="18" fill="#ffc46b" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">$ lecture build</text>
+<text x="858" y="346" font-size="18" fill="#ffc46b" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">$ lecture queue done</text>
+<path d="M366 141 H456" stroke="#ffc46b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<path d="M744 141 H834" stroke="#ffc46b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<path d="M834 329 H744" stroke="#9ad29a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#y)"/>
+<path d="M456 329 H366" stroke="#9ad29a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#y)"/>
+<circle cx="411" cy="112" r="16" fill="#ffc46b" stroke="none" stroke-width="0"/><text x="411" y="118.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">1</text>
+<circle cx="789" cy="112" r="16" fill="#ffc46b" stroke="none" stroke-width="0"/><text x="789" y="118.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">2</text>
+<circle cx="789" cy="300" r="16" fill="#9ad29a" stroke="none" stroke-width="0"/><text x="789" y="306.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">3</text>
+<circle cx="411" cy="300" r="16" fill="#9ad29a" stroke="none" stroke-width="0"/><text x="411" y="306.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">4</text>
+<text x="600" y="424" font-size="19" fill="#b5aea0" font-weight="400" text-anchor="middle">No agent is waiting? The requests stay in the queue until one comes.</text>
+</svg>

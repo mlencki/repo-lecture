@@ -1,0 +1,54 @@
+.align-of {
+    position: absolute;
+    inset: 0;
+}
+.align-of > i {
+    position: absolute;
+    box-sizing: border-box;
+    background: var(--lit);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+}
+.align-of .layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 100px;
+}
+.align-of b {
+    font: var(--font-name);
+    position: absolute;
+    top: 14px;
+    white-space: nowrap;
+}
+.align-of small {
+    font: var(--font-count);
+    display: block;
+    color: var(--ink-muted);
+}
+.align-of span {
+    position: absolute;
+    top: 14px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-weight: 500;
+    font-variant-ligatures: none;
+    white-space: pre;
+    box-shadow: inset 0 -3px 0 var(--ink-dim);
+}
+.align-of span[data-none="true"] {
+    box-shadow: none;
+}
+.align-of span[data-lit="true"] {
+    box-shadow: inset 0 -3px 0 var(--accent);
+}
+.align-of p {
+    font: var(--font-note);
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+}

@@ -1,0 +1,514 @@
+{
+  "id": "01-01-a-request-in-pieces",
+  "module": "A request",
+  "title": "A request that comes in pieces",
+  "segments": [
+    {
+      "say": "A small Redis server, written to teach asynchronous Rust. We follow one request into it, and we see what happens when only half of the request arrives.",
+      "scene": {
+        "type": "title",
+        "points": [
+          "A request is a frame, and a frame can come in pieces",
+          "Keys that expire, and one task that sleeps until then",
+          "How the server stops without cutting anybody off"
+        ]
+      },
+      "general": true
+    },
+    {
+      "say": "This is get foo, as it travels. Two parts follow. Each part first says its length, and then come exactly that many bytes. So the reader always knows how much is missing.",
+      "scene": {
+        "type": "anatomy",
+        "text": "*2\\r\\n$3\\r\\nGET\\r\\n$3\\r\\nfoo\\r\\n",
+        "parts": [
+          {
+            "piece": "*2",
+            "means": "an array: two parts follow"
+          },
+          {
+            "piece": "$3",
+            "means": "the next part has three bytes"
+          },
+          {
+            "piece": "GET",
+            "means": "the command"
+          },
+          {
+            "piece": "foo",
+            "means": "the key"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/frame.rs",
+          "lines": [
+            80,
+            111
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The network does not care about frames. The first read may end in the middle of a word. The server looks at the buffer, finds the frame incomplete, and reads again.",
+      "scene": {
+        "type": "cells",
+        "title": "The read buffer of one connection",
+        "cells": [
+          "*2",
+          "$3",
+          "GE"
+        ],
+        "lit": [
+          2
+        ],
+        "note": "incomplete: nothing is taken out, more is read"
+      },
+      "evidence": [
+        {
+          "file": "src/connection.rs",
+          "lines": [
+            57,
+            69
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/connection.rs",
+          "lines": [
+            133,
+            140
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The next read brings the rest, and also the beginning of another request.",
+      "scene": {
+        "type": "cells",
+        "title": "The read buffer of one connection",
+        "cells": [
+          "*2",
+          "$3",
+          "GET",
+          "$3",
+          "foo",
+          "*2",
+          "$"
+        ],
+        "lit": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "note": "one whole frame, and a piece of the next"
+      },
+      "evidence": [
+        {
+          "file": "src/connection.rs",
+          "lines": [
+            47,
+            49
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The whole frame is taken out of the front, and the piece stays for the next time. No byte is lost, and none is read twice from the network.",
+      "scene": {
+        "type": "cells",
+        "title": "The read buffer of one connection",
+        "cells": [
+          "*2",
+          "$",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "note": "the buffer moves on by the length of the frame"
+      },
+      "evidence": [
+        {
+          "file": "src/connection.rs",
+          "lines": [
+            122,
+            131
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "And if the client goes away? Zero bytes mean the end. An empty buffer is a polite goodbye. A half frame in the buffer is an error, because somebody was in the middle of a sentence.",
+      "scene": {
+        "type": "runs",
+        "file": "src/connection.rs",
+        "lines": [
+          69,
+          79
+        ],
+        "runs": [
+          {
+            "name": "Between frames",
+            "through": [
+              69,
+              74,
+              75
+            ],
+            "end": "No frame, no error"
+          },
+          {
+            "name": "In half a frame",
+            "through": [
+              69,
+              74,
+              77
+            ],
+            "end": "An error: connection reset"
+          }
+        ]
+      }
+    },
+    {
+      "say": "The data itself is one map behind one lock. Beside it stands a sorted set: which key expires, and when. The first one in it is always the next to go.",
+      "scene": {
+        "type": "cells",
+        "title": "Expirations, sorted by time",
+        "cells": [
+          "2s cat",
+          "5s mug",
+          "9s pen"
+        ],
+        "lit": [
+          0
+        ],
+        "note": "made-up keys: the task sleeps until the first"
+      },
+      "evidence": [
+        {
+          "file": "src/db.rs",
+          "lines": [
+            61,
+            80
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/db.rs",
+          "lines": [
+            333,
+            339
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "One task cleans up. It sleeps until the first key expires. If you now set a key that expires sooner, it must be woken, or it would sleep too long. If yours expires later, it is left alone.",
+      "scene": {
+        "type": "lanes",
+        "lanes": [
+          {
+            "name": "set",
+            "spans": [
+              {
+                "from": 2,
+                "to": 3,
+                "label": "set"
+              }
+            ]
+          },
+          {
+            "name": "clean-up task",
+            "spans": [
+              {
+                "from": 0,
+                "to": 3,
+                "label": "sleeps until 9",
+                "waits": true
+              },
+              {
+                "from": 3,
+                "to": 3.6
+              },
+              {
+                "from": 3.6,
+                "to": 6,
+                "label": "sleeps until 6",
+                "waits": true
+              },
+              {
+                "from": 6,
+                "to": 6.6
+              }
+            ]
+          }
+        ],
+        "marks": [
+          {
+            "time": 3,
+            "label": "woken: sooner than 9"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/db.rs",
+          "lines": [
+            172,
+            181
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/db.rs",
+          "lines": [
+            346,
+            366
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Look at the order here. The lock is dropped first, and only then is the task woken. The other way round, it would wake up and at once wait for the lock.",
+      "scene": {
+        "type": "code",
+        "file": "src/db.rs",
+        "lines": [
+          209,
+          218
+        ]
+      }
+    },
+    {
+      "say": "Who keeps the data alive? Every connection holds it, and the cleaning task holds it too. So counting holders can never end the task: it is one of them.",
+      "scene": {
+        "type": "holders",
+        "holders": [
+          {
+            "id": "c1",
+            "name": "connection one"
+          },
+          {
+            "id": "c2",
+            "name": "connection two"
+          },
+          {
+            "id": "task",
+            "name": "the clean-up task",
+            "note": "has a handle of its own"
+          }
+        ],
+        "things": [
+          {
+            "id": "s",
+            "name": "the shared data"
+          }
+        ],
+        "holds": [
+          {
+            "from": "c1",
+            "to": "s"
+          },
+          {
+            "from": "c2",
+            "to": "s"
+          },
+          {
+            "from": "task",
+            "to": "s"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/db.rs",
+          "lines": [
+            31,
+            36
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/db.rs",
+          "lines": [
+            134,
+            137
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/server.rs",
+          "lines": [
+            241,
+            243
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "That is why there is a guard whose only work is to be dropped. When the server ends, the guard goes, it raises a flag, and it wakes the task, which then sees the flag and ends.",
+      "scene": {
+        "type": "annotate",
+        "file": "src/db.rs",
+        "lines": [
+          273,
+          284
+        ],
+        "notes": [
+          {
+            "line": 277,
+            "text": "the flag the task looks at"
+          },
+          {
+            "line": 282,
+            "text": "the lock goes before the wake-up, again"
+          },
+          {
+            "line": 283,
+            "text": "the task wakes, sees the flag, ends"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/db.rs",
+          "lines": [
+            113,
+            118
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Stopping works in the same style. No connection says that it is finished. Each one holds a sender it never uses, and when the last sender is gone, the channel closes. That silence is the message.",
+      "scene": {
+        "type": "domino",
+        "links": [
+          {
+            "label": "The server drops its sender",
+            "falls": "The server keeps its sender"
+          },
+          {
+            "label": "The last connection drops the last one",
+            "falls": "One sender is always left"
+          },
+          {
+            "label": "The channel closes",
+            "falls": "The channel stays open"
+          },
+          {
+            "label": "The server stops",
+            "falls": "The server waits for ever"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/server.rs",
+          "lines": [
+            187,
+            198
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/server.rs",
+          "lines": [
+            252,
+            255
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Now forget one line, the one where the server drops its own sender. One sender is always left. The channel never closes, and the server waits for a goodbye from itself.",
+      "scene": {
+        "type": "domino",
+        "links": [
+          {
+            "label": "The server drops its sender",
+            "falls": "The server keeps its sender"
+          },
+          {
+            "label": "The last connection drops the last one",
+            "falls": "One sender is always left"
+          },
+          {
+            "label": "The channel closes",
+            "falls": "The channel stays open"
+          },
+          {
+            "label": "The server stops",
+            "falls": "The server waits for ever"
+          }
+        ],
+        "gone": 1
+      },
+      "evidence": [
+        {
+          "file": "src/server.rs",
+          "lines": [
+            187,
+            198
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/server.rs",
+          "lines": [
+            252,
+            255
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "So this code uses the end of a thing's life as a signal: a guard, a sender, a permit. Watch for what is dropped, and you will understand most of it.",
+      "scene": {
+        "type": "summary",
+        "points": [
+          "Lengths first: a reader knows what is missing",
+          "One sleeping task, woken only when it must be",
+          "Drop the lock, then wake",
+          "A dropped sender is a message"
+        ],
+        "files": [
+          "src/connection.rs",
+          "src/db.rs",
+          "src/server.rs"
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/server.rs",
+          "lines": [
+            264,
+            266
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/db.rs",
+          "lines": [
+            113,
+            118
+          ],
+          "level": "read"
+        }
+      ]
+    }
+  ]
+}

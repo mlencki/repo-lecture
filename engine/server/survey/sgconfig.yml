@@ -1,0 +1,2 @@
+# Always given to ast-grep, so that it never looks for a configuration in the target.
+ruleDirs: []

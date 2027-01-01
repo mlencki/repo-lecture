@@ -1,0 +1,49 @@
+.runs {
+    position: absolute;
+    inset: 0;
+}
+.runs svg {
+    position: absolute;
+    inset: 0;
+}
+.runs b {
+    font: var(--font-name);
+    position: absolute;
+    width: 275px;
+    white-space: nowrap;
+}
+.runs p {
+    font: var(--font-end);
+    position: absolute;
+    width: var(--space-width);
+    margin: 0;
+    padding: var(--space-ends) var(--space-sides);
+    box-sizing: border-box;
+    background: var(--ground);
+}
+.runs .way {
+    fill: none;
+    stroke: var(--ink-muted);
+    stroke-width: 4;
+}
+.runs .ran {
+    fill: var(--ink-muted);
+}
+.runs .idle {
+    fill: var(--ink-dim);
+    opacity: 0.5;
+}
+.runs [data-run="1"] .way {
+    stroke: var(--accent);
+}
+.runs [data-run="1"] .ran {
+    fill: var(--accent);
+}
+.runs div[data-run="1"] b {
+    color: var(--accent);
+}
+.runs .parting {
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 6 8;
+}

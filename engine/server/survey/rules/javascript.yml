@@ -1,0 +1,41 @@
+# The rules of ast-grep find an exported variable only when it stands alone and ends with a semicolon.
+id: js-exported-variable
+language: JavaScript
+role: item
+symbolType: constant
+rule:
+    kind: variable_declarator
+    has: { field: name, pattern: $NAME }
+    inside:
+        any: [{ kind: lexical_declaration }, { kind: variable_declaration }]
+        inside:
+            kind: export_statement
+            not:
+                any:
+                    - pattern: "export const $N = $V;"
+                    - pattern: "export let $N = $V;"
+name: $NAME
+isExported: true
+---
+id: js-top-level-var
+language: JavaScript
+role: item
+symbolType: variable
+rule:
+    kind: variable_declarator
+    has: { field: name, pattern: $NAME }
+    inside: { kind: variable_declaration, inside: { kind: program } }
+name: $NAME
+isExported: false
+---
+id: js-assigned-function
+language: JavaScript
+role: item
+symbolType: function
+rule:
+    kind: assignment_expression
+    all:
+        - has: { field: left, kind: member_expression, pattern: $NAME }
+        - has: { field: right, any: [{ kind: function_expression }, { kind: arrow_function }, { kind: class }] }
+name: $NAME
+isExported: true

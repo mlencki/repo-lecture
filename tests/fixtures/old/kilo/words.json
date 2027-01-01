@@ -1,0 +1,62 @@
+[
+ {
+  "scene": "title",
+  "words": "One key, start to end From a key to the screen A key arrives as one byte, or as several A line is kept three times The screen is a window over the file One write draws it all bytes the terminal sends to the picture you see."
+ },
+ {
+  "scene": "anatomy",
+  "words": "One key, start to end · From a key to the screen \\x1b [ 5 ~ 1 1 \\x1b escape: something longer may follow 2 2 [ the usual start of a sequence 3 3 5 which key: five is page up 4 4 ~ the end of this kind of sequence to read them one after another and put them together."
+ },
+ {
+  "scene": "annotate",
+  "words": "One key, start to end · From a key to the screen kilo.c 253 int editorReadKey ( int fd) { 254 int nread; 255 char c, seq[ 3 ]; 1 256 while ((nread = read (fd,&c, 1 )) == 0 ); 257 if (nread == - 1 ) exit ( 1 ); 258 259 while ( 1 ) { 260 switch (c) { 261 case ESC: /* escape sequence */ 262 /* If this is just an ESC, we'll timeout here. */ 2 263 if ( read (fd,seq, 1 ) == 0 ) return ESC; 264 if ( read (fd,seq+ 1 , 1 ) == 0 ) return ESC; 265 266 /* ESC [ sequences. */ 267 if (seq[ 0 ] == '[' ) { 1 waits until there is a byte at all 2 nothing more in 100 ms: it was the escape key and if nothing comes in a tenth of a second, it was only escape."
+ },
+ {
+  "scene": "table",
+  "words": "One key, start to end · From a key to the screen Switch On: the terminal Off: the editor gets ECHO prints every key itself a silent keyboard ICANON waits for a whole line each byte at once IEXTEN keeps some control keys all control keys ISIG control C stops the program control C as a byte prints what you type, waits for enter, or turns control C into a signal."
+ },
+ {
+  "scene": "journey",
+  "words": "One key, start to end · From a key to the screen chars what is saved text ⇥if size 3 render what is drawn text ·······if size 9 hl a colour for each text 0 0 0 0 0 0 0 4 4 size 9 word if becomes a keyword."
+ },
+ {
+  "scene": "cells",
+  "words": "One key, start to end · From a key to the screen A letter goes into the middle of a line 0 1 2 3 k i o \\0 kio, and we want an l before the o and there is no room in it."
+ },
+ {
+  "scene": "cells",
+  "words": "One key, start to end · From a key to the screen A letter goes into the middle of a line 0 1 2 3 4 k i o o \\0 memmove copies the o and the zero one place on the letter o is there twice."
+ },
+ {
+  "scene": "cells",
+  "words": "One key, start to end · From a key to the screen A letter goes into the middle of a line 0 1 2 3 4 k i l o \\0 the new letter takes the free place one line."
+ },
+ {
+  "scene": "space",
+  "words": "One key, start to end · From a key to the screen The file and the screen, in rows and columns the file: 90 rows the screen: 24 rows row offset 20 one for columns. The cursor is counted inside the window, not inside the file."
+ },
+ {
+  "scene": "space",
+  "words": "One key, start to end · From a key to the screen The file and the screen, in rows and columns the file: 90 rows the screen: 24 rows row offset 40 grows by one instead. Do it twenty times, and the window has moved twenty rows down the file."
+ },
+ {
+  "scene": "code",
+  "words": "One key, start to end · From a key to the screen kilo.c 882 void editorRefreshScreen ( void ) { 883 int y; 884 erow *r; 885 char buf[ 32 ]; 886 struct abuf ab = ABUF_INIT; 887 888 abAppend (&ab, \"\\x1b[?25l\" , 6 ); /* Hide cursor. */ 889 abAppend (&ab, \"\\x1b[H\" , 3 ); /* Go home. */ 890 for (y = 0 ; y < E.screenrows; y++) { 891 int filerow = E.rowoff+y; 892 893 if (filerow >= E.numrows) { 894 if (E.numrows == 0 && y == E.screenrows/ 3 ) { 895 char welcome[ 80 ]; 896 int welcomelen = snprintf (welcome,sizeof(welcome), the top left corner, then row after row."
+ },
+ {
+  "scene": "code",
+  "words": "One key, start to end · From a key to the screen kilo.c 988 for (j = E.coloff; j < (E.cx+E.coloff); j++) { 989 if (j < row->size && row->chars[j] == TAB) cx += 7 -((cx)% 8 ); 990 cx++; 991 } 992 } 993 snprintf (buf,sizeof(buf), \"\\x1b[%d;%dH\" ,E.cy+ 1 ,cx); 994 abAppend (&ab,buf, strlen (buf)); 995 abAppend (&ab, \"\\x1b[?25h\" , 6 ); /* Show cursor. */ 996 write (STDOUT_FILENO,ab.b,ab.len); 997 abFree (&ab); 998 } 999 1000 /* Set an editor status message for the second line of the status, at the 1001 * end of the screen. */ 1002 void editorSetStatusMessage ( const char *fmt, ...) { the screen being built, and that is what flicker is."
+ },
+ {
+  "scene": "copies",
+  "words": "One key, start to end · From a key to the screen 2 copies in kilo.c · lit: what differs 597 for ( int j = at + 1 ; j < = E.numrows; j++) E.row[j].idx++; 628 for ( int j = at; j < E.numrows - 1 ; j++) E.row[j].idx++; down."
+ },
+ {
+  "scene": "uses",
+  "words": "One key, start to end · From a key to the screen kilo.c idx: 14 lines Colours ask the neighbour 382 - 516 3 lines A line is added 592 - 610 2 lines A line is removed 621 - 631 1 line line, the colours below it can be wrong. It is a known issue of the project."
+ },
+ {
+  "scene": "summary",
+  "words": "One key, start to end · From a key to the screen To keep 1 Escape and an arrow differ only by what comes next, and when 2 A line has a form for the file, one for the screen and one for colour 3 The window moves, the file stays 4 The screen is built in memory and written once kilo.c each of the three in the file."
+ }
+]

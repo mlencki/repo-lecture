@@ -1,0 +1,297 @@
+#!/bin/sh
+# Run in the folder of the repository to learn: ~/.repo-lecture/start
+# Finds the course of that repository or adds one, starts the page, asks for what a new course needs, and says what is
+# next. It never updates the tool by itself: it notes that there is a newer version, which the page then offers, and
+# `start --update` brings it.
+# The tool lives at ~/.repo-lecture, a clone or a link to one: that it is there is all that is remembered.
+set -eu
+
+fail() {
+    printf '%s\n' "$*" >&2
+    exit 1
+}
+
+# wait_while <what repo-lecture is> <the command that is true while it is>
+wait_while() {
+    waited=0
+    while "$2"; do
+        [ "$waited" -lt "${LECTURE_PATIENCE:-500}" ] || fail "repo-lecture is still $1: run this again in a few minutes."
+        [ "$waited" -gt 0 ] || echo "repo-lecture is $1. Waiting until that is done." >&2
+        sleep 2
+        waited=$((waited + 2))
+    done
+}
+
+# One start at a time changes the settings and the container. The lock is a link that names the process holding it.
+lock=courses/.starting
+locked_by_another() {
+    ln -sn "$$" "$lock" 2> /dev/null && return 1
+    holder=$(readlink "$lock") || return 0
+    kill -0 "$holder" 2> /dev/null && return 0
+    # That start was killed. Of all that see it, one at a time removes its lock, and only if it is still there.
+    ln -sn "$$" "$lock.$holder" 2> /dev/null || return 0
+    [ "$(readlink "$lock")" != "$holder" ] || rm -f "$lock"
+    rm -f "$lock.$holder"
+    ! ln -sn "$$" "$lock" 2> /dev/null
+}
+take_lock() {
+    mkdir -p courses
+    [ -w courses ] || fail "$here/courses cannot be written: it has to belong to you"
+    wait_while "being started by another command (if none runs, delete $here/$lock)" locked_by_another
+    trap 'rm -f "$lock" "$mounts.$$" ".env.$$" "$before.$$"' EXIT
+    trap 'exit 1' HUP INT TERM
+}
+release_lock() {
+    rm -f "$lock"
+    trap - EXIT HUP INT TERM
+}
+
+# A lesson being spoken would be cut off with the container. An agent that only waits goes on by itself.
+speaking() {
+    docker compose top app 2> /dev/null | grep 'cli\.ts ' | grep -Eqv 'cli\.ts (--course[= ][^ ]+ )?(serve|queue)( |$)'
+}
+
+# The commit an update came from. It is there until the newer version has started once, also when the update was
+# interrupted: the next start then knows the way back.
+before=courses/.before
+has_own_commits() { ! git merge-base --is-ancestor HEAD '@{upstream}'; }
+
+# The image has only what the tool stands on, not its code. Its name is made from the files it is built from, so one that
+# is ready is used by every version for which these are the same. GitHub publishes it, see .github/workflows/publish-image.yml.
+image_inputs='Dockerfile .dockerignore package.json package-lock.json .npmrc pyproject.toml uv.lock tsconfig.json biome.json knip.jsonc .dependency-cruiser.mjs docs/image.md'
+published=ghcr.io/mlencki/repo-lecture
+# shellcheck disable=SC2086 # The names of the files are words of their own.
+image_of() { printf '%s:%s\n' "$published" "$(git ls-tree "$1" -- $image_inputs | git hash-object --stdin | cut -c 1-16)"; }
+# shellcheck disable=SC2086
+changed_by_hand() { ! git diff --quiet HEAD -- $image_inputs 2> /dev/null; }
+
+has_image() {
+    ! docker image inspect "$1" > /dev/null 2>&1 || return 0
+    echo 'Downloading the image of repo-lecture, about 700 MB.' >&2
+    ! docker pull "$1" >&2 || return 0
+    echo 'It could not be downloaded, so it is built here: several minutes.' >&2
+    return 1
+}
+
+# Each is 2.6 GB. Docker keeps one that a container of another installation uses.
+remove_older_images() {
+    project=$(sed -n 's/^COMPOSE_PROJECT_NAME=//p' .env)
+    { docker images --format '{{.Repository}}:{{.Tag}}' "$published"; [ -z "$project" ] || echo "$project-app"; } | while read -r older; do
+        [ "$older" = "$image" ] || docker image rm "$older" > /dev/null 2>&1 || true
+    done
+}
+
+# The newer image is there before this version is stopped, so what cannot be had changes nothing.
+build_newer() {
+    next=$(mktemp -d)
+    trap 'rm -rf "$next"' EXIT
+    trap 'exit 1' HUP INT TERM
+    git archive '@{upstream}' | tar -x -C "$next"
+    built=0
+    IMAGE=$newer docker compose --project-name repo-lecture-next --file "$next/compose.yaml" build >&2 || built=1
+    rm -rf "$next"
+    return "$built"
+}
+
+update_tool() {
+    git rev-parse --quiet --verify '@{upstream}' > /dev/null 2>&1 || fail 'repo-lecture could not be updated: its clone is not on a branch that follows the original.'
+    git fetch --quiet < /dev/null >&2 || fail 'repo-lecture could not be updated: there is no network.'
+    ! has_own_commits || fail 'repo-lecture could not be updated: its clone has commits of its own.'
+    newer=$(image_of '@{upstream}')
+    has_image "$newer" || build_newer || fail 'repo-lecture could not be updated: the newer version cannot be built. The one you have works on.'
+    take_lock
+    wait_while 'busy with a course' speaking
+    if [ ! -e "$before" ]; then
+        git rev-parse HEAD > "$before.$$"
+        mv "$before.$$" "$before"
+    fi
+    git merge --quiet --ff-only '@{upstream}' < /dev/null >&2 || fail 'repo-lecture could not be updated: files of its clone were changed here.'
+    release_lock
+    exec "$here/start" "$target"
+}
+
+# Shows what the container said last, and whether it says itself why it did not start.
+say_why() {
+    said=$(docker compose logs --no-color --no-log-prefix --tail 30 app 2> /dev/null) || said=
+    [ -z "$said" ] || printf 'The last lines of its log:\n%s\n' "$said" >&2
+    case ${said##*"
+"} in 'The page could not be built'*) why=': its page cannot be built, see the log above' ;; *) why= ;; esac
+}
+
+# The container did not start. After an update the version before is taken back; commits made here are never undone.
+not_started() {
+    say_why
+    if [ -e "$before" ] && [ "$(cat "$before")" != "$(git rev-parse HEAD)" ] && ! has_own_commits; then
+        git reset --quiet --keep "$(cat "$before")" >&2 || fail 'The newer version of repo-lecture does not start, and the one before could not be brought back.'
+        rm -f "$before"
+        release_lock
+        "$here/start" "$target" > /dev/null || fail 'repo-lecture could not be updated: the newer version does not start, and now the one before does not either.'
+        fail "repo-lecture could not be updated: the newer version does not start$why. The one before is back."
+    fi
+    [ -z "$why" ] || fail "repo-lecture did not start$why."
+    fail "repo-lecture did not start: Docker says why above. If the port is taken, set another PORT in $here/.env and run this again."
+}
+
+# Takes a line of the mounts apart, one that was set aside too. Fails for a line that mounts no repository of a course.
+away='# not there: '
+read_mount() {
+    indent=${1%%[![:space:]]*}
+    mount=${1#"$indent"}
+    mount=${mount#"$away"}
+    folder=${mount#-}
+    folder=${folder#"${folder%%[![:space:]]*}"}
+    folder=${folder#[\"\']}
+    folder=${folder%%:/repos/*}
+    about=${mount#*:/repos/}
+    about=${about%%[!A-Za-z0-9._-]*}
+    case $mount in -*:/repos/*) ;; *) return 1 ;; esac
+    case $folder in *\$*) return 1 ;; /* | ./* | ../*) ;; *) return 1 ;; esac
+}
+
+update=no
+if [ "${1:-}" = --update ]; then
+    update=yes
+    shift
+fi
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+# For whoever publishes it.
+if [ "${1:-}" = --image ]; then
+    cd -- "$here"
+    image_of HEAD
+    exit
+fi
+user=$(CDPATH='' cd -- "$HOME" && pwd -P)
+home=$HOME/.repo-lecture
+[ -e "$home/start" ] || fail "repo-lecture is kept at ~/.repo-lecture and is not there. Either: git clone https://github.com/mlencki/repo-lecture ~/.repo-lecture
+Or, to use the clone you have: ln -s '$here' ~/.repo-lecture"
+if [ "$(CDPATH='' cd -- "$home" && pwd -P)" != "$here" ]; then
+    [ "$update" = no ] || set -- --update "$@"
+    exec "$home/start" "$@"
+fi
+
+# The repository: the nearest folder above with a .git, or the folder itself. Git is not run in it: its settings may
+# name programs to run.
+asked=$(CDPATH='' cd -- "${1:-.}" && pwd -P)
+target=$asked
+while [ ! -e "$target/.git" ] && [ ! -L "$target/.git" ] && [ "$target" != / ]; do target=$(dirname -- "$target"); done
+case $target in / | "$user") target=$asked ;; esac
+case $target in
+    / | "$user") fail "$target is not a repository: run this in the folder of the repository to learn" ;;
+    "$here") [ $# -gt 0 ] || fail "this is the folder of repo-lecture: run this in the folder of the repository to learn" ;;
+    *[:\#\$\"\'\\]* | *[[:cntrl:]]*) fail "the path of the repository has a character Docker's settings cannot take as it is (: # \$ \" ' \\, or a line break): $target" ;;
+esac
+# A worktree and a submodule keep their git folder elsewhere, where the container does not see it.
+[ ! -f "$target/.git" ] || fail "$target is a worktree or a submodule of another repository: run this in a clone of its own"
+[ ! -L "$target/.git" ] || fail "$target/.git is a link, which the container cannot follow: run this in a clone of its own"
+command -v docker > /dev/null || fail 'Docker with Compose is needed and is not here: https://docs.docker.com/get-docker/'
+
+cd -- "$here"
+# The settings are those of the tool, whatever the shell of the caller has set for a project of its own.
+unset COMPOSE_FILE COMPOSE_PROJECT_NAME COMPOSE_PROFILES COMPOSE_ENV_FILES PORT CODE IMAGE
+mounts=compose.override.yaml
+
+[ "$update" = no ] || update_tool
+
+take_lock
+# The name of the containers is made from the path: another installation on this computer has its own.
+[ -e .env ] || printf 'COMPOSE_PROJECT_NAME=repo-lecture-%s\nPORT=8600\nUID=%s\nGID=%s\n' \
+    "$(printf %s "$here" | cksum | cut -d ' ' -f 1)" "$(id -u)" "$(id -g)" > .env
+
+# This file is there while the container has to be made again: it runs other code than is here, or has other mounts. A
+# start that gave up waiting leaves it to the next one.
+anew=courses/.anew
+
+# Whether there is a course of this name. A deleted one may leave a folder: an agent still worked on it.
+is_course() { [ -e "courses/$1/course.json" ] || [ -e "courses/$1/map.json" ] || [ -e "courses/$1/programme.json" ]; }
+
+# Which course is about which repository is said by the mounts, and nowhere else.
+name=
+if [ -e "$mounts" ]; then
+    while [ -z "$name" ] && { IFS= read -r line || [ -n "$line" ]; }; do
+        if read_mount "$line" && [ "$folder" = "$target" ]; then name=$about; fi
+    done < "$mounts"
+fi
+
+if [ -z "$name" ]; then
+    : > "$anew"
+    wanted=$(basename -- "$target" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr -cs 'a-z0-9' '-' | sed 's/^-*//; s/-*$//')
+    wanted=$(printf %s "${wanted:-course}" | cut -c 1-50 | sed 's/-*$//')
+    name=$wanted
+    count=2
+    while [ -e "courses/$name" ] || grep -Eqs ":/repos/$name(:|[[:space:]]|\$)" "$mounts"; do
+        name=$wanted-$count
+        count=$((count + 1))
+    done
+    line="- $target:/repos/$name:ro"
+    if [ ! -s "$mounts" ]; then
+        printf 'services:\n    app:\n        volumes:\n            %s\n' "$line" > "$mounts"
+    else
+        # Line by line, since no computer can be counted on to have a program that reads YAML.
+        # After the last mount of a course, as far in as that one. A file without one was written by hand for something else.
+        LINE=$line awk '
+            { lines[NR] = $0 }
+            /^[ \t]*-.*:\/repos\// { last = NR; match($0, /^[ \t]*/); far = substr($0, 1, RLENGTH) }
+            END {
+                if (!last) exit 1
+                for (i = 1; i <= NR; i++) { print lines[i]; if (i == last) print far ENVIRON["LINE"] }
+            }' "$mounts" > "$mounts.$$" ||
+            fail "$here/$mounts mounts no repository yet: add this under services, app, volumes, and run this again
+$line"
+        mv "$mounts.$$" "$mounts"
+    fi
+fi
+course=courses/$name
+# What a deleted course left behind is no part of the new one.
+if [ -d "$course" ] && ! is_course "$name"; then
+    mv "$course" "courses/.left-$name-$(date +%s)"
+fi
+mkdir -p "$course"
+[ -e "$course/course.json" ] || printf '{ "name": "%s" }\n' "$name" > "$course/course.json"
+
+# A mount without a course is dropped: every command could read that repository. One whose folder is gone is set aside,
+# or Docker would make an empty folder there; when the folder is back, so is the mount.
+while IFS= read -r line || [ -n "$line" ]; do
+    if read_mount "$line"; then
+        if ! is_course "$about"; then
+            echo "$folder is no longer mounted: there is no course $about" >&2
+            continue
+        elif [ -d "$folder" ]; then
+            line=$indent$mount
+        else
+            echo "the course $about is without its repository: $folder is not there" >&2
+            line=$indent$away$mount
+        fi
+    fi
+    printf '%s\n' "$line"
+done < "$mounts" > "$mounts.$$"
+if ! cmp -s "$mounts" "$mounts.$$"; then
+    : > "$anew"
+    mv "$mounts.$$" "$mounts"
+fi
+
+# The version of the tool is a setting of the container: Compose makes it again when that has changed, and only then.
+code=$(git rev-parse HEAD 2> /dev/null || echo unknown)
+# Without a name the image is this installation's own, and built again whenever a file of it was changed.
+image=
+[ "$code" = unknown ] || changed_by_hand || image=$(image_of HEAD)
+if [ "$(sed -n 's/^CODE=//p; s/^IMAGE=/ /p' .env | tr -d '\n')" != "$code $image" ]; then
+    : > "$anew"
+    { grep -Ev '^(CODE|IMAGE)=' .env || true; printf 'CODE=%s\nIMAGE=%s\n' "$code" "$image"; } > .env.$$
+    mv .env.$$ .env
+fi
+# The page offers a newer version while this mark is there. Without a network it stays as it was.
+if GIT_TERMINAL_PROMPT=0 git fetch --quiet < /dev/null > /dev/null 2>&1; then
+    if [ "$(git rev-list --count 'HEAD..@{upstream}' 2> /dev/null || echo 0)" -gt 0 ]; then : > courses/.update; else rm -f courses/.update; fi
+fi
+
+[ ! -e "$anew" ] || wait_while 'busy with another course' speaking
+if [ -z "$image" ] || ! has_image "$image"; then docker compose build >&2 || not_started; fi
+echo 'Starting repo-lecture.' >&2
+docker compose up -d --wait >&2 || not_started
+rm -f "$anew" "$before"
+[ -z "$image" ] || remove_older_images
+docker compose exec -T app lecture queue begin --course "$name" >&2
+
+port=$(sed -n 's/^PORT=//p' .env)
+printf 'course: %s\nrepository: %s\npage: http://localhost:%s/?course=%s\nnext: read %s/skills/work-queue/rules.md, then %s/skills/work-queue/SKILL.md\n' \
+    "$name" "$target" "${port:-8600}" "$name" "$here" "$here"

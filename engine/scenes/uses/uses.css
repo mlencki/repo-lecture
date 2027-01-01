@@ -1,0 +1,67 @@
+.uses {
+    position: absolute;
+    inset: 0;
+}
+.uses svg {
+    overflow: visible;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.uses .ground {
+    fill: var(--panel);
+    stroke: var(--rule);
+}
+.uses .reach {
+    fill: var(--lit);
+}
+.uses .strokes {
+    fill: none;
+    stroke: var(--ink-dim);
+}
+.uses .use {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+.uses .use[data-sets="true"] {
+    fill: var(--accent);
+}
+.uses .stretch {
+    position: absolute;
+    right: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-content: center;
+    column-gap: 24px;
+    padding-left: 24px;
+    box-sizing: border-box;
+}
+.uses .stretch b {
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 42px;
+}
+.uses .stretch[data-lit="true"] b {
+    color: var(--accent);
+}
+.uses .stretch code {
+    grid-row: 2;
+    font: 24px / 32px var(--mono);
+    color: var(--ink-muted);
+}
+.uses .count {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    text-align: right;
+    font-size: 36px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.uses .count[data-none="true"] {
+    padding: 6px 22px;
+    justify-self: end;
+    color: var(--accent);
+    border: 2px dashed var(--accent);
+    border-radius: 12px;
+}

@@ -1,0 +1,26 @@
+.task {
+    position: absolute;
+    left: 1190px;
+    width: 570px;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.task .eyebrow {
+    margin-bottom: 12px;
+    color: var(--accent);
+}
+.task h2 {
+    margin: 0 0 24px;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 40px;
+}
+.task .why {
+    margin: 20px 0 0;
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--ink-muted);
+}

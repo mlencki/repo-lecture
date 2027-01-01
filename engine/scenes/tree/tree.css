@@ -1,0 +1,37 @@
+.tree .folders {
+    position: absolute;
+    box-sizing: border-box;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+.tree .light {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    height: var(--space-row);
+    border-radius: 8px;
+    background: var(--lit);
+    box-shadow: inset 4px 0 0 var(--accent);
+}
+.tree .row {
+    position: absolute;
+    left: var(--space-sides);
+    right: var(--space-sides);
+    height: var(--space-row);
+    white-space: nowrap;
+}
+.tree .name {
+    font: var(--font-name);
+    position: absolute;
+    left: 0;
+    font-variant-ligatures: none;
+}
+.tree .row[data-folder="true"] .name {
+    font-weight: 600;
+}
+.tree .note {
+    font: var(--font-note);
+    position: absolute;
+    color: var(--ink-muted);
+}

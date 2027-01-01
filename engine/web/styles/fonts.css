@@ -1,0 +1,32 @@
+/* The stage has Sora and Fira Code. The page around it has Atkinson Hyperlegible: drawn to be told apart letter by
+   letter, it suits reading names of code, and a reader whose first language is not English. */
+@font-face {
+    font-family: "Sora";
+    src: url("../fonts/sora-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: block;
+}
+@font-face {
+    font-family: "Fira Code";
+    src: url("../fonts/fira-code-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: block;
+}
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Atkinson Hyperlegible Mono";
+    src: url("../fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+/* What the scenes call their faces. */
+:root {
+    --sans: "Sora", system-ui, sans-serif;
+    --mono: "Fira Code", ui-monospace, monospace;
+}

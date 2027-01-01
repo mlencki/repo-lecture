@@ -1,0 +1,33 @@
+#!/bin/sh
+# A command of the tool, from any folder: ~/.repo-lecture/lecture <command> --course <name>
+# It runs in the container; `lecture --help` lists the commands.
+# The settings are those of the tool, whatever the shell of the caller has set for a project of its own.
+unset COMPOSE_FILE COMPOSE_PROJECT_NAME COMPOSE_PROFILES COMPOSE_ENV_FILES PORT CODE
+cd -P -- "$(dirname -- "$0")" || exit
+# What only the host can say, and what is left to read when the container does not run.
+if [ "${1:-}" = doctor ]; then
+    docker version --format 'Docker {{.Server.Version}}'
+    docker compose ps --all
+    docker compose logs --no-log-prefix --tail 20 app
+fi
+# The container cannot see where the tool lies on this computer, and what it prints names files there.
+set -- docker compose exec -T -e LECTURE_FOLDER="$PWD" app lecture "$@"
+# A wait without an end is repeated here: in the container it would outlive the agent that ran it, and the page would go
+# on saying that one is there. It ends when a program above this one has, even one that was killed.
+above() {
+    pid=$$
+    while pid=$(ps -o ppid= -p "$pid" | tr -d ' ') && [ "${pid:-0}" -gt 1 ]; do echo "$pid"; done
+}
+case " $* " in
+*' queue wait'*' --forever '*)
+    began=$(above)
+    while
+        "$@"
+        ended=$?
+        [ "$ended" -eq 75 ] && [ "$(above)" = "$began" ]
+    do :; done
+    [ "$ended" -ne 75 ] || echo 'the wait has ended: the program that asked for it is gone' >&2
+    exit "$ended"
+    ;;
+esac
+exec "$@"

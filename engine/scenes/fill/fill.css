@@ -1,0 +1,26 @@
+/* The line with the gap is written once more over itself; only the frame of the gap and the piece in it are seen. */
+.fill .gap {
+    position: absolute;
+    /* Room for the end of the frame, which reaches past the last character. */
+    padding-right: 7px;
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    white-space: pre;
+}
+.fill .before {
+    visibility: hidden;
+}
+/* The frame reaches 7 px to either side of the piece and takes no room in the line. */
+.fill .piece {
+    display: inline-block;
+    vertical-align: top;
+    margin: 0 -7px;
+    padding: 0 7px;
+    color: var(--accent);
+    border-radius: 9px;
+    outline: 2px dashed var(--accent);
+    outline-offset: -3px;
+}
+.fill .piece[data-filled="true"] {
+    outline-style: solid;
+}

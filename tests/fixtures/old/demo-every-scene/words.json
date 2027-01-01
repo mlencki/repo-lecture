@@ -1,0 +1,358 @@
+[
+ {
+  "scene": "title",
+  "words": "Module 1 · Orders The same order, in every kind of scene The parts and who calls whom One request and its answers What an order can be This lesson tells the story of one order again, and each part of it uses a different kind of scene."
+ },
+ {
+  "scene": "flow",
+  "words": "Module 1 · Orders · The same order, in every kind of scene find create charge createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js payments src/payments.js other three."
+ },
+ {
+  "scene": "flow",
+  "words": "Module 1 · Orders · The same order, in every kind of scene find create charge createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js payments src/payments.js The last of the three is payments. In this small shop it only marks the order as paid."
+ },
+ {
+  "scene": "zoom",
+  "words": "Module 1 · Orders · The same order, in every kind of scene shop the repository src/orders everything about an order src/carts.js src/payments.js src/routes.js files."
+ },
+ {
+  "scene": "zoom",
+  "words": "Module 1 · Orders · The same order, in every kind of scene shop the repository src/orders everything about an order src/carts.js src/payments.js src/routes.js create.js the handler of POST /orders store.js createOrder lines 5 to 13 handler."
+ },
+ {
+  "scene": "term",
+  "words": "Module 1 · Orders · The same order, in every kind of scene handler The function that the router calls for one kind of request. It is given the request and the response, and it must send an answer. src/routes.js 6 routes. post ( '/orders' , createOrder); where the shop names its only one."
+ },
+ {
+  "scene": "tree",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src / app.js starts the server routes.js every address and its handler orders / create.js the handler of POST /orders store.js makes the order from a cart carts.js payments.js package.json the routes."
+ },
+ {
+  "scene": "layers",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Routing which address goes to which handler routes.js Handlers one function for each kind of request orders/create.js Stores and services where data is kept and money is taken carts.js orders/store.js payments.js handler is the layer between them."
+ },
+ {
+  "scene": "stack",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Call stack · 3 deep 1 routes.post('/orders') src/routes.js:6 2 createOrder src/orders/create.js:5 3 orders.create src/orders/store.js:5 Three calls are now on the stack."
+ },
+ {
+  "scene": "stack",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Call stack · 2 deep 1 routes.post('/orders') src/routes.js:6 2 createOrder src/orders/create.js:5 The store adds up the total and returns. Its call leaves the stack, and the handler runs again."
+ },
+ {
+  "scene": "timeline",
+  "words": "Module 1 · Orders · The same order, in every kind of scene on start The server listens src/app.js request The route is matched src/routes.js await 1 The cart is found carts.find await 2 The order is created orders.create await 3 The order is charged payments.charge the handler waits three times: for the cart, for the order, and for the charge."
+ },
+ {
+  "scene": "sequence",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Browser Shop Payments POST /orders create the order charge 201 with the order it asks payments to charge. Last, the browser gets the order back."
+ },
+ {
+  "scene": "annotate",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 1 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 2 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } 1 An empty cart stops here, before anything is created. 2 Charged last: by now the order exists. created. And the charge comes last, when the order already exists."
+ },
+ {
+  "scene": "http",
+  "words": "Module 1 · Orders · The same order, in every kind of scene request POST /orders Authorization: Bearer … response 422 { \"error\": \"Cart is empty\" } This is what a customer with an empty cart sees: the request is refused, and the body says why."
+ },
+ {
+  "scene": "table",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Status Meaning Sent when 201 Created The order was made and charged 422 Cannot be carried out The cart has no items The handler has two answers, and each of them has exactly one cause."
+ },
+ {
+  "scene": "journey",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The request POST /orders user.id 7 The cart src/carts.js userId 7 items [mug, pen] The order src/orders/store.js id 1 userId 7 items [mug, pen] total 30 paid false The charged order src/payments.js id 1 userId 7 items [mug, pen] total 30 paid true becomes true."
+ },
+ {
+  "scene": "schema",
+  "words": "Module 1 · Orders · The same order, in every kind of scene cart userId id items item[] order id number userId id items item[] total number paid boolean item price number count number list of items."
+ },
+ {
+  "scene": "chart",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Lines in each file of the shop src/orders/create.js 13 lines src/orders/store.js 9 lines src/carts.js 8 lines src/payments.js 7 lines src/app.js 7 lines src/routes.js 6 lines lines."
+ },
+ {
+  "scene": "state",
+  "words": "Module 1 · Orders · The same order, in every kind of scene orders.create payments.charge Cart Unpaid order Paid order back."
+ },
+ {
+  "scene": "quote",
+  "words": "Module 1 · Orders · The same order, in every kind of scene An order is a copy of the cart at this moment, with a number and a total. a comment above orders.create src/orders/store.js not change the order."
+ },
+ {
+  "scene": "compare",
+  "words": "Module 1 · Orders · The same order, in every kind of scene a guess: inferred, not read or run Charge first Money is taken before the order exists A failure afterwards needs a refund Create first The order exists before any money moves A failed payment leaves an unpaid order leaves behind."
+ },
+ {
+  "scene": "code",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/store.js 1 let next = 1 ; 2 3 export const orders = { 4 // An order is a copy of the cart at this moment, with a number and a total. 5 async create (cart) { 6 const total = cart.items. reduce ((sum, item) => sum + item.price * item.count, 0 ); 7 return { id: next++, userId: cart.userId, items: [...cart.items], total, paid: false }; 8 }, 9 }; moment."
+ },
+ {
+  "scene": "diff",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } − await payments.charge(cart); − const order = await orders.create(cart); + 10 const order = await orders. create (cart); + 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } other way round: the order is created, and then that order is charged."
+ },
+ {
+  "scene": "pair",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 1 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 2 11 await payments. charge (order); src/payments.js 1 1 export const payments = { 2 // Stands in for a payment provider: it marks the order as paid. 2 3 async charge (order) { 4 order.paid = true; 5 return order; 6 }, 7 }; 1 the import and what it names 2 the call and the function it runs the function charge over there."
+ },
+ {
+  "scene": "trace",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } After line 10 cart { items: [mug, pen] } order { id: 1, paid: false } Follow one request with a cart of two items. The order is created with paid set to false."
+ },
+ {
+  "scene": "trace",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } After line 11 cart { items: [mug, pen] } order { id: 1, paid: true } One line later the charge has run, and the same order now says paid is true."
+ },
+ {
+  "scene": "terminal",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Terminal $ curl -i -X POST localhost:3000/orders HTTP/1.1 422 Unprocessable Entity Content-Type: application/json; charset=utf-8 {\"error\":\"Cart is empty\"} the last line is the body with the reason."
+ },
+ {
+  "scene": "outline",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 13 lines What it needs 1 - 3 carts, payments and the store of orders The cart, or the end 6 - 9 an empty cart is refused here The order and the charge 10 - 12 where an empty one ends the request, and last the order and its charge."
+ },
+ {
+  "scene": "anatomy",
+  "words": "Module 1 · Orders · The same order, in every kind of scene return res.status(422).json({ error: 'Cart is empty' }); 1 1 return Nothing after this line runs: no order, no charge. 2 2 status(422) The request was understood and cannot be carried out. 3 3 { error: 'Cart is empty' } The body: the reason, for whoever called. cannot be carried out. And the body gives the reason."
+ },
+ {
+  "scene": "morph",
+  "words": "Module 1 · Orders · The same order, in every kind of scene From a cart to an order a step on the way, not in the repository export async function createOrder (req, res) { const cart = await carts. find (req.user.id); await payments. charge (cart); const order = await orders. create (cart); res. status ( 201 ). json (order); } The simplest version: charge, then make the order. makes the order."
+ },
+ {
+  "scene": "morph",
+  "words": "Module 1 · Orders · The same order, in every kind of scene From a cart to an order a step on the way, not in the repository export async function createOrder (req, res) { const cart = await carts. find (req.user.id); if (cart.items.length === 0 ) { return res. status ( 422 ). json ({ error: 'Cart is empty' }); } await payments. charge (cart); const order = await orders. create (cart); res. status ( 201 ). json (order); } An empty cart is refused before anything else happens. But a cart may be empty, and nobody should be asked for nothing. So the empty one is refused first."
+ },
+ {
+  "scene": "morph",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 5 6 7 8 9 10 11 12 13 export async function createOrder (req, res) { const cart = await carts. find (req.user.id); if (cart.items.length === 0 ) { return res. status ( 422 ). json ({ error: 'Cart is empty' }); } const order = await orders. create (cart); await payments. charge (order); res. status ( 201 ). json (order); } The order is made first, and the order is what is charged. charged, not the cart."
+ },
+ {
+  "scene": "dive",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } src/orders/store.js 1 let next = 1 ; 2 3 export const orders = { 4 // An order is a copy of the cart at this moment, with a number and a total. 5 async create (cart) { 6 const total = cart.items. reduce ((sum, item) => sum + item.price * item.count, 0 ); 7 return { id: next++, userId: cart.userId, items: [...cart.items], total, paid: false }; 8 }, 9 }; a number and a copy of the items."
+ },
+ {
+  "scene": "dive",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } And back out. The caller has its order now, and hands it to the payment."
+ },
+ {
+  "scene": "lanes",
+  "words": "Module 1 · Orders · The same order, in every kind of scene the order is paid createOrder waits for the cart checks it waits for the store waits for the charge carts find orders create payments charge Nothing here runs side by side. The lengths are only drawn, they were not measured."
+ },
+ {
+  "scene": "cycle",
+  "words": "Module 1 · Orders · The same order, in every kind of scene once for every request A request comes src/app.js The route is found src/routes.js The handler runs createOrder An answer is sent res.json sent, and the server waits for the next one."
+ },
+ {
+  "scene": "cells",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The items of the order 0 1 mug A place for each item of the cart. The order gets items of its own. Say the cart holds a mug and some pens. The mug is copied first."
+ },
+ {
+  "scene": "cells",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The items of the order 0 1 mug pens A copy: the cart may change, the order does not. into the order."
+ },
+ {
+  "scene": "heatmap",
+  "words": "Module 1 · Orders · The same order, in every kind of scene target 6 files of code src orders/create.js orders/store.js carts.js routes.js payments.js app.js 1 2 1 where an order is made src/orders 2 the only part that takes money src/payments.js made. The payment is small, and still the only part that takes money."
+ },
+ {
+  "scene": "history",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders 68 commits 10 Feb 2025 The first order: a cart and a total 2 Jun 2025 An empty cart is refused 20 Nov 2025 The order is made before the charge refused. And in the autumn the order moved before the charge."
+ },
+ {
+  "scene": "picture",
+  "words": "Module 1 · Orders · The same order, in every kind of scene 1 2 The shop as its authors drew it docs/shop.svg 1 every request comes in here 2 the only part that takes money only part that takes money."
+ },
+ {
+  "scene": "uses",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js cart: 1 set · 2 read What it needs 1 - 3 nowhere The cart, or the end 5 - 9 1 set · 1 read The order and the charge 10 - 13 1 read the order is made."
+ },
+ {
+  "scene": "copies",
+  "words": "Module 1 · Orders · The same order, in every kind of scene 3 copies in src/orders/create.js · lit: what differs 1 import { carts } from '. . / carts .js' ; 2 import { payments } from '../ payments .js' ; 3 import { orders } from './ store .js' ; The three imports are one line written three times. What is lit is all that differs between them."
+ },
+ {
+  "scene": "blocks",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } The handler runs once for each request Only for an empty cart and then nothing below runs The handler holds one block of its own, and that one runs only for an empty cart."
+ },
+ {
+  "scene": "runs",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } An empty cart 422, and no order is made A mug in the cart 201, with the paid order An empty cart leaves the handler at the eighth line. A cart with a mug in it goes on to the last."
+ },
+ {
+  "scene": "share",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The lines of create.js : 13 lines 1 2 3 1 23.1% imports 3 lines 2 30.8% the cart, or the end 4 lines 3 23.1% the order and the charge 3 lines 23.1% the frame of the function 3 lines A quarter of this file brings in what it needs, and a third deals with the cart."
+ },
+ {
+  "scene": "plot",
+  "words": "Module 1 · Orders · The same order, in every kind of scene What a cart of mugs at 8 each costs 0 10 20 30 40 0 0.5 1 1.5 2 2.5 3 3.5 4 refused with 422 the total mugs in the cart total of the order The total grows with the number of mugs, and a cart of none is refused before there is a total."
+ },
+ {
+  "scene": "space",
+  "words": "Module 1 · Orders · The same order, in every kind of scene A mug on the shelf of the shop the shelf a mug 30 cm This one is only an example of a place: a mug on a shelf, thirty centimetres from its end."
+ },
+ {
+  "scene": "template",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The template The cart of user costs total What comes out The cart of costs user 7 24 One sentence, with both values in their places A text with gaps takes one value for each of them, and becomes a sentence."
+ },
+ {
+  "scene": "query",
+  "words": "Module 1 · Orders · The same order, in every kind of scene SELECT user, SUM(total) FROM orders WHERE paid GROUP BY user user total paid 7 24 yes taken 7 8 yes taken 9 16 no 9 40 yes taken user sum 7 32 9 40 If the orders were in a database, one question would add up what each user has paid."
+ },
+ {
+  "scene": "sieve",
+  "words": "Module 1 · Orders · The same order, in every kind of scene a cart with something in it mug, pen m u g , p e n becomes an order (empty) ( e m p t y ) does not pass 422 The check at the top lets a cart with something in it through, and stops an empty one."
+ },
+ {
+  "scene": "matrix",
+  "words": "Module 1 · Orders · The same order, in every kind of scene What each request needs routes carts store payments a new order an empty cart In every row: routes, carts What breaks one of these two breaks every request. are never asked."
+ },
+ {
+  "scene": "screen",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The cart a sketch, drawn from the code Your cart 1 mug Order 1 1 POST /orders src/routes.js : 6 The shop has no page. If it had one, its button would send this request."
+ },
+ {
+  "scene": "pileup",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Orders in the memory of the shop, if it kept them just answered left behind 1 1 request 2 2 requests 5 5 requests The shop forgets each order after the answer. If it kept them, they would only grow in number."
+ },
+ {
+  "scene": "holders",
+  "words": "Module 1 · Orders · The same order, in every kind of scene the cart src/carts.js the order a copy of the list items of the cart items of the order the mug shared by 2 The order holds a list of its own, but the mug in it is the same object that the cart holds."
+ },
+ {
+  "scene": "boundary",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The caller The handler create.js The payment A cart with a mug POST /orders check something in it? charge An empty cart POST /orders check refused with 422 Only a cart with something in it gets as far as the payment. The other is stopped in the handler."
+ },
+ {
+  "scene": "domino",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The empty cart is refused taken away An order may be empty The charge is for nothing Take away the check for an empty cart, and two things that rest on it are no longer true."
+ },
+ {
+  "scene": "cells",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The orders, in the shop and in two backups 1 2 3 4 the shop #1 #2 #3 #4 backup one #1 #2 #3 backup two #1 #2 in all three Order 4 is in one place only. one place only, and could still be lost."
+ },
+ {
+  "scene": "viewport",
+  "words": "Module 1 · Orders · The same order, in every kind of scene all orders 8 the page 3 2 #3 mug, pen 3 #4 cup 4 #5 pen 2 to 4 , of 8 on the second one it shows."
+ },
+ {
+  "scene": "align",
+  "words": "Module 1 · Orders · The same order, in every kind of scene what was typed 7 long a mug = 2 the address 9 long a%20mug = 2 the parts 9 long name count A space takes three characters in an address. after it moves."
+ },
+ {
+  "scene": "merge",
+  "words": "Module 1 · Orders · The same order, in every kind of scene the order id : 1 paid : false + the charge paid : true = the order now id : 1 ≠ paid : true ≠ replaced : 1 When the charge has run, the order says that it is paid. Nothing else in it has changed."
+ },
+ {
+  "scene": "flow",
+  "words": "Module 1 · Orders · The same order, in every kind of scene price 12 count 2 price × count 24 mugs + 6 30 thirty."
+ },
+ {
+  "scene": "wrap",
+  "words": "Module 1 · Orders · The same order, in every kind of scene the router finds the handler sends the answer the check is there an item? create the order POST /orders the order, paid the answer comes out."
+ },
+ {
+  "scene": "ripple",
+  "words": "Module 1 · Orders · The same order, in every kind of scene The order is paid the receipt looks at paid false → true is redrawn the total looks at total 30 → 30 nothing to do the list looks at items mug, pen → mug, pen nothing to do is redrawn : 1 of 3 list are not."
+ },
+ {
+  "scene": "quiz",
+  "words": "Module 1 · Orders · The same order, in every kind of scene What does a customer with an empty cart get? A An order with no items B An error with status 422 C A charge of zero answers."
+ },
+ {
+  "scene": "quiz",
+  "words": "Module 1 · Orders · The same order, in every kind of scene What does a customer with an empty cart get? A An order with no items B An error with status 422 C A charge of zero The handler checks the cart before it creates anything. anything."
+ },
+ {
+  "scene": "predict",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/store.js 1 let next = 1 ; 2 3 export const orders = { 4 // An order is a copy of the cart at this moment, with a number and a total. 5 async create (cart) { 6 const total = cart.items. reduce ((sum, item) => sum + item.price * item.count, 0 ); 7 return { id: next++, userId: cart.userId, items: [...cart.items], total, paid: false }; 8 }, 9 }; What will this give? A cart with one mug at 12 and two pens at 3 each A An order with a total of 15 B An order with a total of 18 C An order with a total of 3 total does the order get?"
+ },
+ {
+  "scene": "predict",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/store.js 1 let next = 1 ; 2 3 export const orders = { 4 // An order is a copy of the cart at this moment, with a number and a total. 5 async create (cart) { 6 const total = cart.items. reduce ((sum, item) => sum + item.price * item.count, 0 ); 7 return { id: next++, userId: cart.userId, items: [...cart.items], total, paid: false }; 8 }, 9 }; What will this give? A cart with one mug at 12 and two pens at 3 each A An order with a total of 15 B An order with a total of 18 C An order with a total of 3 Each price is multiplied by its count before it is added. Eighteen: each price is multiplied by its count before it is added to the total."
+ },
+ {
+  "scene": "spot",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } Which line does it? Which line stops an empty cart? Here is the handler again. Which line stops an empty cart? Find it and press it."
+ },
+ {
+  "scene": "spot",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } Which line does it? Which line stops an empty cart? Lines 7 and 8 The check on line 7 answers with an error before any order is made. It is line seven, with line eight: the check answers with an error before any order is made."
+ },
+ {
+  "scene": "fill",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await (order); 12 res. status ( 201 ). json (order); 13 } Line 11 What belongs in the gap? A orders.create B payments.charge C carts.find One piece of line eleven is missing. The order exists by now, so which call belongs in the gap?"
+ },
+ {
+  "scene": "fill",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await (order); 12 res. status ( 201 ). json (order); 13 } payments.charge Line 11 What belongs in the gap? A orders.create B payments.charge C carts.find The order exists by now; what is left is to take the money. It is payments charge: the money is taken last, when the order already exists."
+ },
+ {
+  "scene": "order",
+  "words": "Module 1 · Orders · The same order, in every kind of scene In which order does the handler work on a cart with items? Check that the cart is not empty Charge the payment Create the order from the cart Answer with status 201 Find the cart of the customer 1 2 3 4 5 one after another."
+ },
+ {
+  "scene": "order",
+  "words": "Module 1 · Orders · The same order, in every kind of scene In which order does the handler work on a cart with items? Check that the cart is not empty Charge the payment Create the order from the cart Answer with status 201 Find the cart of the customer 1 Find the cart of the customer 2 Check that the cart is not empty 3 Create the order from the cart 4 Charge the payment 5 Answer with status 201 It finds the cart, checks it, creates the order, charges the payment, and answers last."
+ },
+ {
+  "scene": "recall",
+  "words": "Module 1 · Orders · The same order, in every kind of scene From an earlier lesson How an order is made What does the handler answer when the cart is empty? Say it to yourself, and then look at the answer."
+ },
+ {
+  "scene": "recall",
+  "words": "Module 1 · Orders · The same order, in every kind of scene From an earlier lesson How an order is made What does the handler answer when the cart is empty? An error with status 422. It checks the cart first, so no order is made and nothing is charged. It answers with an error, status four hundred twenty two, and no order is made."
+ },
+ {
+  "scene": "match",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Which file does what when an order is made? 1 src/routes.js 2 src/carts.js 3 src/orders/store.js 4 src/payments.js Makes the order: a copy of the cart with a total Sends a post to /orders on to the handler Marks the order as paid Finds the cart of the customer Four files took part in this order. Which file does what? Join each file with its task."
+ },
+ {
+  "scene": "match",
+  "words": "Module 1 · Orders · The same order, in every kind of scene Which file does what when an order is made? 1 src/routes.js 2 src/carts.js 3 src/orders/store.js 4 src/payments.js 1 Sends a post to /orders on to the handler 2 Finds the cart of the customer 3 Makes the order: a copy of the cart with a total 4 Marks the order as paid it as paid."
+ },
+ {
+  "scene": "walk",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } After line 11 cart { items: [mug, pen] } order { id: 1, paid: true } Step 4 of 4 values."
+ },
+ {
+  "scene": "walk",
+  "words": "Module 1 · Orders · The same order, in every kind of scene src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } After line 11 cart { items: [mug, pen] } order { id: 1, paid: true } Step 4 of 4 paid."
+ },
+ {
+  "scene": "explore",
+  "words": "Module 1 · Orders · The same order, in every kind of scene payments src/payments.js Stands in for a payment provider: it marks the order as paid. find create charge createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js payments src/payments.js Look around the four parts once more, in any order you like. Press a part to read what it does."
+ },
+ {
+  "scene": "explore",
+  "words": "Module 1 · Orders · The same order, in every kind of scene payments src/payments.js Stands in for a payment provider: it marks the order as paid. find create charge createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js payments src/payments.js the order, and payments marks the order as paid."
+ },
+ {
+  "scene": "branch",
+  "words": "Module 1 · Orders · The same order, in every kind of scene yes no carts.find src/carts.js Is the cart empty? create.js, line 7 Answer 422 Cart is empty orders.create src/orders/store.js payments.charge src/payments.js Answer 201 the order What if…? The cart is empty: where does it end? A Answer 422 B Answer 201 What if the cart is empty? Look at the flow and say where that case ends."
+ },
+ {
+  "scene": "branch",
+  "words": "Module 1 · Orders · The same order, in every kind of scene yes no carts.find src/carts.js Is the cart empty? create.js, line 7 Answer 422 Cart is empty orders.create src/orders/store.js payments.charge src/payments.js Answer 201 the order What if…? The cart is empty: where does it end? A Answer 422 B Answer 201 The check on line 7 answers before any order is made. It ends at the answer four hundred twenty two: the check stops it before any order is made."
+ },
+ {
+  "scene": "hierarchy",
+  "words": "Module 1 · Orders · The same order, in every kind of scene What the shop sells everything kitchen mugs plates paper What the shop sells stands in a tree. A mug is found from the top: first the kitchen, then the mugs."
+ },
+ {
+  "scene": "sketch",
+  "words": "Module 1 · Orders · The same order, in every kind of scene How far the lid of the box opens a free drawing, not checked against the code the box of a mug 35 degrees thirty five degrees."
+ },
+ {
+  "scene": "rate",
+  "words": "Module 1 · Orders · The same order, in every kind of scene How clear was this? How an order is made, from the cart to the charge is: what was not clear comes back in a later lesson."
+ },
+ {
+  "scene": "links",
+  "words": "Module 1 · Orders · The same order, in every kind of scene To read more Express: routing expressjs.com How a path and a method are matched to a handler. RFC 9110: 422 Unprocessable Content rfc-editor.org What exactly the answer to an empty cart says. four hundred twenty two means."
+ },
+ {
+  "scene": "summary",
+  "words": "Module 1 · Orders · The same order, in every kind of scene To keep 1 One handler calls three files 2 Two answers, one cause each 3 An order is unpaid until it is charged src/orders/create.js src/orders/store.js src/payments.js src/routes.js has at that moment."
+ }
+]

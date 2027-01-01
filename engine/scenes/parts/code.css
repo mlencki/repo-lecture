@@ -1,0 +1,67 @@
+.code {
+    position: absolute;
+    left: 0;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+.code .file {
+    position: absolute;
+    top: 0;
+    left: 36px;
+    font: 500 24px / 64px var(--mono);
+    white-space: nowrap;
+    color: var(--ink-muted);
+}
+.code .light {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    border-radius: 8px;
+    background: var(--lit);
+    box-shadow: inset 4px 0 0 var(--accent);
+}
+.code .row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    white-space: pre;
+    color: var(--code-plain);
+}
+.code .number {
+    display: inline-block;
+    width: 88px;
+    margin-right: 20px;
+    text-align: right;
+    font-size: max(19px, min(24px, 1em));
+    line-height: 1;
+    color: var(--ink-dim);
+}
+.code .is-keyword {
+    color: var(--code-keyword);
+}
+.code .is-function {
+    color: var(--code-function);
+}
+.code .is-string {
+    color: var(--code-string);
+}
+.code .is-number {
+    color: var(--code-number);
+}
+.code .is-comment {
+    color: var(--code-comment);
+    font-style: italic;
+}
+.code .row .badge {
+    position: absolute;
+    /* Small and at the very edge, so that a line number of five digits stays clear of it. */
+    left: 2px;
+    top: calc(50% - 13px);
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+}

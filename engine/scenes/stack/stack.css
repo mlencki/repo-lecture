@@ -1,0 +1,46 @@
+.stack .calls {
+    position: absolute;
+}
+.stack .eyebrow {
+    position: absolute;
+    left: 0;
+    line-height: 26px;
+}
+.stack .call {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--space-call);
+    box-sizing: border-box;
+    padding: 13px 28px 0 92px;
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    white-space: pre;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+.stack .light {
+    position: absolute;
+    inset: -1px;
+    border-radius: 14px;
+    background: var(--lit);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+.stack .depth {
+    position: absolute;
+    left: 32px;
+    top: 26px;
+    font-size: 22px;
+    line-height: 40px;
+    color: var(--ink-dim);
+}
+.stack .name {
+    font: var(--font-name);
+    position: relative;
+}
+.stack .place {
+    font: var(--font-place);
+    position: relative;
+    color: var(--ink-muted);
+}

@@ -1,0 +1,535 @@
+{
+  "id": "01-01-when-an-entry-is-safe",
+  "module": "Agreement",
+  "title": "When is an entry safe?",
+  "segments": [
+    {
+      "say": "Five servers must agree on one list, while servers stop and messages get lost. This library decides when an entry of that list is safe. We find the few lines that decide it.",
+      "scene": {
+        "type": "title",
+        "points": [
+          "Who leads, and why not two at once",
+          "An entry goes out to the others",
+          "The line that says: this one is safe",
+          "What happens to an entry that was not"
+        ]
+      },
+      "general": true
+    },
+    {
+      "say": "Each server is in one of these states. A follower that hears nothing for a while becomes a candidate and asks for votes. With a majority it leads. A higher term, and it steps down.",
+      "scene": {
+        "type": "state",
+        "states": [
+          {
+            "id": "f",
+            "label": "follower"
+          },
+          {
+            "id": "c",
+            "label": "candidate"
+          },
+          {
+            "id": "l",
+            "label": "leader"
+          }
+        ],
+        "moves": [
+          {
+            "from": "f",
+            "to": "c",
+            "label": "hears nothing"
+          },
+          {
+            "from": "c",
+            "to": "l",
+            "label": "majority"
+          },
+          {
+            "from": "c",
+            "to": "f",
+            "label": "higher term"
+          },
+          {
+            "from": "l",
+            "to": "f",
+            "label": "higher term"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "raft.go",
+          "lines": [
+            850,
+            859
+          ],
+          "level": "read"
+        },
+        {
+          "file": "raft.go",
+          "lines": [
+            891,
+            896
+          ],
+          "level": "read"
+        },
+        {
+          "file": "raft.go",
+          "lines": [
+            902,
+            911
+          ],
+          "level": "read"
+        },
+        {
+          "file": "raft.go",
+          "lines": [
+            933,
+            942
+          ],
+          "level": "read"
+        },
+        {
+          "file": "raft.go",
+          "lines": [
+            1100,
+            1131
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "If all of them ran out of patience together, all would vote for themselves, and nobody would win. So each waits for a time of its own, drawn by chance. The first one to wake asks, and the others are still waiting.",
+      "scene": {
+        "type": "lanes",
+        "unit": "ticks",
+        "lanes": [
+          {
+            "name": "server 1",
+            "spans": [
+              {
+                "from": 0,
+                "to": 16,
+                "label": "waits",
+                "waits": true
+              }
+            ]
+          },
+          {
+            "name": "server 2",
+            "spans": [
+              {
+                "from": 0,
+                "to": 11,
+                "label": "waits",
+                "waits": true
+              },
+              {
+                "from": 11,
+                "to": 14,
+                "label": "asks"
+              }
+            ]
+          },
+          {
+            "name": "server 3",
+            "spans": [
+              {
+                "from": 0,
+                "to": 19,
+                "label": "waits",
+                "waits": true
+              }
+            ]
+          }
+        ],
+        "marks": [
+          {
+            "time": 11,
+            "label": "the first one asks"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "raft.go",
+          "lines": [
+            2038,
+            2047
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Now there is a leader, and it takes a new entry. It writes it down, sends it to the followers, and counts who has it. Two of three is a majority, so it does not wait for the last one.",
+      "scene": {
+        "type": "sequence",
+        "parties": [
+          "leader",
+          "follower A",
+          "follower B"
+        ],
+        "messages": [
+          {
+            "from": 1,
+            "to": 2,
+            "text": "entry 5, after entry 4"
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "text": "entry 5, after entry 4"
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "text": "I have up to 5",
+            "reply": true
+          },
+          {
+            "from": 1,
+            "to": 1,
+            "text": "2 of 3: entry 5 is safe"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "text": "safe up to 5"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "raft.go",
+          "lines": [
+            775,
+            779
+          ],
+          "level": "read"
+        },
+        {
+          "file": "raft.go",
+          "lines": [
+            1542,
+            1546
+          ],
+          "level": "read"
+        },
+        {
+          "file": "log.go",
+          "lines": [
+            109,
+            131
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "With five servers, each has a different part of the list. Here is how far each of them has it, in the order they happen to stand in.",
+      "scene": {
+        "type": "cells",
+        "title": "How far each of five servers has the list",
+        "cells": [
+          "4",
+          "7",
+          "2",
+          "6",
+          "3"
+        ],
+        "note": "made-up numbers, one for each server"
+      },
+      "evidence": [
+        {
+          "file": "quorum/majority.go",
+          "lines": [
+            143,
+            155
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Sort them. The one in the middle is the answer: four. Three servers have the list up to four or further, and three of five is a majority. No counting of votes, only a sort.",
+      "scene": {
+        "type": "cells",
+        "title": "How far each of five servers has the list",
+        "cells": [
+          "2",
+          "3",
+          "4",
+          "6",
+          "7"
+        ],
+        "lit": [
+          2,
+          3,
+          4
+        ],
+        "marks": [
+          {
+            "name": "safe",
+            "at": 2
+          }
+        ],
+        "note": "everything up to 4 is on three servers"
+      },
+      "evidence": [
+        {
+          "file": "quorum/majority.go",
+          "lines": [
+            156,
+            162
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "These are the lines. The slice is sorted, and one place in it is read. For five servers it is place two, counted from zero.",
+      "scene": {
+        "type": "code",
+        "file": "quorum/majority.go",
+        "lines": [
+          156,
+          162
+        ]
+      }
+    },
+    {
+      "say": "But a majority is not enough. The entry must also be from the leader's own term. An old entry that has reached a majority can still be overwritten, and this is the line that knows it.",
+      "scene": {
+        "type": "code",
+        "file": "log.go",
+        "lines": [
+          455,
+          464
+        ]
+      },
+      "evidence": [
+        {
+          "file": "raft.go",
+          "lines": [
+            775,
+            779
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "What does a follower do with an entry? It looks at the one before it. If that one has the same term in both lists, the new entries fit. If not, it refuses, and the leader tries further back.",
+      "scene": {
+        "type": "runs",
+        "file": "log.go",
+        "lines": [
+          109,
+          118
+        ],
+        "runs": [
+          {
+            "name": "It fits",
+            "through": [
+              109,
+              110,
+              116,
+              117,
+              118
+            ],
+            "end": "The entries are taken"
+          },
+          {
+            "name": "It does not fit",
+            "through": [
+              109,
+              110,
+              111
+            ],
+            "end": "Refused: try further back"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "raft.go",
+          "lines": [
+            1796,
+            1824
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Here is a follower that followed the wrong leader for a while. It has two entries of term two that nobody else has.",
+      "scene": {
+        "type": "cells",
+        "title": "The list of one follower, by term",
+        "cells": [
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "first": 1,
+        "marks": [
+          {
+            "name": "safe",
+            "at": 2
+          }
+        ],
+        "lit": [
+          3,
+          4
+        ],
+        "note": "entries 3 and 4 never reached a majority"
+      },
+      "evidence": [
+        {
+          "file": "log.go",
+          "lines": [
+            144,
+            167
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The new leader sends an entry of term three for the third place. It does not match what is there. So everything from that place on is cut away, and the new entry takes it.",
+      "scene": {
+        "type": "cells",
+        "title": "The list of one follower, by term",
+        "cells": [
+          "1",
+          "1",
+          "3"
+        ],
+        "first": 1,
+        "marks": [
+          {
+            "name": "safe",
+            "at": 2
+          }
+        ],
+        "lit": [
+          3
+        ],
+        "note": "cut from place 3, then added"
+      },
+      "evidence": [
+        {
+          "file": "log.go",
+          "lines": [
+            117,
+            128
+          ],
+          "level": "read"
+        },
+        {
+          "file": "log_unstable.go",
+          "lines": [
+            204,
+            213
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "An entry below the safe line is never cut. If somebody tries, the program does not argue. It stops, because then the promise is already broken.",
+      "scene": {
+        "type": "code",
+        "file": "log.go",
+        "lines": [
+          118,
+          128
+        ]
+      }
+    },
+    {
+      "say": "One last case: the servers themselves change. For a while there are two groups, the old one and the new one, and a decision needs a majority in each of them. The lower of the two answers counts.",
+      "scene": {
+        "type": "table",
+        "columns": [
+          "Group",
+          "Servers",
+          "Has it up to",
+          "Safe up to"
+        ],
+        "rows": [
+          [
+            "old",
+            "1, 2, 3",
+            "6, 5, 2",
+            "5"
+          ],
+          [
+            "new",
+            "3, 4, 5",
+            "2, 4, 7",
+            "4"
+          ],
+          [
+            "together",
+            "1 to 5",
+            "",
+            "4"
+          ]
+        ],
+        "mark": [
+          3
+        ]
+      },
+      "evidence": [
+        {
+          "file": "quorum/joint.go",
+          "lines": [
+            46,
+            56
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "So safe has an exact meaning here: on a majority, in the leader's own term. Everything else in this library serves that one sentence.",
+      "scene": {
+        "type": "summary",
+        "points": [
+          "A random wait, so that one asks first",
+          "Sort, take the middle: that is a majority",
+          "Only entries of the own term count",
+          "What is not safe may be cut; what is safe never"
+        ],
+        "files": [
+          "quorum/majority.go",
+          "log.go",
+          "raft.go"
+        ]
+      },
+      "evidence": [
+        {
+          "file": "log.go",
+          "lines": [
+            455,
+            464
+          ],
+          "level": "read"
+        },
+        {
+          "file": "quorum/majority.go",
+          "lines": [
+            156,
+            162
+          ],
+          "level": "read"
+        }
+      ]
+    }
+  ]
+}

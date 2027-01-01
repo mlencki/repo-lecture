@@ -1,0 +1,84 @@
+.outline-of {
+    position: absolute;
+    inset: 0;
+}
+.outline-of svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.outline-of .ground {
+    fill: var(--panel);
+    stroke: var(--rule);
+}
+.outline-of .reach {
+    fill: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.outline-of .strokes {
+    fill: none;
+    stroke: var(--ink-muted);
+}
+.outline-of .stretch {
+    position: absolute;
+    right: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: 24px;
+    box-sizing: border-box;
+    padding: 0 0 0 24px;
+    font-family: inherit;
+    text-align: left;
+    color: inherit;
+    background: none;
+    border: 0;
+}
+.outline-of .stretch b {
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.outline-of .stretch code {
+    font: 0.72em / 1.7 var(--mono);
+    color: var(--ink-muted);
+}
+.outline-of .stretch span {
+    grid-column: 1 / -1;
+    font-size: 0.76em;
+    line-height: 1.28;
+    color: var(--ink-muted);
+}
+.outline-of button {
+    cursor: pointer;
+}
+.outline-of .stretch[data-lit="true"] b,
+.outline-of button.stretch:hover b,
+.outline-of button.stretch:focus-visible b {
+    color: var(--accent);
+}
+.outline-of .back {
+    position: relative;
+    z-index: 1;
+    height: 40px;
+    padding: 0 18px;
+    font: 600 24px / 1 var(--sans);
+    color: var(--ink);
+    background: var(--lit);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+}
+.outline-of .band {
+    position: absolute;
+    left: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+.outline-of .band:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.outline-of .opened {
+    position: absolute;
+    top: 0;
+    left: 520px;
+}

@@ -1,0 +1,37 @@
+.blocks {
+    position: absolute;
+    inset: 0;
+}
+.blocks svg {
+    position: absolute;
+    inset: 0;
+}
+.blocks .around {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.blocks .tie {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+.blocks .label-of {
+    position: absolute;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.blocks .label-of b {
+    font: var(--font-label);
+}
+.blocks .label-of[data-lit="true"] b {
+    color: var(--accent);
+}
+.blocks .label-of span {
+    font: var(--font-note);
+    color: var(--ink-muted);
+}

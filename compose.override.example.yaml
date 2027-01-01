@@ -1,0 +1,7 @@
+# `start` writes compose.override.yaml by itself. By hand: copy this to compose.override.yaml and give one line for each course: the repository it is about, on this computer,
+# mounted read only under the name of the course's folder in courses/. Then: docker compose up -d --wait
+services:
+    app:
+        volumes:
+            - ./examples/demo/target:/repos/demo:ro
+            # - /home/me/code/my-service:/repos/my-service:ro

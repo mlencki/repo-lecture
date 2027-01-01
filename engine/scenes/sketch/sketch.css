@@ -1,0 +1,86 @@
+.sketch-of {
+    position: absolute;
+    inset: 0;
+}
+.sketch-of .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    height: 60px;
+    white-space: nowrap;
+}
+.sketch-of .eyebrow em {
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-muted);
+}
+.sketch-of .sheet {
+    position: relative;
+}
+.sketch-of svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+}
+.sketch-of path {
+    fill: none;
+    stroke: var(--ink-muted);
+    stroke-width: 3.5;
+    stroke-linejoin: round;
+}
+.sketch-of marker path {
+    fill: var(--ink-muted);
+    stroke: none;
+}
+.sketch-of path.lit {
+    stroke: var(--accent);
+    stroke-width: 5;
+}
+.sketch-of [data-look="dashed"] path,
+.sketch-of path[data-look="dashed"] {
+    stroke-dasharray: 10 9;
+    stroke-width: 3;
+}
+.sketch-of [data-look="thick"] path,
+.sketch-of path[data-look="thick"] {
+    stroke-width: 13;
+}
+.sketch-of [data-look="filled"] path {
+    fill: var(--panel);
+}
+.sketch-of [data-look="filled"] path.lit {
+    fill: var(--lit);
+}
+.sketch-of [data-kind="dot"] path,
+.sketch-of [data-look="solid"] path,
+.sketch-of path[data-look="solid"] {
+    fill: var(--ink-muted);
+}
+.sketch-of [data-kind="dot"] path.lit,
+.sketch-of [data-look="solid"] path.lit {
+    fill: var(--accent);
+}
+.sketch-of marker.lit path {
+    fill: var(--accent);
+}
+.sketch-of .sheet span {
+    position: absolute;
+    translate: -50% -50%;
+    font-size: 25px;
+    line-height: 34px;
+    white-space: nowrap;
+    text-shadow:
+        0 0 5px var(--ground),
+        0 0 5px var(--ground),
+        0 0 5px var(--ground);
+}
+.sketch-of .sheet span[data-lit="true"] {
+    font-weight: 600;
+    color: var(--accent);
+}
+.sketch-of .sheet span[data-on-ink="true"] {
+    color: var(--ground);
+    text-shadow: none;
+}

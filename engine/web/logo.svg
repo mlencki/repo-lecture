@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <title>repo-lecture</title>
+    <!-- Lines of code that make a play button, with the line that is being explained lit. The page draws #mark in the
+         colours of its theme; alone, in the tab of a browser, it is drawn in these. -->
+    <style>
+        svg { color: #55504a; }
+        @media (prefers-color-scheme: dark) { svg { color: #d8d2c8; } }
+    </style>
+    <g id="mark" fill="none" stroke-width="2.6" stroke-linecap="round">
+        <path stroke="currentColor" d="M4 3.4h3M4 7.7h9.5M4 16.3h9.5M4 20.6h3" />
+        <path stroke="var(--accent, #e0912f)" d="M4 12h16" />
+    </g>
+</svg>

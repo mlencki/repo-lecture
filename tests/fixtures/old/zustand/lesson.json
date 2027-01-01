@@ -1,0 +1,438 @@
+{
+  "id": "01-01-when-a-component-renders",
+  "module": "When it renders",
+  "title": "When does a component render?",
+  "segments": [
+    {
+      "say": "Zustand keeps the state of a React application. Its core fits on one screen. The question that matters every day is a different one: when does a component render again?",
+      "scene": {
+        "type": "title",
+        "points": [
+          "What set state really does",
+          "New on the outside, old on the inside",
+          "Who is told, and who renders",
+          "The selector that never stops"
+        ]
+      },
+      "general": true
+    },
+    {
+      "say": "This is all of set state. Make the next state, compare it with the old one, merge, and tell every listener. There is no queue and no schedule.",
+      "scene": {
+        "type": "annotate",
+        "file": "src/vanilla.ts",
+        "lines": [
+          66,
+          80
+        ],
+        "notes": [
+          {
+            "line": 73,
+            "text": "the same object: nothing happened"
+          },
+          {
+            "line": 78,
+            "text": "a new object, with the old and the new fields"
+          },
+          {
+            "line": 79,
+            "text": "everybody is told, at once"
+          }
+        ]
+      }
+    },
+    {
+      "say": "So the first trap is here. Change the state object in place and give the same one back. It is the same object, so nothing is merged and nobody is told. Your data has changed, and the screen has not.",
+      "scene": {
+        "type": "runs",
+        "file": "src/vanilla.ts",
+        "lines": [
+          69,
+          80
+        ],
+        "runs": [
+          {
+            "name": "The same object",
+            "through": [
+              69,
+              70,
+              71,
+              73
+            ],
+            "end": "Nobody is told"
+          },
+          {
+            "name": "A new object",
+            "through": [
+              69,
+              70,
+              71,
+              73,
+              74,
+              75,
+              76,
+              78,
+              79
+            ],
+            "end": "Every listener is called"
+          }
+        ]
+      }
+    },
+    {
+      "say": "A real change makes a new outer object. But what was not named is carried over as it is. The bears are new, and the fish are the same object as before.",
+      "scene": {
+        "type": "holders",
+        "holders": [
+          {
+            "id": "old",
+            "name": "the state before",
+            "gone": true
+          },
+          {
+            "id": "new",
+            "name": "the state now"
+          }
+        ],
+        "things": [
+          {
+            "id": "b1",
+            "name": "bears",
+            "value": "1"
+          },
+          {
+            "id": "b2",
+            "name": "bears",
+            "value": "2"
+          },
+          {
+            "id": "fish",
+            "name": "the fish object"
+          }
+        ],
+        "holds": [
+          {
+            "from": "old",
+            "to": "b1"
+          },
+          {
+            "from": "old",
+            "to": "fish"
+          },
+          {
+            "from": "new",
+            "to": "b2"
+          },
+          {
+            "from": "new",
+            "to": "fish"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/vanilla.ts",
+          "lines": [
+            74,
+            78
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The merge goes one level deep, and no deeper. Set one field of a nested object, and the other fields of that object are gone.",
+      "scene": {
+        "type": "journey",
+        "stops": [
+          {
+            "name": "before",
+            "fields": [
+              {
+                "name": "bears",
+                "value": "1"
+              },
+              {
+                "name": "fish",
+                "value": "{ red: 2, blue: 5 }"
+              }
+            ]
+          },
+          {
+            "name": "what you set",
+            "fields": [
+              {
+                "name": "fish",
+                "value": "{ red: 3 }"
+              }
+            ]
+          },
+          {
+            "name": "after",
+            "note": "where did the blue ones go?",
+            "fields": [
+              {
+                "name": "bears",
+                "value": "1"
+              },
+              {
+                "name": "fish",
+                "value": "{ red: 3 }"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/vanilla.ts",
+          "lines": [
+            75,
+            78
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "Now a component. It gives React two things: how to listen to the store, and how to take its own slice of the state. React compares the slices, and renders only when they differ.",
+      "scene": {
+        "type": "code",
+        "file": "src/react.ts",
+        "lines": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "say": "So one change calls every listener, but most of them stay quiet. Each takes its slice, sees the same value as before, and does nothing.",
+      "scene": {
+        "type": "table",
+        "columns": [
+          "Component",
+          "Its slice",
+          "Before",
+          "After",
+          "Renders"
+        ],
+        "rows": [
+          [
+            "Counter",
+            "s.bears",
+            "1",
+            "2",
+            "yes"
+          ],
+          [
+            "Pond",
+            "s.fish",
+            "the fish object",
+            "the same object",
+            "no"
+          ],
+          [
+            "Label",
+            "s.bears > 0",
+            "true",
+            "true",
+            "no"
+          ],
+          [
+            "Debug",
+            "all of it",
+            "the old object",
+            "a new object",
+            "always"
+          ]
+        ],
+        "mark": [
+          1,
+          4
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/vanilla.ts",
+          "lines": [
+            79,
+            79
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/react.ts",
+          "lines": [
+            26,
+            34
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The second trap. A selector that builds a new list each time gives a slice that is never the same as itself. React asks, gets something new, renders, and asks again.",
+      "scene": {
+        "type": "cycle",
+        "steps": [
+          {
+            "label": "React asks"
+          },
+          {
+            "label": "a list is built"
+          },
+          {
+            "label": "it differs"
+          },
+          {
+            "label": "React renders"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/react.ts",
+          "lines": [
+            30,
+            34
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "The remedy is nine lines. It remembers the last answer. If the new one has the same content, you get the old object back. For React, nothing has changed.",
+      "scene": {
+        "type": "code",
+        "file": "src/react/shallow.ts",
+        "lines": [
+          4,
+          12
+        ]
+      }
+    },
+    {
+      "say": "Same content means each entry on its own. Same size, same keys, the same value under each. It looks one level deep, exactly as deep as the merge.",
+      "scene": {
+        "type": "code",
+        "file": "src/vanilla/shallow.ts",
+        "lines": [
+          18,
+          27
+        ]
+      }
+    },
+    {
+      "say": "One more thing happens over time. State can be kept in storage, and reading it may take a while. If a second reading starts before the first is done, the slow answer must not win.",
+      "scene": {
+        "type": "lanes",
+        "lanes": [
+          {
+            "name": "reading one",
+            "spans": [
+              {
+                "from": 0,
+                "to": 7,
+                "label": "version 1, slow"
+              }
+            ]
+          },
+          {
+            "name": "reading two",
+            "spans": [
+              {
+                "from": 2,
+                "to": 5,
+                "label": "version 2"
+              }
+            ]
+          }
+        ],
+        "marks": [
+          {
+            "time": 5,
+            "label": "two is used"
+          },
+          {
+            "time": 7,
+            "label": "one is thrown away"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/middleware/persist.ts",
+          "lines": [
+            250,
+            252
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/middleware/persist.ts",
+          "lines": [
+            285,
+            289
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "It is done with a number. Each reading takes the next one, and when the answer comes, it looks whether its number is still the last. If not, it goes home.",
+      "scene": {
+        "type": "code",
+        "file": "src/middleware/persist.ts",
+        "lines": [
+          286,
+          289
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/middleware/persist.ts",
+          "lines": [
+            251,
+            251
+          ],
+          "level": "read"
+        }
+      ]
+    },
+    {
+      "say": "So the answer to our question is short. A component renders when its slice is a different value, and different means a different object, not different content.",
+      "scene": {
+        "type": "summary",
+        "points": [
+          "Give back a new object, never a changed one",
+          "The merge is one level deep",
+          "Everybody is asked, few render",
+          "A new list each time needs useShallow"
+        ],
+        "files": [
+          "src/vanilla.ts",
+          "src/react.ts",
+          "src/react/shallow.ts"
+        ]
+      },
+      "evidence": [
+        {
+          "file": "src/vanilla.ts",
+          "lines": [
+            73,
+            79
+          ],
+          "level": "read"
+        },
+        {
+          "file": "src/react.ts",
+          "lines": [
+            30,
+            34
+          ],
+          "level": "read"
+        }
+      ]
+    }
+  ]
+}

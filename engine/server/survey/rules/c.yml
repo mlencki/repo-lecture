@@ -1,0 +1,24 @@
+# ast-grep 0.51.4 misses a function that returns a pointer. The next version has it: this file goes then, or names come twice.
+id: c-pointer-function
+language: C
+role: item
+symbolType: function
+rule:
+    kind: function_definition
+    has:
+        field: declarator
+        kind: pointer_declarator
+        has: { kind: function_declarator, stopBy: end, has: { field: declarator, kind: identifier, pattern: $NAME } }
+name: $NAME
+---
+id: cpp-pointer-function
+language: Cpp
+role: item
+symbolType: function
+rule:
+    kind: function_definition
+    has:
+        field: declarator
+        any: [{ kind: pointer_declarator }, { kind: reference_declarator }]
+        has: { kind: function_declarator, stopBy: end, has: { field: declarator, pattern: $NAME } }
+name: $NAME

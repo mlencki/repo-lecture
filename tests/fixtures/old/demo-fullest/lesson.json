@@ -1,0 +1,1888 @@
+{
+ "id": "01-03-seldom-used",
+ "module": "Orders",
+ "title": "What scenes can say and seldom do",
+ "segments": [
+  {
+   "say": "This is what title can show when it says more than usual.",
+   "scene": {
+    "type": "title",
+    "points": [
+     "One handler, four steps",
+     "What stops an empty cart",
+     "When the money is taken"
+    ],
+    "heading": "The parts a lesson seldom uses"
+   },
+   "general": true
+  },
+  {
+   "say": "This is what anatomy can show when it says more than usual.",
+   "scene": {
+    "type": "anatomy",
+    "text": "return res.status(422).json({ error: 'Cart is empty' });",
+    "file": "src/orders/create.js",
+    "parts": [
+     {
+      "piece": "return",
+      "means": "Nothing after this line runs: no order, no charge."
+     },
+     {
+      "piece": "status(422)",
+      "means": "The request was understood and cannot be carried out."
+     },
+     {
+      "piece": "{ error: 'Cart is empty' }",
+      "means": "The body: the reason, for whoever called."
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what outline can show when it says more than usual.",
+   "scene": {
+    "type": "outline",
+    "file": "src/orders/create.js",
+    "parts": [
+     {
+      "name": "What it needs",
+      "lines": [
+       1,
+       3
+      ],
+      "note": "carts, payments and the store of orders"
+     },
+     {
+      "name": "The cart, or the end",
+      "lines": [
+       6,
+       9
+      ],
+      "note": "an empty cart is refused here"
+     },
+     {
+      "name": "The order and the charge",
+      "lines": [
+       10,
+       12
+      ]
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what blocks can show when it says more than usual.",
+   "scene": {
+    "type": "blocks",
+    "file": "src/orders/create.js",
+    "lines": [
+     5,
+     13
+    ],
+    "blocks": [
+     {
+      "lines": [
+       5,
+       13
+      ],
+      "label": "The handler",
+      "note": "runs once for each request"
+     },
+     {
+      "lines": [
+       7,
+       9
+      ],
+      "label": "Only for an empty cart",
+      "note": "and then nothing below runs"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what uses can show when it says more than usual.",
+   "scene": {
+    "type": "uses",
+    "file": "src/orders/create.js",
+    "name": "cart",
+    "sets": [
+     6
+    ],
+    "parts": [
+     {
+      "name": "What it needs",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "name": "The cart, or the end",
+      "from": 5,
+      "to": 9
+     },
+     {
+      "name": "The order and the charge",
+      "from": 10,
+      "to": 13
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what sieve can show when it says more than usual.",
+   "scene": {
+    "type": "sieve",
+    "rule": "a cart with something in it",
+    "items": [
+     {
+      "in": "mug, pen",
+      "out": "mug, pen",
+      "why": "becomes an order"
+     },
+     {
+      "in": "(empty)",
+      "why": "422"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what cycle can show when it says more than usual.",
+   "scene": {
+    "type": "cycle",
+    "steps": [
+     {
+      "label": "A request comes",
+      "note": "src/app.js"
+     },
+     {
+      "label": "The route is found",
+      "note": "src/routes.js"
+     },
+     {
+      "label": "The handler runs",
+      "note": "createOrder"
+     },
+     {
+      "label": "An answer is sent",
+      "note": "res.json"
+     }
+    ],
+    "centre": "once for every request",
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what holders can show when it says more than usual.",
+   "scene": {
+    "type": "holders",
+    "holders": [
+     {
+      "id": "cart",
+      "name": "the cart",
+      "note": "src/carts.js"
+     },
+     {
+      "id": "order",
+      "name": "the order",
+      "note": "a copy of the list"
+     }
+    ],
+    "things": [
+     {
+      "id": "list",
+      "name": "items of the cart"
+     },
+     {
+      "id": "copy",
+      "name": "items of the order"
+     },
+     {
+      "id": "mug",
+      "name": "the mug"
+     }
+    ],
+    "holds": [
+     {
+      "from": "cart",
+      "to": "list"
+     },
+     {
+      "from": "cart",
+      "to": "mug"
+     },
+     {
+      "from": "order",
+      "to": "copy"
+     },
+     {
+      "from": "order",
+      "to": "mug"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what boundary can show when it says more than usual.",
+   "scene": {
+    "type": "boundary",
+    "zones": [
+     {
+      "name": "The caller"
+     },
+     {
+      "name": "The handler",
+      "note": "create.js"
+     },
+     {
+      "name": "The payment"
+     }
+    ],
+    "ways": [
+     {
+      "name": "A cart with a mug",
+      "stops": [
+       {
+        "zone": 1,
+        "label": "POST /orders"
+       },
+       {
+        "zone": 2,
+        "label": "something in it?",
+        "gate": "check"
+       },
+       {
+        "zone": 3,
+        "label": "charge"
+       }
+      ]
+     },
+     {
+      "name": "An empty cart",
+      "stops": [
+       {
+        "zone": 1,
+        "label": "POST /orders"
+       },
+       {
+        "zone": 2,
+        "label": "refused with 422",
+        "gate": "check"
+       }
+      ]
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what lanes can show when it says more than usual.",
+   "scene": {
+    "type": "lanes",
+    "lanes": [
+     {
+      "name": "createOrder",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "waits for the cart",
+        "waits": true
+       },
+       {
+        "from": 3,
+        "to": 5,
+        "label": "checks it"
+       },
+       {
+        "from": 5,
+        "to": 8,
+        "label": "waits for the store",
+        "waits": true
+       },
+       {
+        "from": 8,
+        "to": 11,
+        "label": "waits for the charge",
+        "waits": true
+       },
+       {
+        "from": 11,
+        "to": 12
+       }
+      ]
+     },
+     {
+      "name": "carts",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "label": "find"
+       }
+      ]
+     },
+     {
+      "name": "orders",
+      "spans": [
+       {
+        "from": 5,
+        "to": 8,
+        "label": "create"
+       }
+      ]
+     },
+     {
+      "name": "payments",
+      "spans": [
+       {
+        "from": 8,
+        "to": 11,
+        "label": "charge"
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "time": 11,
+      "label": "the order is paid"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what pileup can show when it says more than usual.",
+   "scene": {
+    "type": "pileup",
+    "title": "Orders in the memory of the shop, if it kept them",
+    "level": {
+     "at": 1,
+     "under": "just answered",
+     "over": "left behind"
+    },
+    "times": [
+     {
+      "label": "1 request",
+      "added": 1
+     },
+     {
+      "label": "2 requests",
+      "added": 1
+     },
+     {
+      "label": "5 requests",
+      "added": 3
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what holders can show when it says more than usual.",
+   "scene": {
+    "type": "holders",
+    "title": "Who still has the cart",
+    "holders": [
+     {
+      "id": "page",
+      "name": "the page",
+      "gone": true
+     },
+     {
+      "id": "order",
+      "name": "the order"
+     }
+    ],
+    "things": [
+     {
+      "id": "cart",
+      "name": "the cart",
+      "gone": true
+     },
+     {
+      "id": "items",
+      "name": "its items",
+      "cells": [
+       "mug",
+       "pen"
+      ]
+     }
+    ],
+    "holds": [
+     {
+      "from": "page",
+      "to": "cart"
+     },
+     {
+      "from": "order",
+      "to": "items"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is what copies can show when it says more than usual.",
+   "scene": {
+    "type": "copies",
+    "copies": [
+     {
+      "file": "src/orders/create.js",
+      "line": 1
+     },
+     {
+      "file": "src/orders/create.js",
+      "line": 2
+     },
+     {
+      "file": "src/orders/create.js",
+      "line": 3
+     }
+    ],
+    "at": 2,
+    "total": 40
+   },
+   "general": true
+  },
+  {
+   "say": "This is what terminal can show when it says more than usual.",
+   "scene": {
+    "type": "terminal",
+    "command": "curl -i -X POST localhost:3000/orders",
+    "output": [
+     "HTTP/1.1 422 Unprocessable Entity",
+     "Content-Type: application/json; charset=utf-8",
+     "",
+     "{\"error\":\"Cart is empty\"}"
+    ],
+    "exit": 0
+   },
+   "general": true
+  },
+  {
+   "say": "This is what matrix can show when it says more than usual.",
+   "scene": {
+    "type": "matrix",
+    "title": "What each request needs",
+    "columns": [
+     "routes",
+     "carts",
+     "store",
+     "payments"
+    ],
+    "rows": [
+     {
+      "name": "a new order",
+      "cells": [
+       "yes",
+       "yes",
+       "yes",
+       "yes"
+      ]
+     },
+     {
+      "name": "an empty cart",
+      "cells": [
+       "yes",
+       "yes",
+       "no",
+       "no"
+      ]
+     }
+    ],
+    "note": "What breaks one of these two breaks every request."
+   },
+   "general": true
+  },
+  {
+   "say": "This is what matrix can show when it says more than usual.",
+   "scene": {
+    "type": "matrix",
+    "title": "What each request needs",
+    "columns": [
+     "routes",
+     "carts",
+     "store",
+     "payments"
+    ],
+    "rows": [
+     {
+      "name": "a new order",
+      "cells": [
+       "yes",
+       "yes",
+       "yes",
+       "yes"
+      ]
+     },
+     {
+      "name": "an empty cart",
+      "cells": [
+       "yes",
+       "yes",
+       "no",
+       "no"
+      ]
+     }
+    ],
+    "note": "What breaks one of these two breaks every request.",
+    "at": 2,
+    "column": 3
+   },
+   "general": true
+  },
+  {
+   "say": "This is what http can show when it says more than usual.",
+   "scene": {
+    "type": "http",
+    "request": {
+     "method": "POST",
+     "path": "/orders",
+     "headers": [
+      "Content-Type: application/json"
+     ],
+     "body": "{ \"note\": \"gift\" }"
+    },
+    "response": {
+     "status": 201,
+     "headers": [
+      "Location: /orders/1"
+     ],
+     "body": "{ \"id\": 1 }"
+    }
+   },
+   "general": true
+  },
+  {
+   "say": "This is what journey can show when it says more than usual.",
+   "scene": {
+    "type": "journey",
+    "stops": [
+     {
+      "name": "The request",
+      "note": "POST /orders",
+      "fields": [
+       {
+        "name": "user.id",
+        "value": "7"
+       }
+      ]
+     },
+     {
+      "name": "The cart",
+      "note": "src/carts.js",
+      "fields": [
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       }
+      ]
+     },
+     {
+      "name": "The order",
+      "note": "src/orders/store.js",
+      "fields": [
+       {
+        "name": "id",
+        "value": "1"
+       },
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       },
+       {
+        "name": "total",
+        "value": "30"
+       },
+       {
+        "name": "paid",
+        "value": "false"
+       }
+      ]
+     },
+     {
+      "name": "The charged order",
+      "note": "src/payments.js",
+      "fields": [
+       {
+        "name": "id",
+        "value": "1"
+       },
+       {
+        "name": "userId",
+        "value": "7"
+       },
+       {
+        "name": "items",
+        "value": "[mug, pen]"
+       },
+       {
+        "name": "total",
+        "value": "30"
+       },
+       {
+        "name": "paid",
+        "value": "true"
+       }
+      ]
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what merge can show when it says more than usual.",
+   "scene": {
+    "type": "merge",
+    "old": {
+     "name": "the defaults",
+     "fields": [
+      {
+       "name": "port",
+       "value": "3000"
+      },
+      {
+       "name": "cart",
+       "inside": [
+        {
+         "name": "most",
+         "value": "20"
+        },
+        {
+         "name": "days",
+         "value": "7"
+        }
+       ]
+      }
+     ]
+    },
+    "over": {
+     "name": "the settings",
+     "fields": [
+      {
+       "name": "cart",
+       "inside": [
+        {
+         "name": "most",
+         "value": "50"
+        }
+       ]
+      }
+     ]
+    },
+    "result": "what is used",
+    "deep": true
+   },
+   "general": true
+  },
+  {
+   "say": "This is what cells can show when it says more than usual.",
+   "scene": {
+    "type": "cells",
+    "title": "How often each two are bought together",
+    "rows": [
+     {
+      "name": "mug",
+      "cells": [
+       "0",
+       "6",
+       "2"
+      ],
+      "lit": [
+       1
+      ]
+     },
+     {
+      "name": "pen",
+      "cells": [
+       "6",
+       "0",
+       "9"
+      ]
+     }
+    ],
+    "heads": [
+     "mug",
+     "pen",
+     "cup"
+    ],
+    "groups": [
+     {
+      "name": "now",
+      "from": 0,
+      "to": 1,
+      "note": "sold"
+     },
+     {
+      "name": "soon",
+      "from": 2,
+      "to": 2,
+      "note": "new"
+     }
+    ],
+    "shade": {
+     "from": 0,
+     "to": 9
+    },
+    "note": "Made-up numbers."
+   },
+   "general": true
+  },
+  {
+   "say": "This is what cells can show when it says more than usual.",
+   "scene": {
+    "type": "cells",
+    "title": "How far the orders are",
+    "rows": [
+     {
+      "name": "orders",
+      "cells": [
+       "#1",
+       "#2",
+       "#3"
+      ],
+      "lit": []
+     }
+    ],
+    "line": {
+     "after": 1,
+     "label": "charged up to here"
+    }
+   },
+   "general": true
+  },
+  {
+   "say": "This is what viewport can show when it says more than usual.",
+   "scene": {
+    "type": "viewport",
+    "whole": "all orders",
+    "part": "the page",
+    "items": [
+     "#1 mug",
+     "#2 pen",
+     "#3 mug, pen",
+     "#4 cup",
+     "#5 pen",
+     "#6 mug",
+     "#7 cup, cup",
+     "#8 pen"
+    ],
+    "size": 3,
+    "from": 2,
+    "at": 3,
+    "adds": true
+   },
+   "general": true
+  },
+  {
+   "say": "This is what plot can show when it says more than usual.",
+   "scene": {
+    "type": "plot",
+    "title": "What a cart of mugs at 8 each costs",
+    "x": "mugs in the cart",
+    "y": "total of the order",
+    "curves": [
+     {
+      "name": "the total",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        16
+       ],
+       [
+        3,
+        24
+       ],
+       [
+        4,
+        32
+       ]
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "x": 0,
+      "y": 0,
+      "label": "refused with 422"
+     }
+    ],
+    "limit": {
+     "y": 24,
+     "label": "free delivery from here"
+    },
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is what sketch can show when it says more than usual.",
+   "scene": {
+    "type": "sketch",
+    "title": "How far the lid of the box opens",
+    "why": "space shows places and sizes but no angle; morph shows two states but not the turn between them.",
+    "shapes": [
+     {
+      "id": "box",
+      "kind": "box",
+      "points": [
+       [
+        50,
+        40
+       ],
+       [
+        110,
+        56
+       ]
+      ],
+      "label": "the box of a mug",
+      "look": "filled"
+     },
+     {
+      "id": "lid",
+      "kind": "line",
+      "points": [
+       [
+        50,
+        40
+       ],
+       [
+        92,
+        10
+       ]
+      ],
+      "lit": true,
+      "said": "The lid"
+     },
+     {
+      "id": "closed",
+      "kind": "line",
+      "points": [
+       [
+        50,
+        40
+       ],
+       [
+        102,
+        40
+       ]
+      ],
+      "look": "dashed"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is what sketch can show when it says more than usual.",
+   "scene": {
+    "type": "sketch",
+    "title": "How far the lid of the box opens",
+    "why": "space shows places and sizes but no angle; morph shows two states but not the turn between them.",
+    "shapes": [
+     {
+      "id": "box",
+      "kind": "box",
+      "points": [
+       [
+        50,
+        40
+       ],
+       [
+        110,
+        56
+       ]
+      ],
+      "label": "the box of a mug",
+      "look": "filled"
+     },
+     {
+      "id": "lid",
+      "kind": "line",
+      "points": [
+       [
+        50,
+        40
+       ],
+       [
+        50,
+        8
+       ]
+      ],
+      "lit": true,
+      "said": "The lid",
+      "about": [
+       50,
+       40
+      ]
+     },
+     {
+      "id": "closed",
+      "kind": "line",
+      "points": [
+       [
+        50,
+        40
+       ],
+       [
+        102,
+        40
+       ]
+      ],
+      "look": "dashed"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is what template can show when it says more than usual.",
+   "scene": {
+    "type": "template",
+    "template": "GET /orders/{{id}}",
+    "fill": {
+     "id": "7/../../admin"
+    },
+    "code": "/../../admin",
+    "means": "A way out of the orders"
+   },
+   "general": true
+  },
+  {
+   "say": "This is what heatmap can show when it says more than usual.",
+   "scene": {
+    "type": "heatmap",
+    "folder": "src",
+    "marks": [
+     {
+      "path": "src/orders",
+      "label": "where an order is made"
+     },
+     {
+      "path": "src/payments.js",
+      "label": "where it is paid"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what picture can show when it says more than usual.",
+   "scene": {
+    "type": "picture",
+    "file": "docs/shop.svg",
+    "shows": "The shop, twice",
+    "label": "as it was",
+    "others": [
+     {
+      "file": "docs/shop.svg",
+      "label": "as it is"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what screen can show when it says more than usual.",
+   "scene": {
+    "type": "screen",
+    "title": "The cart",
+    "items": [
+     {
+      "id": "head",
+      "kind": "heading",
+      "label": "Your cart",
+      "x": 5,
+      "y": 6,
+      "w": 50,
+      "h": 12
+     },
+     {
+      "id": "list",
+      "kind": "area",
+      "label": "1 mug",
+      "x": 5,
+      "y": 24,
+      "w": 90,
+      "h": 40
+     },
+     {
+      "id": "order",
+      "kind": "button",
+      "label": "Order",
+      "x": 70,
+      "y": 74,
+      "w": 25,
+      "h": 14,
+      "does": "POST /orders",
+      "file": "src/routes.js",
+      "line": 6
+     }
+    ],
+    "press": "order",
+    "at": 1
+   },
+   "general": true
+  },
+  {
+   "say": "This is what flow can show when it says more than usual.",
+   "scene": {
+    "type": "flow",
+    "nodes": [
+     {
+      "id": "handler",
+      "label": "createOrder",
+      "note": "src/orders/create.js"
+     },
+     {
+      "id": "carts",
+      "label": "carts",
+      "note": "src/carts.js"
+     },
+     {
+      "id": "orders",
+      "label": "orders",
+      "note": "src/orders/store.js"
+     },
+     {
+      "id": "payments",
+      "label": "payments",
+      "note": "src/payments.js"
+     }
+    ],
+    "arrows": [
+     {
+      "from": "handler",
+      "to": "carts",
+      "label": "find"
+     },
+     {
+      "from": "handler",
+      "to": "orders",
+      "label": "create"
+     },
+     {
+      "from": "handler",
+      "to": "payments",
+      "label": "charge"
+     }
+    ],
+    "shown": 3
+   },
+   "general": true
+  },
+  {
+   "say": "This is what flow can show when it says more than usual.",
+   "scene": {
+    "type": "flow",
+    "nodes": [
+     {
+      "id": "handler",
+      "label": "createOrder",
+      "note": "src/orders/create.js"
+     },
+     {
+      "id": "carts",
+      "label": "carts",
+      "note": "src/carts.js"
+     },
+     {
+      "id": "orders",
+      "label": "orders",
+      "note": "src/orders/store.js",
+      "value": "order 1"
+     },
+     {
+      "id": "payments",
+      "label": "payments",
+      "note": "src/payments.js"
+     }
+    ],
+    "arrows": [
+     {
+      "from": "handler",
+      "to": "carts",
+      "label": "find"
+     },
+     {
+      "from": "handler",
+      "to": "orders",
+      "label": "create"
+     },
+     {
+      "from": "handler",
+      "to": "payments",
+      "label": "charge"
+     }
+    ],
+    "at": "handler",
+    "inside": [
+     {
+      "name": "the store",
+      "nodes": [
+       "orders"
+      ]
+     }
+    ],
+    "back": true
+   },
+   "general": true
+  },
+  {
+   "say": "This is what wrap can show when it says more than usual.",
+   "scene": {
+    "type": "wrap",
+    "call": "POST /orders",
+    "layers": [
+     {
+      "name": "the router",
+      "before": "finds the handler",
+      "after": "sends the answer"
+     },
+     {
+      "name": "the check",
+      "before": "is there an item?"
+     }
+    ],
+    "core": "create the order",
+    "answer": "the order, paid"
+   },
+   "general": true
+  },
+  {
+   "say": "This is what wrap can show when it says more than usual.",
+   "scene": {
+    "type": "wrap",
+    "call": "POST /orders",
+    "layers": [
+     {
+      "name": "the router",
+      "before": "finds the handler",
+      "after": "sends the answer"
+     },
+     {
+      "name": "the check",
+      "before": "is there an item?"
+     }
+    ],
+    "core": "create the order",
+    "answer": "the order, paid",
+    "turns": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what timeline can show when it says more than usual.",
+   "scene": {
+    "type": "timeline",
+    "events": [
+     {
+      "time": "on start",
+      "label": "The server listens",
+      "note": "src/app.js"
+     },
+     {
+      "time": "request",
+      "label": "The route is matched",
+      "note": "src/routes.js"
+     },
+     {
+      "time": "await 1",
+      "label": "The cart is found",
+      "note": "carts.find"
+     },
+     {
+      "time": "await 2",
+      "label": "The order is created",
+      "note": "orders.create"
+     },
+     {
+      "time": "await 3",
+      "label": "The order is charged",
+      "note": "payments.charge"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what hierarchy can show when it says more than usual.",
+   "scene": {
+    "type": "hierarchy",
+    "title": "What the shop sells",
+    "nodes": [
+     {
+      "id": "all",
+      "label": "everything"
+     },
+     {
+      "id": "kitchen",
+      "label": "kitchen",
+      "under": "all",
+      "by": "to eat"
+     },
+     {
+      "id": "mugs",
+      "label": "mugs",
+      "note": "12 of them",
+      "under": "kitchen"
+     },
+     {
+      "id": "plates",
+      "label": "plates",
+      "note": "8 of them",
+      "under": "kitchen"
+     },
+     {
+      "id": "paper",
+      "label": "paper",
+      "under": "all"
+     }
+    ],
+    "lit": [
+     "all",
+     "kitchen",
+     "mugs"
+    ],
+    "note": "A mug is found from the top, one choice at a time."
+   },
+   "general": true
+  },
+  {
+   "say": "This is what history can show when it says more than usual.",
+   "scene": {
+    "type": "history",
+    "path": "src/orders",
+    "moments": [
+     {
+      "day": "2025-02-10",
+      "label": "The first order: a cart and a total",
+      "commit": "1111111"
+     },
+     {
+      "day": "2025-06-02",
+      "label": "An empty cart is refused",
+      "commit": "2222222"
+     },
+     {
+      "day": "2025-11-20",
+      "label": "The order is made before the charge",
+      "commit": "3333333"
+     }
+    ],
+    "at": 2
+   },
+   "general": true
+  },
+  {
+   "say": "This is what ripple can show when it says more than usual.",
+   "scene": {
+    "type": "ripple",
+    "change": "The order is paid",
+    "told": [
+     {
+      "name": "the receipt",
+      "note": "shows it",
+      "hit": true
+     },
+     {
+      "name": "the cart",
+      "note": "is empty by now"
+     }
+    ],
+    "does": "is redrawn"
+   },
+   "general": true
+  },
+  {
+   "say": "This is what term can show when it says more than usual.",
+   "scene": {
+    "type": "term",
+    "term": "handler",
+    "meaning": "The function that answers one kind of request.",
+    "example": "The one for POST /orders makes an order."
+   },
+   "general": true
+  },
+  {
+   "say": "This is what http can show when it says more than usual.",
+   "scene": {
+    "type": "http",
+    "request": {
+     "method": "GET",
+     "path": "/orders/1"
+    },
+    "response": {
+     "status": 200
+    }
+   },
+   "general": true
+  },
+  {
+   "say": "This is what http can show when it says more than usual.",
+   "scene": {
+    "type": "http",
+    "request": {
+     "method": "PUT",
+     "path": "/carts/7",
+     "body": "{ \"items\": [\"mug\"] }"
+    },
+    "response": {
+     "status": 204
+    }
+   },
+   "general": true
+  },
+  {
+   "say": "This is what http can show when it says more than usual.",
+   "scene": {
+    "type": "http",
+    "request": {
+     "method": "PATCH",
+     "path": "/orders/1",
+     "body": "{ \"note\": \"gift\" }"
+    },
+    "response": {
+     "status": 200
+    }
+   },
+   "general": true
+  },
+  {
+   "say": "This is what http can show when it says more than usual.",
+   "scene": {
+    "type": "http",
+    "request": {
+     "method": "DELETE",
+     "path": "/carts/7"
+    },
+    "response": {
+     "status": 404
+    }
+   },
+   "general": true
+  },
+  {
+   "say": "This is what sketch can show when it says more than usual.",
+   "scene": {
+    "type": "sketch",
+    "title": "A mug on its way",
+    "why": "space shows places and sizes but no curves; flow shows arrows but no shape of its own.",
+    "shapes": [
+     {
+      "id": "shelf",
+      "kind": "polygon",
+      "points": [
+       [
+        6,
+        50
+       ],
+       [
+        60,
+        50
+       ],
+       [
+        54,
+        57
+       ],
+       [
+        12,
+        57
+       ]
+      ],
+      "label": "the shelf",
+      "look": "solid"
+     },
+     {
+      "id": "mug",
+      "kind": "circle",
+      "points": [
+       [
+        33,
+        34
+       ],
+       [
+        43,
+        34
+       ]
+      ],
+      "label": "a mug",
+      "look": "filled"
+     },
+     {
+      "id": "steam",
+      "kind": "curve",
+      "points": [
+       [
+        33,
+        22
+       ],
+       [
+        30,
+        17
+       ],
+       [
+        36,
+        12
+       ],
+       [
+        33,
+        6
+       ]
+      ],
+      "look": "thick",
+      "lit": true
+     },
+     {
+      "id": "ring",
+      "kind": "curve",
+      "points": [
+       [
+        70,
+        10
+       ],
+       [
+        82,
+        14
+       ],
+       [
+        78,
+        26
+       ],
+       [
+        66,
+        22
+       ],
+       [
+        70,
+        10
+       ]
+      ],
+      "look": "dashed"
+     },
+     {
+      "id": "way",
+      "kind": "arrow",
+      "points": [
+       [
+        46,
+        34
+       ],
+       [
+        70,
+        40
+       ],
+       [
+        96,
+        34
+       ]
+      ],
+      "label": "to the customer"
+     },
+     {
+      "id": "home",
+      "kind": "dot",
+      "points": [
+       [
+        100,
+        34
+       ]
+      ],
+      "label": "the door"
+     },
+     {
+      "id": "words",
+      "kind": "text",
+      "points": [
+       [
+        125,
+        50
+       ]
+      ],
+      "label": "one mug an order"
+     },
+     {
+      "id": "old",
+      "kind": "box",
+      "points": [
+       [
+        118,
+        8
+       ],
+       [
+        150,
+        22
+       ]
+      ],
+      "label": "the old way",
+      "look": "faint"
+     },
+     {
+      "id": "turn",
+      "kind": "arc",
+      "points": [
+       [
+        125,
+        36
+       ],
+       [
+        135,
+        36
+       ],
+       [
+        125,
+        44
+       ]
+      ],
+      "look": "thick"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is what sketch can show when it says more than usual.",
+   "scene": {
+    "type": "sketch",
+    "title": "A mug on its way",
+    "why": "space shows places and sizes but no curves; flow shows arrows but no shape of its own.",
+    "shapes": [
+     {
+      "id": "shelf",
+      "kind": "polygon",
+      "points": [
+       [
+        6,
+        50
+       ],
+       [
+        60,
+        50
+       ],
+       [
+        54,
+        57
+       ],
+       [
+        12,
+        57
+       ]
+      ],
+      "label": "the shelf",
+      "look": "solid"
+     },
+     {
+      "id": "mug",
+      "kind": "circle",
+      "points": [
+       [
+        83,
+        34
+       ],
+       [
+        93,
+        34
+       ]
+      ],
+      "label": "the mug",
+      "look": "filled",
+      "lit": true
+     },
+     {
+      "id": "steam",
+      "kind": "curve",
+      "points": [
+       [
+        33,
+        22
+       ],
+       [
+        30,
+        17
+       ],
+       [
+        36,
+        12
+       ],
+       [
+        33,
+        6
+       ]
+      ],
+      "look": "thick"
+     },
+     {
+      "id": "way",
+      "kind": "arrow",
+      "points": [
+       [
+        46,
+        34
+       ],
+       [
+        70,
+        40
+       ],
+       [
+        96,
+        34
+       ]
+      ],
+      "look": "faint"
+     },
+     {
+      "id": "home",
+      "kind": "dot",
+      "points": [
+       [
+        100,
+        34
+       ]
+      ],
+      "label": "the door"
+     },
+     {
+      "id": "words",
+      "kind": "text",
+      "points": [
+       [
+        125,
+        50
+       ]
+      ],
+      "label": "one mug an order"
+     },
+     {
+      "id": "old",
+      "kind": "box",
+      "points": [
+       [
+        118,
+        8
+       ],
+       [
+        150,
+        22
+       ]
+      ],
+      "label": "the old way"
+     },
+     {
+      "id": "turn",
+      "kind": "arc",
+      "points": [
+       [
+        125,
+        36
+       ],
+       [
+        125,
+        26
+       ],
+       [
+        135,
+        36
+       ]
+      ],
+      "look": "thick"
+     },
+     {
+      "id": "new",
+      "kind": "line",
+      "points": [
+       [
+        70,
+        57
+       ],
+       [
+        150,
+        57
+       ]
+      ],
+      "label": "the floor",
+      "look": "solid"
+     }
+    ]
+   },
+   "general": true
+  },
+  {
+   "say": "This is what query can show when it says more than usual.",
+   "scene": {
+    "type": "query",
+    "query": "DELETE FROM carts WHERE age > 30",
+    "columns": [
+     "user",
+     "items",
+     "age"
+    ],
+    "rows": [
+     [
+      "7",
+      "mug",
+      "3"
+     ],
+     [
+      "8",
+      "pen",
+      "45"
+     ],
+     [
+      "9",
+      "",
+      "31"
+     ]
+    ],
+    "takes": [
+     2,
+     3
+    ],
+    "does": "deletes"
+   },
+   "general": true
+  },
+  {
+   "say": "This is what query can show when it says more than usual.",
+   "scene": {
+    "type": "query",
+    "query": "UPDATE carts SET items = 0 WHERE age > 30",
+    "columns": [
+     "user",
+     "items",
+     "age"
+    ],
+    "rows": [
+     [
+      "7",
+      "mug",
+      "3"
+     ],
+     [
+      "8",
+      "pen",
+      "45"
+     ],
+     [
+      "9",
+      "",
+      "31"
+     ]
+    ],
+    "takes": [
+     2,
+     3
+    ],
+    "does": "changes"
+   },
+   "general": true
+  },
+  {
+   "say": "This is what screen can show when it says more than usual.",
+   "scene": {
+    "type": "screen",
+    "title": "The order",
+    "items": [
+     {
+      "id": "head",
+      "kind": "heading",
+      "label": "Your order",
+      "x": 5,
+      "y": 4,
+      "w": 50,
+      "h": 12
+     },
+     {
+      "id": "back",
+      "kind": "icon",
+      "label": "←",
+      "x": 90,
+      "y": 4,
+      "w": 6,
+      "h": 10
+     },
+     {
+      "id": "photo",
+      "kind": "picture",
+      "label": "a mug",
+      "x": 5,
+      "y": 22,
+      "w": 28,
+      "h": 40
+     },
+     {
+      "id": "about",
+      "kind": "text",
+      "label": "One mug, 8 each",
+      "x": 38,
+      "y": 22,
+      "w": 50,
+      "h": 10
+     },
+     {
+      "id": "name",
+      "kind": "field",
+      "label": "Your name",
+      "x": 38,
+      "y": 40,
+      "w": 50,
+      "h": 12,
+      "does": "read as user",
+      "file": "src/orders/create.js",
+      "line": 6
+     },
+     {
+      "id": "send",
+      "kind": "button",
+      "label": "Order",
+      "x": 70,
+      "y": 74,
+      "w": 25,
+      "h": 14,
+      "does": "POST /orders",
+      "file": "src/routes.js",
+      "line": 6
+     }
+    ],
+    "press": "send"
+   },
+   "general": true
+  }
+ ]
+}

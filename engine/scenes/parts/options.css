@@ -1,0 +1,73 @@
+.options {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.options .option {
+    position: relative;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 72px;
+    padding: 12px 28px;
+    font-size: 28px;
+    line-height: 36px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+}
+.options button.option {
+    cursor: pointer;
+}
+.options button.option:hover,
+.options button.option:focus-visible {
+    border-color: var(--accent);
+}
+.options [data-wrong="true"] {
+    border-color: var(--ink-dim);
+    color: var(--ink-muted);
+    text-decoration: line-through;
+}
+.options .light {
+    position: absolute;
+    inset: -1px;
+    border-radius: 12px;
+    background: var(--lit);
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+.options .letter,
+.options .words {
+    position: relative;
+}
+.options .letter {
+    flex: none;
+    font: 500 24px var(--mono);
+    color: var(--accent);
+}
+/* Beside code there is a third of the width: the same options, smaller. */
+.options[data-look] {
+    gap: 12px;
+}
+.options[data-look] .option {
+    gap: 18px;
+    min-height: 60px;
+    padding: 10px 22px;
+    font-size: 24px;
+    line-height: 32px;
+}
+.options[data-look] .letter {
+    font-size: 24px;
+}
+.options[data-look="code"] .words {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-variant-ligatures: none;
+    white-space: pre;
+}

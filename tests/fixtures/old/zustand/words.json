@@ -1,0 +1,54 @@
+[
+ {
+  "scene": "title",
+  "words": "When it renders When does a component render? What set state really does New on the outside, old on the inside Who is told, and who renders The selector that never stops matters every day is a different one: when does a component render again?"
+ },
+ {
+  "scene": "annotate",
+  "words": "When it renders · When does a component render? src/vanilla.ts 66 const setState : StoreApi<TState>[ 'setState' ] = (partial, replace) => { 67 // TODO: Remove type assertion once https://github.com/microsoft/TypeScript/issues/37663 is resolved 68 // https://github.com/microsoft/TypeScript/issues/37663#issuecomment-759728342 69 const nextState = 70 typeof partial === 'function' 71 ? (partial as (state: TState) => TState)(state) 72 : partial 1 73 if (!Object. is (nextState, state)) { 74 const previousState = state 75 state = 76 (replace ?? (typeof nextState !== 'object' || nextState === null)) 77 ? (nextState as TState) 2 78 : Object. assign ({}, state, nextState) 3 79 listeners. forEach ((listener) => listener (state, previousState)) 80 } 1 the same object: nothing happened 2 a new object, with the old and the new fields 3 everybody is told, at once listener. There is no queue and no schedule."
+ },
+ {
+  "scene": "runs",
+  "words": "When it renders · When does a component render? src/vanilla.ts 69 const nextState = 70 typeof partial === 'function' 71 ? (partial as (state: TState) => TState)(state) 72 : partial 73 if (!Object. is (nextState, state)) { 74 const previousState = state 75 state = 76 (replace ?? (typeof nextState !== 'object' || nextState === null)) 77 ? (nextState as TState) 78 : Object. assign ({}, state, nextState) 79 listeners. forEach ((listener) => listener (state, previousState)) 80 } The same object Nobody is told A new object Every listener is called same object, so nothing is merged and nobody is told. Your data has changed, and the screen has not."
+ },
+ {
+  "scene": "holders",
+  "words": "When it renders · When does a component render? the state before no longer needed the state now bears 1 kept alive bears 2 the fish object shared by 2 are new, and the fish are the same object as before."
+ },
+ {
+  "scene": "journey",
+  "words": "When it renders · When does a component render? before bears 1 fish { red: 2, blue: 5 } what you set fish { red: 3 } after where did the blue ones go? bears 1 fish { red: 3 } of that object are gone."
+ },
+ {
+  "scene": "code",
+  "words": "When it renders · When does a component render? src/react.ts 25 26 export function useStore <TState, StateSlice>( 27 api: ReadonlyStoreApi<TState>, 28 selector : (state: TState) => StateSlice = identity as any, 29 ) { 30 const slice = React. useSyncExternalStore ( 31 api.subscribe, 32 React. useCallback (() => selector (api. getState ()), [api, selector]), 33 () => selector (api. getInitialState ()), 34 ) 35 React. useDebugValue (slice) 36 return slice 37 } 38 39 export type UseBoundStore<S extends ReadonlyStoreApi<unknown>> = { slice of the state. React compares the slices, and renders only when they differ."
+ },
+ {
+  "scene": "table",
+  "words": "When it renders · When does a component render? Component Its slice Before After Renders Counter s.bears 1 2 yes Pond s.fish the fish object the same object no Label s.bears > 0 true true no Debug all of it the old object a new object always value as before, and does nothing."
+ },
+ {
+  "scene": "cycle",
+  "words": "When it renders · When does a component render? React asks a list is built it differs React renders itself. React asks, gets something new, renders, and asks again."
+ },
+ {
+  "scene": "code",
+  "words": "When it renders · When does a component render? src/react/shallow.ts 1 import React from 'react' 2 import { shallow } from '../vanilla/shallow.ts' 3 4 export function useShallow <S, U>( selector : (state: S) => U): (state: S) => U { 5 const prev = React. useRef <U>(undefined) 6 return (state) => { 7 const next = selector (state) 8 return shallow (prev.current, next) 9 ? (prev.current as U) 10 : (prev.current = next) 11 } 12 } the old object back. For React, nothing has changed."
+ },
+ {
+  "scene": "code",
+  "words": "When it renders · When does a component render? src/vanilla/shallow.ts 16 const mapA = valueA instanceof Map ? valueA : new Map (valueA. entries ()) 17 const mapB = valueB instanceof Map ? valueB : new Map (valueB. entries ()) 18 if (mapA.size !== mapB.size) { 19 return false 20 } 21 for ( const [key, value] of mapA) { 22 if (!mapB. has (key) || !Object. is (value, mapB. get (key))) { 23 return false 24 } 25 } 26 return true 27 } 28 29 // Ordered iterables 30 const compareIterables = ( one level deep, exactly as deep as the merge."
+ },
+ {
+  "scene": "lanes",
+  "words": "When it renders · When does a component render? two is used one is thrown away reading one version 1, slow reading two version 2 a second reading starts before the first is done, the slow answer must not win."
+ },
+ {
+  "scene": "code",
+  "words": "When it renders · When does a component render? src/middleware/persist.ts 281 } 282 } 283 return [false, undefined] as const 284 }) 285 . then ((migrationResult) => { 286 // Abort if a newer hydration has started 287 if (currentVersion !== hydrationVersion) { 288 return 289 } 290 const [migrated, migratedState] = migrationResult 291 stateFromStorage = options. merge ( 292 migratedState as S, 293 get () ?? configResult, 294 ) 295 whether its number is still the last. If not, it goes home."
+ },
+ {
+  "scene": "summary",
+  "words": "When it renders · When does a component render? To keep 1 Give back a new object, never a changed one 2 The merge is one level deep 3 Everybody is asked, few render 4 A new list each time needs useShallow src/vanilla.ts src/react.ts src/react/shallow.ts different means a different object, not different content."
+ }
+]

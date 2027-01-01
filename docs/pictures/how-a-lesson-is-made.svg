@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 664" role="img" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Seven steps from a repository to a lesson: survey, map, plan, lesson, check, review, build. Errors found by the check or the review go back to the lesson.</title>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b5aea0"/></marker><marker id="t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#ffc46b"/></marker><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8fbdf5"/></marker><marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9ad29a"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f0907c"/></marker><radialGradient id="glow"><stop offset="0" stop-color="#ffc46b" stop-opacity=".20"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="664" rx="22" fill="#1a1815"/>
+<ellipse cx="1030" cy="300" rx="260" ry="280" fill="url(#glow)"/>
+<rect x="40" y="40" width="250" height="228" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="40" y="56" width="4" height="32" rx="2" fill="#ffc46b"/>
+<circle cx="72" cy="72" r="16" fill="#ffc46b" stroke="none" stroke-width="0"/><text x="72" y="78.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">1</text>
+<text x="98" y="79" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Survey</text>
+<text x="60" y="224" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">collects the facts</text>
+<text x="60" y="251" font-size="16" fill="#ffc46b" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">facts/</text>
+<rect x="330" y="40" width="250" height="228" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="330" y="56" width="4" height="32" rx="2" fill="#8fbdf5"/>
+<circle cx="362" cy="72" r="16" fill="#8fbdf5" stroke="none" stroke-width="0"/><text x="362" y="78.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">2</text>
+<text x="388" y="79" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Map</text>
+<text x="350" y="224" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">project structure</text>
+<text x="350" y="251" font-size="16" fill="#8fbdf5" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">map.json</text>
+<rect x="620" y="40" width="250" height="228" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="620" y="56" width="4" height="32" rx="2" fill="#8fbdf5"/>
+<circle cx="652" cy="72" r="16" fill="#8fbdf5" stroke="none" stroke-width="0"/><text x="652" y="78.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">3</text>
+<text x="678" y="79" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Plan</text>
+<text x="640" y="224" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">you choose the lessons</text>
+<text x="640" y="251" font-size="16" fill="#8fbdf5" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">programme.json</text>
+<rect x="910" y="40" width="250" height="228" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="910" y="56" width="4" height="32" rx="2" fill="#8fbdf5"/>
+<circle cx="942" cy="72" r="16" fill="#8fbdf5" stroke="none" stroke-width="0"/><text x="942" y="78.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">4</text>
+<text x="968" y="79" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Lesson</text>
+<text x="930" y="224" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">narration and scenes</text>
+<text x="930" y="251" font-size="16" fill="#8fbdf5" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">lessons/</text>
+<rect x="910" y="362" width="250" height="228" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="910" y="378" width="4" height="32" rx="2" fill="#ffc46b"/>
+<circle cx="942" cy="394" r="16" fill="#ffc46b" stroke="none" stroke-width="0"/><text x="942" y="400.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">5</text>
+<text x="968" y="401" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Check</text>
+<text x="930" y="546" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">do the lines exist?</text>
+<text x="930" y="573" font-size="16" fill="#ffc46b" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">lecture check</text>
+<rect x="620" y="362" width="250" height="228" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="620" y="378" width="4" height="32" rx="2" fill="#8fbdf5"/>
+<circle cx="652" cy="394" r="16" fill="#8fbdf5" stroke="none" stroke-width="0"/><text x="652" y="400.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">6</text>
+<text x="678" y="401" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Review</text>
+<text x="640" y="546" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">is it true?</text>
+<text x="640" y="573" font-size="16" fill="#8fbdf5" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">a second agent</text>
+<rect x="330" y="362" width="250" height="228" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="330" y="378" width="4" height="32" rx="2" fill="#ffc46b"/>
+<circle cx="362" cy="394" r="16" fill="#ffc46b" stroke="none" stroke-width="0"/><text x="362" y="400.5" font-size="18" fill="#1a1815" font-weight="700" text-anchor="middle">7</text>
+<text x="388" y="401" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Build</text>
+<text x="350" y="546" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">voice and film</text>
+<text x="350" y="573" font-size="16" fill="#ffc46b" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">versions/</text>
+<rect x="40" y="362" width="250" height="228" rx="12" fill="#26221e" stroke="#3d3831" stroke-width="1.5" />
+<rect x="40" y="378" width="4" height="32" rx="2" fill="#9ad29a"/>
+
+<text x="62" y="401" font-size="22" fill="#f4f0e6" font-weight="650" text-anchor="start">Watch</text>
+<text x="60" y="546" font-size="17" fill="#b5aea0" font-weight="400" text-anchor="start">the lesson is ready</text>
+<text x="60" y="573" font-size="16" fill="#9ad29a" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">on the page</text>
+<path d="M62 110 h9 l-4.500 6z" stroke="#ffc46b" stroke-width="1" fill="#ffc46b" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="78" y="109" width="70" height="7" rx="3.5" fill="#ffc46b" opacity="1"/>
+
+<rect x="96" y="127" width="96" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+
+<rect x="96" y="145" width="78" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+
+<rect x="114" y="163" width="60" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<path d="M62 182 h9 l-4.500 6z" stroke="#ffc46b" stroke-width="1" fill="#ffc46b" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="78" y="181" width="84" height="7" rx="3.5" fill="#ffc46b" opacity="1"/>
+<path d="M406 128 H450 M500 128 V166 M406 140 L452 172" stroke="#8fbdf5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="350" y="112" width="66" height="30" rx="7" fill="#14120f" stroke="#8fbdf5" stroke-width="1.5" /><rect x="362" y="124" width="40" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<rect x="452" y="112" width="96" height="30" rx="7" fill="#14120f" stroke="#8fbdf5" stroke-width="1.5" /><rect x="464" y="124" width="70" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<rect x="452" y="162" width="96" height="30" rx="7" fill="#14120f" stroke="#8fbdf5" stroke-width="1.5" /><rect x="464" y="174" width="70" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<rect x="640" y="104" width="210" height="25" rx="6" fill="#14120f" stroke="#9ad29a" stroke-width="1.5" />
+<circle cx="656" cy="116.5" r="8" fill="#9ad29a" stroke="none" stroke-width="0"/><path d="M652.4 116.5 l2.64 3.04 l4.8 -6.0" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="674" y="113" width="120" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<rect x="640" y="135" width="210" height="25" rx="6" fill="#14120f" stroke="#9ad29a" stroke-width="1.5" />
+<circle cx="656" cy="147.5" r="8" fill="#9ad29a" stroke="none" stroke-width="0"/><path d="M652.4 147.5 l2.64 3.04 l4.8 -6.0" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="674" y="144" width="92" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<rect x="640" y="166" width="210" height="25" rx="6" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<circle cx="656" cy="178.5" r="7" fill="none" stroke="#5c564c" stroke-width="2"/>
+<rect x="674" y="175" width="132" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<rect x="930" y="104" width="210" height="90" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="952" y="116" width="90" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="940" y="127" width="182" height="19" rx="4" fill="#4a3a20" stroke="none" stroke-width="0" /><rect x="940" y="127" width="4" height="19" rx="2" fill="#ffc46b"/><rect x="966" y="133" width="130" height="7" rx="3.5" fill="#ffc46b" opacity="1"/><rect x="966" y="150" width="112" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="980" y="167" width="76" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="972" y="182" width="126" height="5" rx="2.5" fill="#f4f0e6" opacity="1"/>
+<rect x="930" y="426" width="210" height="90" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<text x="944" y="452" font-size="15" fill="#b5aea0" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">15</text>
+<rect x="972" y="443" width="104" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<circle cx="1118" cy="446" r="9" fill="#ffc46b" stroke="none" stroke-width="0"/><path d="M1113.95 446 l2.97 3.42 l5.3999999999999995 -6.75" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="944" y="478" font-size="15" fill="#b5aea0" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">17</text>
+<rect x="972" y="469" width="82" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<circle cx="1118" cy="472" r="9" fill="#ffc46b" stroke="none" stroke-width="0"/><path d="M1113.95 472 l2.97 3.42 l5.3999999999999995 -6.75" stroke="#1a1815" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="944" y="504" font-size="15" fill="#b5aea0" font-weight="400" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace">19</text>
+<rect x="972" y="495" width="116" height="7" rx="3.5" fill="#f0907c" opacity="1"/>
+<path d="M1112 492 l12 12 m0 -12 l-12 12" stroke="#f0907c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="640" y="426" width="98" height="90" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="752" y="426" width="98" height="90" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="652" y="444" width="70" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<rect x="652" y="462" width="56" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<rect x="652" y="480" width="64" height="7" rx="3.5" fill="#f4f0e6" opacity="1"/>
+<rect x="756" y="457" width="90" height="19" rx="4" fill="#4a3a20" stroke="none" stroke-width="0" /><rect x="766" y="446" width="40" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="766" y="463" width="62" height="7" rx="3.5" fill="#ffc46b" opacity="1"/><rect x="766" y="480" width="34" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="766" y="497" width="48" height="7" rx="3.5" fill="#5c564c" opacity="1"/>
+<path d="M724 466 C742 466 738 466 756 466" stroke="#8fbdf5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="724" cy="466" r="4" fill="#8fbdf5" stroke="none" stroke-width="0"/>
+<rect x="352" y="443" width="4" height="26" rx="2" fill="#ffc46b"/><rect x="360" y="445" width="4" height="22" rx="2" fill="#ffc46b"/><rect x="368" y="449" width="4" height="14" rx="2" fill="#ffc46b"/><rect x="376" y="435" width="4" height="42" rx="2" fill="#ffc46b"/><rect x="384" y="452" width="4" height="8" rx="2" fill="#ffc46b"/><rect x="392" y="442" width="4" height="28" rx="2" fill="#ffc46b"/><rect x="400" y="434" width="4" height="44" rx="2" fill="#ffc46b"/><rect x="408" y="450" width="4" height="12" rx="2" fill="#ffc46b"/><rect x="416" y="441" width="4" height="30" rx="2" fill="#ffc46b"/><rect x="424" y="440" width="4" height="32" rx="2" fill="#ffc46b"/><rect x="432" y="451" width="4" height="10" rx="2" fill="#ffc46b"/><rect x="440" y="444" width="4" height="24" rx="2" fill="#ffc46b"/><rect x="448" y="438" width="4" height="36" rx="2" fill="#ffc46b"/><rect x="456" y="443" width="4" height="26" rx="2" fill="#ffc46b"/><rect x="464" y="437" width="4" height="38" rx="2" fill="#ffc46b"/><rect x="472" y="449" width="4" height="14" rx="2" fill="#ffc46b"/><rect x="480" y="447" width="4" height="18" rx="2" fill="#ffc46b"/><rect x="488" y="450" width="4" height="12" rx="2" fill="#ffc46b"/><rect x="496" y="442" width="4" height="28" rx="2" fill="#ffc46b"/><rect x="504" y="434" width="4" height="44" rx="2" fill="#ffc46b"/><rect x="512" y="440" width="4" height="32" rx="2" fill="#ffc46b"/><rect x="520" y="437" width="4" height="38" rx="2" fill="#ffc46b"/><rect x="528" y="444" width="4" height="24" rx="2" fill="#ffc46b"/><rect x="536" y="437" width="4" height="38" rx="2" fill="#ffc46b"/><rect x="544" y="450" width="4" height="12" rx="2" fill="#ffc46b"/>
+<rect x="350" y="486" width="48" height="30" rx="5" fill="#14120f" stroke="#3d3831" stroke-width="1.5" /><rect x="358" y="498" width="30" height="5" rx="2.5" fill="#5c564c" opacity="1"/>
+<rect x="404" y="486" width="48" height="30" rx="5" fill="#14120f" stroke="#ffc46b" stroke-width="1.5" /><rect x="412" y="498" width="26" height="5" rx="2.5" fill="#ffc46b" opacity="1"/>
+<rect x="458" y="486" width="48" height="30" rx="5" fill="#14120f" stroke="#3d3831" stroke-width="1.5" /><rect x="466" y="498" width="22" height="5" rx="2.5" fill="#5c564c" opacity="1"/>
+<rect x="512" y="486" width="48" height="30" rx="5" fill="#14120f" stroke="#3d3831" stroke-width="1.5" /><rect x="520" y="498" width="18" height="5" rx="2.5" fill="#5c564c" opacity="1"/>
+<rect x="60" y="426" width="210" height="90" rx="8" fill="#14120f" stroke="#3d3831" stroke-width="1.5" />
+<rect x="82" y="438" width="90" height="7" rx="3.5" fill="#5c564c" opacity="1"/><rect x="70" y="449" width="172" height="19" rx="4" fill="#4a3a20" stroke="none" stroke-width="0" /><rect x="70" y="449" width="4" height="19" rx="2" fill="#ffc46b"/><rect x="96" y="455" width="120" height="7" rx="3.5" fill="#ffc46b" opacity="1"/>
+<circle cx="165" cy="484" r="17" fill="#ffc46b" stroke="none" stroke-width="0"/>
+<path d="M160 475 L174 484 L160 493Z" fill="#1a1815"/>
+<path d="M294 147 H324" stroke="#b5aea0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M584 147 H614" stroke="#b5aea0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M874 147 H904" stroke="#b5aea0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M1100 272 V356" stroke="#b5aea0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M906 469 H876" stroke="#b5aea0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M616 469 H586" stroke="#b5aea0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M326 469 H296" stroke="#b5aea0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M1020 358 V276" stroke="#f0907c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="7 7"/>
+<text x="1010" y="324" font-size="17" fill="#f0907c" font-weight="400" text-anchor="end">errors</text>
+<path d="M750 358 V330 Q750 316 764 316 H926 Q940 316 940 302 V276" stroke="#f0907c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#b)" stroke-dasharray="7 7"/>
+<text x="770" y="342" font-size="17" fill="#f0907c" font-weight="400" text-anchor="start">errors</text>
+<circle cx="50" cy="632" r="8" fill="#ffc46b" stroke="none" stroke-width="0"/>
+<text x="66" y="638" font-size="18" fill="#b5aea0" font-weight="400" text-anchor="start">the tool</text>
+<circle cx="180" cy="632" r="8" fill="#8fbdf5" stroke="none" stroke-width="0"/>
+<text x="196" y="638" font-size="18" fill="#b5aea0" font-weight="400" text-anchor="start">an agent</text>
+<circle cx="310" cy="632" r="8" fill="#9ad29a" stroke="none" stroke-width="0"/>
+<text x="326" y="638" font-size="18" fill="#b5aea0" font-weight="400" text-anchor="start">you</text>
+</svg>

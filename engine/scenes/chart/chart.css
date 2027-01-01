@@ -1,0 +1,48 @@
+.chart .bars {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.chart .eyebrow {
+    font: var(--font-title);
+    height: var(--space-head);
+    white-space: nowrap;
+}
+.chart .bar-row {
+    position: relative;
+    height: 64px;
+    white-space: nowrap;
+}
+.chart .name {
+    font: var(--font-name);
+    position: absolute;
+    left: 0;
+    text-align: right;
+}
+/* A bar that is not the one spoken about is grey; the colour lies on it and is faded in and out. */
+.chart .fill {
+    position: absolute;
+    top: 14px;
+    height: 36px;
+    overflow: hidden;
+    border-radius: 0 6px 6px 0;
+    background: var(--ink-dim);
+}
+.chart .lit {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+}
+.chart .start {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--rule);
+}
+.chart .value {
+    font: var(--font-value);
+    position: absolute;
+    font-variant-ligatures: none;
+    font-variant-numeric: tabular-nums;
+}

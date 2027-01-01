@@ -1,0 +1,44 @@
+.table {
+    display: flex;
+    align-items: center;
+}
+.table table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: var(--panel);
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--rule);
+}
+.table th,
+.table td {
+    font: var(--font-cell);
+    padding: var(--space-ends) var(--space-sides);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.table th {
+    font: var(--font-head);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    box-shadow: inset 0 -1px 0 var(--rule);
+}
+.table tr + tr td {
+    box-shadow: inset 0 1px 0 var(--rule);
+}
+/* The light of a marked row lies behind all its cells; it is drawn from the first. */
+.table tr {
+    position: relative;
+}
+.table .light {
+    position: absolute;
+    inset: 4px 10px;
+    border-radius: 8px;
+    background: var(--lit);
+    box-shadow: inset 4px 0 0 var(--accent);
+}
+.table .cell {
+    position: relative;
+}

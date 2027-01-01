@@ -1,0 +1,90 @@
+# `dev` is where the work is done, `main` is what everybody has. A tag on `dev`, v1.2.3, makes a release: after the tests
+# the image is published, and only then does `main` move to that commit.
+name: Check and release
+
+on:
+    push:
+        branches: [dev]
+        tags: ['v*']
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: check-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+    # Compose names the image after the project: the one built here is the one it runs.
+    COMPOSE_PROJECT_NAME: repo-lecture
+
+jobs:
+    # Only a push fills the cache, for itself and for the pull requests, which build from it in each part of the check.
+    image:
+        if: github.event_name == 'push'
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  context: .
+                  cache-from: type=gha
+                  cache-to: type=gha
+
+    check:
+        needs: image
+        # In a pull request `image` is skipped, and without this line the check would be too.
+        if: ${{ !cancelled() && (needs.image.result == 'success' || needs.image.result == 'skipped') }}
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        strategy:
+            fail-fast: false
+            matrix:
+                # Together these are `npm run check`. The tests that need the speech model skip themselves: it is not downloaded here.
+                part: [lint, test:files, test:alone, test:browser]
+        name: ${{ matrix.part }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  context: .
+                  load: true
+                  tags: repo-lecture-app
+                  cache-from: type=gha
+            - name: Give the container the user of the runner, and a folder for courses that belongs to it
+              run: |
+                  printf 'UID=%s\nGID=%s\n' "$(id -u)" "$(id -g)" > .env
+                  mkdir courses
+            - run: docker compose run --rm -T --no-deps app npm run ${{ matrix.part }}
+
+    publish:
+        needs: check
+        if: github.ref_type == 'tag'
+        permissions:
+            contents: read
+            packages: write
+        uses: ./.github/workflows/publish-image.yml
+
+    release:
+        needs: publish
+        permissions:
+            contents: write
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+            # Without force: a tag on a commit that does not follow the last release is refused.
+            - run: git push origin "$GITHUB_SHA:refs/heads/main"
+            - run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+              env:
+                  GH_TOKEN: ${{ github.token }}

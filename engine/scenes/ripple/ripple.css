@@ -1,0 +1,82 @@
+.ripple {
+    position: absolute;
+    inset: 0;
+}
+.ripple svg {
+    position: absolute;
+    inset: 0;
+}
+.ripple path {
+    fill: none;
+    stroke: var(--ink-dim);
+    stroke-width: 3;
+}
+.ripple path[data-lit="true"] {
+    stroke: var(--accent);
+    stroke-width: 5;
+}
+.ripple .card {
+    font: var(--font-change);
+    position: absolute;
+    left: 0;
+    box-sizing: border-box;
+    padding: 24px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: var(--lit);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+}
+.ripple .one {
+    position: absolute;
+    right: 0;
+    box-sizing: border-box;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: var(--space-named) var(--space-valued) 44px var(--space-valued) 1fr;
+    align-items: center;
+    white-space: nowrap;
+    background: var(--panel);
+    border: 2px solid var(--rule);
+    border-radius: 14px;
+}
+.ripple .one[data-lit="true"] {
+    background: var(--lit);
+    border-color: var(--accent);
+}
+.ripple .one b {
+    font: var(--font-name);
+}
+.ripple small {
+    font: var(--font-note);
+    display: block;
+    color: var(--ink-muted);
+}
+.ripple code {
+    font: var(--font-value);
+}
+.ripple i {
+    font-size: 26px;
+    font-style: normal;
+    color: var(--ink-muted);
+}
+.ripple .one span {
+    font: var(--font-does);
+    grid-column: -2;
+    justify-self: end;
+}
+.ripple .one:not([data-lit="true"]) span {
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+.ripple .one[data-lit="true"] span {
+    color: var(--accent);
+}
+.ripple p {
+    font: var(--font-total);
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+}

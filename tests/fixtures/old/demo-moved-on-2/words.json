@@ -1,0 +1,238 @@
+[
+ {
+  "scene": "title",
+  "words": "Orders One picture after another of the same kind, 2 One handler, four steps What stops an empty cart When the money is taken This is what title can show when it says more than usual."
+ },
+ {
+  "scene": "screen",
+  "words": "Orders · One picture after another of the same kind, 2 The cart a sketch, drawn from the code Your cart 1 mug Order 1 1 POST /orders src/routes.js : 6 This is screen, moved on to another state."
+ },
+ {
+  "scene": "screen",
+  "words": "Orders · One picture after another of the same kind, 2 The cart a sketch, drawn from the code Your cart 1 mug Order 1 1 POST /orders src/routes.js : 6 This is screen, moved on to another state."
+ },
+ {
+  "scene": "screen",
+  "words": "Orders · One picture after another of the same kind, 2 The cart a sketch, drawn from the code Your cart 1 mug Order 1 1 POST /orders src/routes.js : 6 This is screen, moved on to another state."
+ },
+ {
+  "scene": "flow",
+  "words": "Orders · One picture after another of the same kind, 2 createOrder src/orders/create.js This is flow, moved on to another state."
+ },
+ {
+  "scene": "flow",
+  "words": "Orders · One picture after another of the same kind, 2 find create createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js This is flow, moved on to another state."
+ },
+ {
+  "scene": "flow",
+  "words": "Orders · One picture after another of the same kind, 2 find create charge createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js one payments src/payments.js This is flow, moved on to another state."
+ },
+ {
+  "scene": "flow",
+  "words": "Orders · One picture after another of the same kind, 2 find create charge createOrder src/orders/create.js carts src/carts.js orders src/orders/store.js two payments src/payments.js This is flow, moved on to another state."
+ },
+ {
+  "scene": "table",
+  "words": "Orders · One picture after another of the same kind, 2 Status Meaning Sent when 201 Created The order was made and paid 422 Cannot be carried out The cart is empty This is table, moved on to another state."
+ },
+ {
+  "scene": "table",
+  "words": "Orders · One picture after another of the same kind, 2 Status Meaning Sent when 201 Created The order was made and paid 422 Cannot be carried out The cart is empty This is table, moved on to another state."
+ },
+ {
+  "scene": "table",
+  "words": "Orders · One picture after another of the same kind, 2 Status Meaning Sent when 201 Created The order was made and paid 422 Cannot be carried out The cart is empty This is table, moved on to another state."
+ },
+ {
+  "scene": "table",
+  "words": "Orders · One picture after another of the same kind, 2 Status Meaning Sent when 201 Created The order was made and paid 422 Cannot be carried out The cart is empty This is table, moved on to another state."
+ },
+ {
+  "scene": "align",
+  "words": "Orders · One picture after another of the same kind, 2 what was typed 7 long a mug = 2 the address 9 long a%20mug = 2 the parts 9 long name count A space takes three characters in an address. This is align, moved on to another state."
+ },
+ {
+  "scene": "align",
+  "words": "Orders · One picture after another of the same kind, 2 what was typed 7 long a mug = 2 the address 9 long a%20mug = 2 the parts 9 long name count A space takes three characters in an address. This is align, moved on to another state."
+ },
+ {
+  "scene": "align",
+  "words": "Orders · One picture after another of the same kind, 2 what was typed 7 long a mug = 2 the address 9 long a%20mug = 2 the parts 9 long name count Another note. This is align, moved on to another state."
+ },
+ {
+  "scene": "matrix",
+  "words": "Orders · One picture after another of the same kind, 2 What each request needs routes carts store payments a new order an empty cart What breaks one of these two breaks every request. This is matrix, moved on to another state."
+ },
+ {
+  "scene": "matrix",
+  "words": "Orders · One picture after another of the same kind, 2 What each request needs routes carts store payments a new order an empty cart In every row: routes, carts What breaks one of these two breaks every request. This is matrix, moved on to another state."
+ },
+ {
+  "scene": "matrix",
+  "words": "Orders · One picture after another of the same kind, 2 What each request needs routes carts store payments a new order an empty cart In every row: routes, carts This is matrix, moved on to another state."
+ },
+ {
+  "scene": "matrix",
+  "words": "Orders · One picture after another of the same kind, 2 What each request needs routes carts store payments a new order an empty cart In every row: routes, carts What breaks one of these two breaks every request. This is matrix, moved on to another state."
+ },
+ {
+  "scene": "cells",
+  "words": "Orders · One picture after another of the same kind, 2 Orders waiting to be charged 0 1 2 #7 #8 #9 next last A new order goes to the end; the one that waits longest is charged next. This is cells, moved on to another state."
+ },
+ {
+  "scene": "cells",
+  "words": "Orders · One picture after another of the same kind, 2 Orders waiting to be charged 1 2 3 4 #8 #9 #10 #8 next last i A new order goes to the end; the one that waits longest is charged next. This is cells, moved on to another state."
+ },
+ {
+  "scene": "cells",
+  "words": "Orders · One picture after another of the same kind, 2 Orders waiting to be charged 1 2 #8 A new order goes to the end; the one that waits longest is charged next. This is cells, moved on to another state."
+ },
+ {
+  "scene": "cells",
+  "words": "Orders · One picture after another of the same kind, 2 Two copies old 0 1 one a b two a end the same up to here These are two copies of the same list."
+ },
+ {
+  "scene": "cells",
+  "words": "Orders · One picture after another of the same kind, 2 Two copies old 0 1 2 two a c d one a c three c end and now up to here These are three copies of the same list."
+ },
+ {
+  "scene": "hierarchy",
+  "words": "Orders · One picture after another of the same kind, 2 What the shop sells everything kitchen mugs 12 of them plates 8 of them paper A mug is found from the top, one choice at a time. This is hierarchy, moved on to another state."
+ },
+ {
+  "scene": "hierarchy",
+  "words": "Orders · One picture after another of the same kind, 2 What the shop sells everything kitchen mugs 12 of them cards cups small The tree is another one now. This is hierarchy, moved on to another state."
+ },
+ {
+  "scene": "space",
+  "words": "Orders · One picture after another of the same kind, 2 A mug on the shelf of the shop the shelf a mug 30 cm This is space, moved on to another state."
+ },
+ {
+  "scene": "space",
+  "words": "Orders · One picture after another of the same kind, 2 A mug on the shelf of the shop the shelf a mug a pen 30 cm down This is space, moved on to another state."
+ },
+ {
+  "scene": "viewport",
+  "words": "Orders · One picture after another of the same kind, 2 all orders 8 the page 3 2 #3 mug, pen 3 #4 cup 4 #5 pen 2 to 4 , of 8 This is viewport, moved on to another state."
+ },
+ {
+  "scene": "viewport",
+  "words": "Orders · One picture after another of the same kind, 2 all orders 8 the page 3 3 #4 cup 4 #5 pen 5 #6 mug begins at 3 + place 1 in it = 4 of the whole This is viewport, moved on to another state."
+ },
+ {
+  "scene": "viewport",
+  "words": "Orders · One picture after another of the same kind, 2 all orders 8 the page 3 0 #1 mug 1 #2 pen 2 #3 mug, pen 0 to 2 , of 8 This is viewport, moved on to another state."
+ },
+ {
+  "scene": "wrap",
+  "words": "Orders · One picture after another of the same kind, 2 the router finds the handler sends the answer the check is there an item? create the order POST /orders the order, paid This is wrap, moved on to another state."
+ },
+ {
+  "scene": "wrap",
+  "words": "Orders · One picture after another of the same kind, 2 the router finds the handler the check is there an item? create the order POST /orders the order, paid This is wrap, moved on to another state."
+ },
+ {
+  "scene": "domino",
+  "words": "Orders · One picture after another of the same kind, 2 The empty cart is refused → An order has something in it → There is a sum to charge This is domino, moved on to another state."
+ },
+ {
+  "scene": "domino",
+  "words": "Orders · One picture after another of the same kind, 2 The empty cart is refused An order has something in it taken away The charge is for nothing This is domino, moved on to another state."
+ },
+ {
+  "scene": "domino",
+  "words": "Orders · One picture after another of the same kind, 2 The empty cart is refused taken away An order may be empty The charge is for nothing This is domino, moved on to another state."
+ },
+ {
+  "scene": "template",
+  "words": "Orders · One picture after another of the same kind, 2 The template The cart of user costs total What comes out The cart of costs user 7 24 One sentence, with both values in their places This is template, moved on to another state."
+ },
+ {
+  "scene": "template",
+  "words": "Orders · One picture after another of the same kind, 2 The template The cart of user costs total What comes out The cart of costs user 8 <b> 3 read as code One sentence, with both values in their places This is template, moved on to another state."
+ },
+ {
+  "scene": "merge",
+  "words": "Orders · One picture after another of the same kind, 2 the order id : 1 paid : false + the charge paid : true = the order now id : 1 ≠ paid : true ≠ replaced : 1 This is merge, moved on to another state."
+ },
+ {
+  "scene": "merge",
+  "words": "Orders · One picture after another of the same kind, 2 the order id : 1 paid : false + the charge paid : true = the order now id : 1 ≠ paid : true ≠ replaced : 1 This is merge, moved on to another state."
+ },
+ {
+  "scene": "ripple",
+  "words": "Orders · One picture after another of the same kind, 2 The order is paid the receipt looks at paid false → true is redrawn the total looks at total 30 → 30 nothing to do the list looks at items mug, pen → mug, pen nothing to do is redrawn : 1 of 3 This is ripple, moved on to another state."
+ },
+ {
+  "scene": "ripple",
+  "words": "Orders · One picture after another of the same kind, 2 The order is paid the receipt looks at paid false → true is redrawn the total looks at total 30 → 30 nothing to do the list looks at items mug, pen → mug, pen nothing to do is redrawn : 1 of 3 This is ripple, moved on to another state."
+ },
+ {
+  "scene": "holders",
+  "words": "Orders · One picture after another of the same kind, 2 Who has it the cart src/carts.js the order a copy of the list items of the cart items of the order the mug shared by 2 This is holders, moved on to another state."
+ },
+ {
+  "scene": "holders",
+  "words": "Orders · One picture after another of the same kind, 2 Who has it the cart src/carts.js the order a copy of the list the page no longer needed · what it holds is gone items of the order the mug the pen blue gone This is holders, moved on to another state."
+ },
+ {
+  "scene": "morph",
+  "words": "Orders · One picture after another of the same kind, 2 From a cart to an order a step on the way, not in the repository const cart = find (); charge (cart); The order is made before the money is taken. This is morph, moved on to another state."
+ },
+ {
+  "scene": "morph",
+  "words": "Orders · One picture after another of the same kind, 2 From a cart to an order a step on the way, not in the repository const cart = find (); if (!cart) return ; charge (cart); The order is made before the money is taken. This is morph, moved on to another state."
+ },
+ {
+  "scene": "morph",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders/create.js 5 6 7 8 9 10 11 12 13 export async function createOrder (req, res) { const cart = await carts. find (req.user.id); if (cart.items.length === 0 ) { return res. status ( 422 ). json ({ error: 'Cart is empty' }); } const order = await orders. create (cart); await payments. charge (order); res. status ( 201 ). json (order); } The order is made before the money is taken. This is morph, moved on to another state."
+ },
+ {
+  "scene": "code",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } Where the request is Find the cart carts.find Is it empty? answer 422 and stop Create the order orders.create This is code, moved on to another state."
+ },
+ {
+  "scene": "code",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } Where the request is Find the cart carts.find Is it empty? answer 422 and stop Create the order orders.create This is code, moved on to another state."
+ },
+ {
+  "scene": "code",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders/store.js 1 let next = 1 ; 2 3 export const orders = { 4 // An order is a copy of the cart at this moment, with a number and a total. 5 async create (cart) { 6 const total = cart.items. reduce ((sum, item) => sum + item.price * item.count, 0 ); 7 return { id: next++, userId: cart.userId, items: [...cart.items], total, paid: false }; 8 }, 9 }; Where the request is Find the cart carts.find Is it empty? answer 422 and stop Create the order orders.create This is code, moved on to another state."
+ },
+ {
+  "scene": "code",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders/store.js 1 let next = 1 ; 2 3 export const orders = { 4 // An order is a copy of the cart at this moment, with a number and a total. 5 async create (cart) { 6 const total = cart.items. reduce ((sum, item) => sum + item.price * item.count, 0 ); 7 return { id: next++, userId: cart.userId, items: [...cart.items], total, paid: false }; 8 }, 9 }; This is code, moved on to another state."
+ },
+ {
+  "scene": "annotate",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 6 const cart = await carts. find (req.user.id); 1 7 if (cart.items.length === 0 ) { 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 2 11 await payments. charge (order); 12 res. status ( 201 ). json (order); 13 } 1 An empty cart stops here, before anything is created. 2 Charged last: by now the order exists. This is annotate, moved on to another state."
+ },
+ {
+  "scene": "annotate",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders/create.js 1 import { carts } from '../carts.js' ; 2 import { payments } from '../payments.js' ; 3 import { orders } from './store.js' ; 4 5 export async function createOrder (req, res) { 1 6 const cart = await carts. find (req.user.id); 2 7 if (cart.items.length === 0 ) { 3 8 return res. status ( 422 ). json ({ error: 'Cart is empty' }); 9 } 10 const order = await orders. create (cart); 11 await payments. charge (order); 4 12 res. status ( 201 ). json (order); 13 } 1 The cart is found first. 2 Then it is looked at, and that takes a sentence that goes on over more than one line. 3 An error. 4 The answer. This is annotate, moved on to another state."
+ },
+ {
+  "scene": "anatomy",
+  "words": "Orders · One picture after another of the same kind, 2 return res.status(422).json({ error: 'Cart is empty' }); 1 1 return Nothing after this line runs: no order, no charge. 2 2 status(422) The request was understood and cannot be carried out. 3 3 { error: 'Cart is empty' } The body: the reason, for whoever called. First the word, then the status, then the body, and that is all of it."
+ },
+ {
+  "scene": "outline",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders/create.js 13 lines What it needs 1 - 3 carts, payments and the store of orders The cart, or the end 6 - 9 an empty cart is refused here The order and the charge 10 - 12 First the needs, then the cart, then the order, and that is all of it."
+ },
+ {
+  "scene": "history",
+  "words": "Orders · One picture after another of the same kind, 2 src/orders 68 commits 10 Feb 2025 The first order: a cart and a total 2 Jun 2025 An empty cart is refused 20 Nov 2025 The order is made before the charge First the first, then the check, then the charge, and that is all of it."
+ },
+ {
+  "scene": "heatmap",
+  "words": "Orders · One picture after another of the same kind, 2 target 6 files of code src orders/create.js orders/store.js carts.js routes.js payments.js app.js 1 2 1 where an order is made src/orders 2 the only part that takes money src/payments.js First orders, then payments, and that is all of it."
+ },
+ {
+  "scene": "picture",
+  "words": "Orders · One picture after another of the same kind, 2 1 2 The shop as its authors drew it docs/shop.svg 1 every request comes in here 2 the only part that takes money First requests, then money, and that is all of it."
+ },
+ {
+  "scene": "summary",
+  "words": "Orders · One picture after another of the same kind, 2 To keep 1 An empty cart never reaches payment 2 Money is taken last src/orders/create.js This is what summary can show when it says more than usual."
+ }
+]

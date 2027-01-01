@@ -1,0 +1,22 @@
+.rate {
+    position: absolute;
+    inset: 0 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.rate h2 {
+    margin: 0;
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 54px;
+}
+.rate .topic {
+    margin: 12px 0 0;
+    font-size: 28px;
+    line-height: 38px;
+    color: var(--ink-muted);
+}
+.rate .options {
+    margin-top: 36px;
+}

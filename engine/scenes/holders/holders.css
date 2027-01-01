@@ -1,0 +1,74 @@
+.holders svg {
+    position: absolute;
+    inset: 0;
+}
+.holders path {
+    fill: none;
+    stroke: var(--ink-dim);
+    stroke-width: 3;
+}
+.holders marker path {
+    stroke: none;
+}
+.holders path[data-lit="true"] {
+    stroke: var(--accent);
+}
+.holders path[data-gone] {
+    stroke-dasharray: 8 9;
+}
+.holders .box-of {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 var(--space-sides);
+    white-space: nowrap;
+    background: var(--panel);
+    border: 2px solid var(--ink-dim);
+    border-radius: 14px;
+}
+.holders .box-of[data-lit="true"] {
+    background: var(--lit);
+    border-color: var(--accent);
+}
+.holders .box-of[data-gone],
+.holders .box-of[data-none="true"] {
+    color: var(--ink-muted);
+    border-style: dashed;
+}
+.holders .box-of b {
+    font: var(--font-name);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-between);
+}
+.holders .box-of code {
+    font: var(--font-value);
+}
+.holders .box-of small {
+    font: var(--font-note);
+    color: var(--ink-muted);
+}
+.holders .thing small {
+    color: var(--accent);
+}
+.holders .box-of b:has(+ .pieces) {
+    font: var(--font-over);
+}
+.holders .pieces {
+    display: flex;
+    margin-top: 8px;
+}
+.holders .pieces code {
+    font: var(--font-piece);
+    box-sizing: border-box;
+    width: var(--space-piecewidth);
+    margin-right: -2px;
+    text-align: center;
+    white-space: pre;
+    border: 2px solid var(--ink-dim);
+}
+.holders [data-none="true"] .pieces code {
+    border-style: dashed;
+}

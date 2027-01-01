@@ -1,0 +1,72 @@
+.wrap-of {
+    position: absolute;
+    inset: 0;
+}
+.wrap-of svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+}
+.wrap-of path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+}
+.wrap-of marker path {
+    stroke: none;
+}
+.wrap-of path.rail {
+    stroke: var(--rule);
+}
+.wrap-of .layer {
+    position: absolute;
+    box-sizing: border-box;
+    background: var(--panel);
+    border: 2px solid var(--ink-dim);
+    border-radius: 18px;
+}
+.wrap-of .layer[data-lit="true"] {
+    border-color: var(--accent);
+    border-width: 4px;
+}
+.wrap-of .layer b {
+    display: block;
+    padding: 12px 22px;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 36px;
+    white-space: nowrap;
+}
+.wrap-of span {
+    position: absolute;
+    text-align: center;
+    font-size: 21px;
+    line-height: 28px;
+    overflow-wrap: anywhere;
+}
+.wrap-of .core {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 0 16px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 34px;
+    background: var(--ground);
+    border: 2px solid var(--ink-dim);
+    border-radius: 14px;
+}
+.wrap-of .core[data-lit="true"] {
+    background: var(--lit);
+    border-color: var(--accent);
+}
+.wrap-of em {
+    position: absolute;
+    font-style: normal;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 40px;
+    color: var(--accent);
+}

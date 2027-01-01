@@ -1,0 +1,92 @@
+.lanes .all {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+.lanes .lane {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--space-height);
+    border-top: 1px solid var(--rule);
+}
+.lanes .lane b {
+    font: var(--font-lane);
+    position: absolute;
+    top: 34px;
+    white-space: nowrap;
+}
+.lanes .span {
+    font: var(--font-span);
+    position: absolute;
+    top: 22px;
+    box-sizing: border-box;
+    height: 64px;
+    padding: 0 8px;
+    text-align: center;
+    white-space: nowrap;
+    background: var(--lit);
+    border: 2px solid var(--ink-dim);
+    border-radius: 10px;
+}
+/* Without a label nothing needs room inside, and a short span is no wider than its time. */
+.lanes .span:empty {
+    padding: 0;
+}
+.lanes .span[data-now="true"] {
+    border-color: var(--accent);
+}
+.lanes .span[data-waits] {
+    color: var(--ink-muted);
+    background: none;
+    border-style: dashed;
+}
+.lanes .now {
+    position: absolute;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+.lanes .moment-of span {
+    font: var(--font-mark);
+    position: absolute;
+    top: 0;
+    left: 12px;
+    white-space: nowrap;
+}
+.lanes .ends span {
+    font: var(--font-end);
+    position: absolute;
+    bottom: 0;
+    white-space: nowrap;
+    color: var(--ink-muted);
+}
+.lanes .moment-of {
+    position: absolute;
+    top: 0;
+    border-left: 2px dotted var(--ink-muted);
+}
+.lanes .ends span:last-child {
+    transform: translateX(-100%);
+}
+/* Near the end of the time the word stands before its line. */
+.lanes .moment-of[data-end="true"] span {
+    right: 12px;
+    left: auto;
+}
+.lanes .moment-of[data-lower="true"] span {
+    top: 34px;
+    line-height: 34px;
+}
+/* Over the lanes and not seen: the line of now is its handle. */
+.lanes input {
+    position: absolute;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+}
+.lanes:has(input:focus-visible) .now {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}

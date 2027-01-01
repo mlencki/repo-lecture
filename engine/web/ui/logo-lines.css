@@ -1,0 +1,54 @@
+/* The five lines of the logo, as large as what holds them. How they are lit and drawn says how far something is. */
+.logo-lines {
+    --line: var(--lit);
+    --lit-line: var(--lit);
+    display: grid;
+    gap: 6%;
+    aspect-ratio: 1;
+}
+.logo-lines i {
+    width: 22%;
+    border-radius: 99px;
+    background: var(--line);
+}
+.logo-lines i:is(:nth-child(2), :nth-child(4)) {
+    width: 60%;
+}
+.logo-lines i:nth-child(3) {
+    width: 100%;
+    background: var(--lit-line);
+}
+.logo-lines:is([data-state="ready"], [data-state="reading"]) {
+    --line: var(--ink-dim);
+    --lit-line: var(--accent);
+}
+.logo-lines[data-state="making"] {
+    --line: var(--accent);
+    --lit-line: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .logo-lines[data-state="making"] {
+        animation: make-lines 2.4s steps(6) infinite;
+    }
+    .logo-lines[data-state="reading"] i {
+        animation: draw-line 1.8s ease-in-out infinite;
+    }
+}
+@keyframes make-lines {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        clip-path: inset(0 0 -20% 0);
+    }
+}
+@keyframes draw-line {
+    0%,
+    100% {
+        clip-path: inset(0 calc(100% - 12px) 0 0 round 99px);
+    }
+    40%,
+    70% {
+        clip-path: inset(0 0 0 0 round 99px);
+    }
+}

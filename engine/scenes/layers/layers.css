@@ -1,0 +1,47 @@
+.layers .layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--space-layer);
+    box-sizing: border-box;
+    padding: 0 28px 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    white-space: nowrap;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+.layers .light {
+    position: absolute;
+    inset: -1px;
+    border-radius: 14px;
+    background: var(--lit);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+.layers .words {
+    position: relative;
+}
+.layers .name {
+    font: var(--font-name);
+}
+.layers .note {
+    font: var(--font-note);
+    color: var(--ink-muted);
+}
+.layers .inside {
+    position: relative;
+    display: flex;
+    gap: 14px;
+}
+.layers .inside span {
+    font: var(--font-thing);
+    height: 44px;
+    padding: 0 16px;
+    font-variant-ligatures: none;
+    color: var(--ink-muted);
+    border: 1px dashed var(--ink-dim);
+    border-radius: 10px;
+}
